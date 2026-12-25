@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="677" viewBox="0 0 1120 677" role="img" aria-labelledby="title desc">
+<title id="title">Camp assumptions move the forecast by hours</title><desc id="desc">Change in mean minutes from the reference policy under one perturbation at a time.</desc>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0.00" y="0.00" width="1120.00" height="677.00" rx="0" fill="#fbf9f3"/>
+<rect x="0.00" y="0.00" width="1120.00" height="6.00" rx="0" fill="#176956"/>
+<text x="44.00" y="40.00" font-size="15" text-anchor="start" fill="#176956" font-weight="bold" letter-spacing="1.6">QUESTTEMPO   /   PAIRED SIMULATIONS   /   LEVELS 6–30</text>
+<text x="1076.00" y="40.00" font-size="15" text-anchor="end" fill="#506864" font-weight="bold" letter-spacing="1.6">FIG.  07</text>
+<text x="42.00" y="87.00" font-size="38" text-anchor="start" fill="#193a38" font-weight="bold" font-family="Georgia, Times New Roman, serif">Camp assumptions move the forecast by hours</text>
+<text x="44.00" y="120.00" font-size="19" text-anchor="start" fill="#506864">Change in mean minutes from the reference policy under one perturbation at a time.</text>
+<polyline points="381.00,194.00 381.00,571.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="381.00" y="600.00" font-size="17" text-anchor="middle" fill="#506864">-150</text>
+<polyline points="471.00,194.00 471.00,571.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="471.00" y="600.00" font-size="17" text-anchor="middle" fill="#506864">-100</text>
+<polyline points="561.00,194.00 561.00,571.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="561.00" y="600.00" font-size="17" text-anchor="middle" fill="#506864">-50</text>
+<polyline points="651.00,194.00 651.00,571.00" fill="none" stroke="#193a38" stroke-width="2"/>
+<text x="651.00" y="600.00" font-size="17" text-anchor="middle" fill="#506864">0</text>
+<polyline points="741.00,194.00 741.00,571.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="741.00" y="600.00" font-size="17" text-anchor="middle" fill="#506864">+50</text>
+<polyline points="831.00,194.00 831.00,571.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="831.00" y="600.00" font-size="17" text-anchor="middle" fill="#506864">+100</text>
+<polyline points="921.00,194.00 921.00,571.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="921.00" y="600.00" font-size="17" text-anchor="middle" fill="#506864">+150</text>
+<text x="381.00" y="170.00" font-size="18" text-anchor="start" fill="#176956" font-weight="bold">Faster</text>
+<text x="964.00" y="170.00" font-size="18" text-anchor="end" fill="#af4a27" font-weight="bold">Slower</text>
+<text x="1076.00" y="170.00" font-size="17" text-anchor="end" fill="#506864">Minutes</text>
+<text x="44.00" y="225.00" font-size="18" text-anchor="start" fill="#193a38">Density −20% for level 20+ mobs</text>
+<polyline points="651.00,219.00 932.99,219.00" fill="none" stroke="#edd7cb" stroke-width="15"/>
+<circle cx="932.99" cy="219.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<polyline points="919.69,219.00 946.29,219.00" fill="none" stroke="#af4a27" stroke-width="3"/>
+<polyline points="919.69,214.00 919.69,224.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<polyline points="946.29,214.00 946.29,224.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<text x="1076.00" y="225.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">+156.7</text>
+<text x="44.00" y="272.00" font-size="18" text-anchor="start" fill="#193a38">Travel scale +20%</text>
+<polyline points="651.00,266.00 737.63,266.00" fill="none" stroke="#edd7cb" stroke-width="15"/>
+<circle cx="737.63" cy="266.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<polyline points="736.58,266.00 738.68,266.00" fill="none" stroke="#af4a27" stroke-width="3"/>
+<polyline points="736.58,261.00 736.58,271.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<polyline points="738.68,261.00 738.68,271.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<text x="1076.00" y="272.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">+48.1</text>
+<text x="44.00" y="319.00" font-size="18" text-anchor="start" fill="#193a38">Fight time ×1.2 at level 20+</text>
+<polyline points="651.00,313.00 720.68,313.00" fill="none" stroke="#edd7cb" stroke-width="15"/>
+<circle cx="720.68" cy="313.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<polyline points="717.44,313.00 723.92,313.00" fill="none" stroke="#af4a27" stroke-width="3"/>
+<polyline points="717.44,308.00 717.44,318.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<polyline points="723.92,308.00 723.92,318.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<text x="1076.00" y="319.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">+38.7</text>
+<text x="44.00" y="366.00" font-size="18" text-anchor="start" fill="#193a38">No Arms or Rush benefit</text>
+<polyline points="651.00,360.00 702.94,360.00" fill="none" stroke="#edd7cb" stroke-width="15"/>
+<circle cx="702.94" cy="360.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<polyline points="700.22,360.00 705.66,360.00" fill="none" stroke="#af4a27" stroke-width="3"/>
+<polyline points="700.22,355.00 700.22,365.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<polyline points="705.66,355.00 705.66,365.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<text x="1076.00" y="366.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">+28.9</text>
+<text x="44.00" y="413.00" font-size="18" text-anchor="start" fill="#193a38">Cash per kill −20%</text>
+<polyline points="651.00,407.00 683.41,407.00" fill="none" stroke="#edd7cb" stroke-width="15"/>
+<circle cx="683.41" cy="407.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<polyline points="675.85,407.00 690.97,407.00" fill="none" stroke="#af4a27" stroke-width="3"/>
+<polyline points="675.85,402.00 675.85,412.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<polyline points="690.97,402.00 690.97,412.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<text x="1076.00" y="413.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">+18.0</text>
+<text x="44.00" y="460.00" font-size="18" text-anchor="start" fill="#193a38">Flagged offers unavailable</text>
+<polyline points="651.00,454.00 664.88,454.00" fill="none" stroke="#edd7cb" stroke-width="15"/>
+<circle cx="664.88" cy="454.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<polyline points="662.49,454.00 667.27,454.00" fill="none" stroke="#af4a27" stroke-width="3"/>
+<polyline points="662.49,449.00 662.49,459.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<polyline points="667.27,449.00 667.27,459.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<text x="1076.00" y="460.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">+7.7</text>
+<text x="44.00" y="507.00" font-size="18" text-anchor="start" fill="#193a38">Boar drop rates halved</text>
+<polyline points="651.00,501.00 656.78,501.00" fill="none" stroke="#edd7cb" stroke-width="15"/>
+<circle cx="656.78" cy="501.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<polyline points="654.38,501.00 659.18,501.00" fill="none" stroke="#af4a27" stroke-width="3"/>
+<polyline points="654.38,496.00 654.38,506.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<polyline points="659.18,496.00 659.18,506.00" fill="none" stroke="#af4a27" stroke-width="2"/>
+<text x="1076.00" y="507.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">+3.2</text>
+<text x="44.00" y="554.00" font-size="18" text-anchor="start" fill="#193a38">Respawn time −20%</text>
+<polyline points="651.00,548.00 428.27,548.00" fill="none" stroke="#dcebe3" stroke-width="15"/>
+<circle cx="428.27" cy="548.00" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<polyline points="414.06,548.00 442.48,548.00" fill="none" stroke="#176956" stroke-width="3"/>
+<polyline points="414.06,543.00 414.06,553.00" fill="none" stroke="#176956" stroke-width="2"/>
+<polyline points="442.48,543.00 442.48,553.00" fill="none" stroke="#176956" stroke-width="2"/>
+<text x="1076.00" y="554.00" font-size="19" text-anchor="end" fill="#176956" font-weight="bold">-123.7</text>
+<polyline points="44.00,618.00 1076.00,618.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="44.00" y="653.00" font-size="16" text-anchor="start" fill="#506864">1,024 pairs per change. 95% familywise Monte Carlo intervals. Unequal input ranges preclude a general importance ranking.</text>
+</g>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="927" viewBox="0 0 1120 927" role="img" aria-labelledby="title desc">
+<title id="title">One recorded run and its next forecast</title><desc id="desc">Upper panel, levels 1–6. Forecasts were frozen before play. Each point marks the first crossing of a level.</desc>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0.00" y="0.00" width="1120.00" height="927.00" rx="0" fill="#fbf9f3"/>
+<rect x="0.00" y="0.00" width="1120.00" height="6.00" rx="0" fill="#176956"/>
+<text x="44.00" y="40.00" font-size="15" text-anchor="start" fill="#176956" font-weight="bold" letter-spacing="1.6">QUESTTEMPO   /   FIELD CHECK   /   LEVELS 1–6</text>
+<text x="1076.00" y="40.00" font-size="15" text-anchor="end" fill="#506864" font-weight="bold" letter-spacing="1.6">FIG.  03</text>
+<text x="42.00" y="87.00" font-size="38" text-anchor="start" fill="#193a38" font-weight="bold" font-family="Georgia, Times New Roman, serif">One recorded run and its next forecast</text>
+<text x="44.00" y="120.00" font-size="19" text-anchor="start" fill="#506864">Upper panel, levels 1–6. Forecasts were frozen before play. Each point marks the first crossing of a level.</text>
+<polyline points="47.00,160.00 77.00,160.00" fill="none" stroke="#176956" stroke-width="4"/>
+<text x="89.00" y="166.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Varying median</text>
+<polyline points="307.00,160.00 337.00,160.00" fill="none" stroke="#4865a1" stroke-width="4" stroke-dasharray="6 4"/>
+<text x="349.00" y="166.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Fixed median</text>
+<polyline points="528.00,160.00 558.00,160.00" fill="none" stroke="#af4a27" stroke-width="4"/>
+<text x="570.00" y="166.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">One run</text>
+<rect x="714.00" y="152.00" width="32.00" height="16.00" rx="0" fill="#dcebe3"/>
+<text x="759.00" y="166.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Varying P05–P95</text>
+<polyline points="115.00,487.00 1030.00,487.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="493.00" font-size="17" text-anchor="end" fill="#506864">Lv 1</text>
+<polyline points="115.00,431.00 1030.00,431.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="437.00" font-size="17" text-anchor="end" fill="#506864">Lv 2</text>
+<polyline points="115.00,375.00 1030.00,375.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="381.00" font-size="17" text-anchor="end" fill="#506864">Lv 3</text>
+<polyline points="115.00,319.00 1030.00,319.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="325.00" font-size="17" text-anchor="end" fill="#506864">Lv 4</text>
+<polyline points="115.00,263.00 1030.00,263.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="269.00" font-size="17" text-anchor="end" fill="#506864">Lv 5</text>
+<polyline points="115.00,207.00 1030.00,207.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="213.00" font-size="17" text-anchor="end" fill="#506864">Lv 6</text>
+<text x="115.00" y="524.00" font-size="17" text-anchor="middle" fill="#506864">0</text>
+<text x="185.38" y="524.00" font-size="17" text-anchor="middle" fill="#506864">5</text>
+<text x="255.77" y="524.00" font-size="17" text-anchor="middle" fill="#506864">10</text>
+<text x="326.15" y="524.00" font-size="17" text-anchor="middle" fill="#506864">15</text>
+<text x="396.54" y="524.00" font-size="17" text-anchor="middle" fill="#506864">20</text>
+<text x="466.92" y="524.00" font-size="17" text-anchor="middle" fill="#506864">25</text>
+<text x="537.31" y="524.00" font-size="17" text-anchor="middle" fill="#506864">30</text>
+<text x="607.69" y="524.00" font-size="17" text-anchor="middle" fill="#506864">35</text>
+<text x="678.08" y="524.00" font-size="17" text-anchor="middle" fill="#506864">40</text>
+<text x="748.46" y="524.00" font-size="17" text-anchor="middle" fill="#506864">45</text>
+<text x="818.85" y="524.00" font-size="17" text-anchor="middle" fill="#506864">50</text>
+<text x="889.23" y="524.00" font-size="17" text-anchor="middle" fill="#506864">55</text>
+<text x="959.62" y="524.00" font-size="17" text-anchor="middle" fill="#506864">60</text>
+<text x="1030.00" y="524.00" font-size="17" text-anchor="middle" fill="#506864">65</text>
+<polygon points="115.00,487.00 147.56,431.00 255.25,375.00 350.46,319.00 474.93,263.00 713.06,207.00 982.48,207.00 676.96,263.00 510.05,319.00 349.38,375.00 180.02,431.00 115.00,487.00" fill="#dcebe3"/>
+<polyline points="115.00,487.00 152.02,431.00 283.73,375.00 400.97,319.00 540.12,263.00 807.16,207.00" fill="none" stroke="#176956" stroke-width="3"/>
+<circle cx="115.00" cy="487.00" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="152.02" cy="431.00" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="283.73" cy="375.00" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="400.97" cy="319.00" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="540.12" cy="263.00" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="807.16" cy="207.00" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<polyline points="115.00,487.00 149.15,431.00 261.99,375.00 365.43,319.00 479.63,263.00 702.11,207.00" fill="none" stroke="#4865a1" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="115.00" cy="487.00" r="6" fill="#4865a1" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="149.15" cy="431.00" r="6" fill="#4865a1" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="261.99" cy="375.00" r="6" fill="#4865a1" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="365.43" cy="319.00" r="6" fill="#4865a1" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="479.63" cy="263.00" r="6" fill="#4865a1" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="702.11" cy="207.00" r="6" fill="#4865a1" stroke="#fbf9f3" stroke-width="1.8"/>
+<polyline points="115.00,487.00 150.66,431.00 252.71,375.00 332.95,319.00 459.42,263.00 743.77,207.00" fill="none" stroke="#af4a27" stroke-width="3"/>
+<circle cx="115.00" cy="487.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="150.66" cy="431.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="252.71" cy="375.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="332.95" cy="319.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="459.42" cy="263.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="743.77" cy="207.00" r="6" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="115.00" y="555.00" font-size="17" text-anchor="start" fill="#506864">Active minutes</text>
+<text x="1030.00" y="555.00" font-size="17" text-anchor="end" fill="#af4a27" font-weight="bold">Calibration checkpoint follows level 6</text>
+<polyline points="44.00,574.00 1076.00,574.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="44.00" y="608.00" font-size="22" text-anchor="start" fill="#176956" font-weight="bold">After calibration</text>
+<text x="237.00" y="608.00" font-size="18" text-anchor="start" fill="#193a38">Forecast only. Hours from the level 6 checkpoint under the expanded level 30 model.</text>
+<polyline points="115.00,809.00 1030.00,809.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="815.00" font-size="17" text-anchor="end" fill="#506864">Lv 6</text>
+<polyline points="115.00,781.83 1030.00,781.83" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="787.83" font-size="17" text-anchor="end" fill="#506864">Lv 10</text>
+<polyline points="115.00,747.88 1030.00,747.88" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="753.88" font-size="17" text-anchor="end" fill="#506864">Lv 15</text>
+<polyline points="115.00,713.92 1030.00,713.92" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="719.92" font-size="17" text-anchor="end" fill="#506864">Lv 20</text>
+<polyline points="115.00,679.96 1030.00,679.96" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="685.96" font-size="17" text-anchor="end" fill="#506864">Lv 25</text>
+<polyline points="115.00,646.00 1030.00,646.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="90.00" y="652.00" font-size="17" text-anchor="end" fill="#506864">Lv 30</text>
+<text x="115.00" y="840.00" font-size="17" text-anchor="middle" fill="#506864">0 h</text>
+<text x="216.67" y="840.00" font-size="17" text-anchor="middle" fill="#506864">4 h</text>
+<text x="318.33" y="840.00" font-size="17" text-anchor="middle" fill="#506864">8 h</text>
+<text x="420.00" y="840.00" font-size="17" text-anchor="middle" fill="#506864">12 h</text>
+<text x="521.67" y="840.00" font-size="17" text-anchor="middle" fill="#506864">16 h</text>
+<text x="623.33" y="840.00" font-size="17" text-anchor="middle" fill="#506864">20 h</text>
+<text x="725.00" y="840.00" font-size="17" text-anchor="middle" fill="#506864">24 h</text>
+<text x="826.67" y="840.00" font-size="17" text-anchor="middle" fill="#506864">28 h</text>
+<text x="928.33" y="840.00" font-size="17" text-anchor="middle" fill="#506864">32 h</text>
+<text x="1030.00" y="840.00" font-size="17" text-anchor="middle" fill="#506864">36 h</text>
+<polygon points="115.00,809.00 120.62,802.21 127.23,795.42 135.38,788.62 146.72,781.83 161.07,775.04 174.50,768.25 194.02,761.46 208.79,754.67 225.61,747.88 243.41,741.08 263.51,734.29 288.92,727.50 310.90,720.71 337.61,713.92 366.88,707.12 390.88,700.33 420.98,693.54 447.77,686.75 479.76,679.96 506.63,673.17 541.37,666.38 571.66,659.58 604.33,652.79 636.08,646.00 1006.88,646.00 947.64,652.79 890.25,659.58 834.52,666.38 776.50,673.17 721.62,679.96 670.80,686.75 618.05,693.54 568.64,700.33 522.34,707.12 477.07,713.92 435.07,720.71 392.66,727.50 351.83,734.29 315.38,741.08 289.04,747.88 259.63,754.67 234.35,761.46 204.92,768.25 182.29,775.04 161.72,781.83 145.14,788.62 136.65,795.42 124.09,802.21 115.00,809.00" fill="#dcebe3"/>
+<polyline points="115.00,809.00 121.78,802.21 130.34,795.42 138.90,788.62 151.87,781.83 168.37,775.04 185.36,768.25 207.24,761.46 225.24,754.67 245.57,747.88 266.03,741.08 290.92,734.29 321.25,727.50 348.69,720.71 380.45,713.92 415.31,707.12 445.53,700.33 481.65,693.54 516.22,686.75 554.18,679.96 589.77,673.17 631.83,666.38 670.09,659.58 710.62,652.79 751.32,646.00" fill="none" stroke="#176956" stroke-width="3"/>
+<circle cx="115.00" cy="809.00" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="151.87" cy="781.83" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="245.57" cy="747.88" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="380.45" cy="713.92" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="554.18" cy="679.96" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="751.32" cy="646.00" r="6" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="1020.00" y="794.00" font-size="17" text-anchor="end" fill="#176956" font-weight="bold">12,288 simulations</text>
+<polyline points="44.00,868.00 1076.00,868.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="44.00" y="903.00" font-size="16" text-anchor="start" fill="#506864">Top panel uses 1,024 simulations per forecast. Bands show each level’s P05–P95 interval. Later levels remain unobserved.</text>
+</g>
+</svg>

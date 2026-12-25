@@ -1,0 +1,16 @@
+{
+  "description": "Sensitivity assumptions, not a measured population distribution. Triangles are [low, mode, high] ratios except for competition (absolute baseline probability at default profile). Drawn once per world.",
+  "combat": [0.83, 1, 1.35],
+  "recovery": [0.7, 1, 1.65],
+  "density": [0.55, 1, 1.35],
+  "respawn": [0.65, 1, 1.55],
+  "competition": [0.01, 0.08, 0.30],
+  "travel": [1, 1, 1.27],
+  "death": [0.45, 1, 2.5],
+  "income": [0.62, 1, 1.25],
+  "uncertainLinks": [1, 1.2, 1.6],
+  "scoutStrength": 24,
+  "assumedStrength": 10,
+  "lootCap": 150,
+  "trophyPrior": 0.95
+}

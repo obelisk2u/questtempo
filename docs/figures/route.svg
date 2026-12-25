@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="788" viewBox="0 0 1120 788" role="img" aria-labelledby="title desc">
+<title id="title">The opening circuit through Coldridge Valley</title><desc id="desc">Dwarf Warrior     •     24 decisions     •     5,769 XP     •     32m 12s simulated     •     Level 5 at the pass</desc>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0.00" y="0.00" width="1120.00" height="788.00" rx="0" fill="#fbf9f3"/>
+<rect x="0.00" y="0.00" width="1120.00" height="6.00" rx="0" fill="#176956"/>
+<text x="44.00" y="40.00" font-size="15" text-anchor="start" fill="#176956" font-weight="bold" letter-spacing="1.6">QUESTTEMPO   /   GENERATED ROUTE   /   REFERENCE REPLAY</text>
+<text x="1076.00" y="40.00" font-size="15" text-anchor="end" fill="#506864" font-weight="bold" letter-spacing="1.6">FIG.  02</text>
+<text x="42.00" y="87.00" font-size="38" text-anchor="start" fill="#193a38" font-weight="bold" font-family="Georgia, Times New Roman, serif">The opening circuit through Coldridge Valley</text>
+<text x="44.00" y="120.00" font-size="19" text-anchor="start" fill="#506864">Dwarf Warrior     •     24 decisions     •     5,769 XP     •     32m 12s simulated     •     Level 5 at the pass</text>
+<rect x="42.00" y="148.00" width="699.00" height="510.00" rx="10" fill="#edf1e9"/>
+<polyline points="762.00,148.00 762.00,719.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="785.00" y="162.00" font-size="13" text-anchor="start" fill="#506864" font-weight="bold" letter-spacing="1.6">STEP</text>
+<text x="866.00" y="162.00" font-size="13" text-anchor="start" fill="#506864" font-weight="bold" letter-spacing="1.6">TASK</text>
+<text x="1076.00" y="162.00" font-size="13" text-anchor="end" fill="#506864" font-weight="bold" letter-spacing="1.6">SITE</text>
+<polyline points="119.30,159.00 119.30,647.00" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="189.60,159.00 189.60,647.00" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="259.90,159.00 259.90,647.00" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="330.20,159.00 330.20,647.00" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="400.50,159.00 400.50,647.00" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="470.80,159.00 470.80,647.00" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="541.10,159.00 541.10,647.00" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="611.40,159.00 611.40,647.00" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="681.70,159.00 681.70,647.00" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="54.00,174.80 729.00,174.80" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="54.00,239.60 729.00,239.60" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="54.00,304.40 729.00,304.40" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="54.00,369.20 729.00,369.20" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="54.00,434.00 729.00,434.00" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="54.00,498.80 729.00,498.80" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="54.00,563.60 729.00,563.60" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<polyline points="54.00,628.40 729.00,628.40" fill="none" stroke="#dee7dd" stroke-width="1" stroke-dasharray="3 6"/>
+<text x="800.00" y="191.00" font-size="16" text-anchor="middle" fill="#506864">01</text>
+<circle cx="843.00" cy="185.00" r="7" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="866.00" y="191.00" font-size="17" text-anchor="start" fill="#193a38">Wolf supplies</text>
+<text x="1062.00" y="191.00" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">A</text>
+<text x="800.00" y="213.30" font-size="16" text-anchor="middle" fill="#506864">02</text>
+<polygon points="836.00,207.30 843.00,200.30 850.00,207.30 843.00,214.30" fill="#af4a27"/>
+<text x="866.00" y="213.30" font-size="17" text-anchor="start" fill="#193a38">Gather eight drops</text>
+<text x="1062.00" y="213.30" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">B</text>
+<text x="800.00" y="235.60" font-size="16" text-anchor="middle" fill="#506864">03</text>
+<rect x="838.00" y="224.60" width="11.00" height="11.00" rx="1" fill="#4865a1"/>
+<text x="866.00" y="235.60" font-size="17" text-anchor="start" fill="#193a38">Return the supplies</text>
+<text x="1062.00" y="235.60" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">A</text>
+<text x="800.00" y="257.90" font-size="16" text-anchor="middle" fill="#506864">04</text>
+<circle cx="843.00" cy="251.90" r="7" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="866.00" y="257.90" font-size="17" text-anchor="start" fill="#193a38">Westbound mail</text>
+<text x="1062.00" y="257.90" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">A</text>
+<text x="800.00" y="280.20" font-size="16" text-anchor="middle" fill="#506864">05</text>
+<circle cx="843.00" cy="274.20" r="7" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="866.00" y="280.20" font-size="17" text-anchor="start" fill="#193a38">Cave patrol</text>
+<text x="1062.00" y="280.20" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">C</text>
+<text x="800.00" y="302.50" font-size="16" text-anchor="middle" fill="#506864">06</text>
+<polygon points="836.00,296.50 843.00,289.50 850.00,296.50 843.00,303.50" fill="#af4a27"/>
+<text x="866.00" y="302.50" font-size="17" text-anchor="start" fill="#193a38">Clear 14 targets</text>
+<text x="1062.00" y="302.50" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">D</text>
+<text x="800.00" y="324.80" font-size="16" text-anchor="middle" fill="#506864">07</text>
+<rect x="838.00" y="313.80" width="11.00" height="11.00" rx="1" fill="#4865a1"/>
+<text x="866.00" y="324.80" font-size="17" text-anchor="start" fill="#193a38">Collect a weapon</text>
+<text x="1062.00" y="324.80" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">C</text>
+<text x="800.00" y="347.10" font-size="16" text-anchor="middle" fill="#506864">08</text>
+<circle cx="843.00" cy="341.10" r="7" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="866.00" y="347.10" font-size="17" text-anchor="start" fill="#193a38">Boar hunt</text>
+<text x="1062.00" y="347.10" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">E</text>
+<text x="800.00" y="369.40" font-size="16" text-anchor="middle" fill="#506864">09</text>
+<polygon points="836.00,363.40 843.00,356.40 850.00,363.40 843.00,370.40" fill="#af4a27"/>
+<text x="866.00" y="369.40" font-size="17" text-anchor="start" fill="#193a38">Hunt 12 boars</text>
+<text x="1062.00" y="369.40" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">F</text>
+<text x="800.00" y="391.70" font-size="16" text-anchor="middle" fill="#506864">10</text>
+<rect x="838.00" y="380.70" width="11.00" height="11.00" rx="1" fill="#4865a1"/>
+<text x="866.00" y="391.70" font-size="17" text-anchor="start" fill="#193a38">Close the hunt</text>
+<text x="1062.00" y="391.70" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">E</text>
+<text x="800.00" y="414.00" font-size="16" text-anchor="middle" fill="#506864">11</text>
+<rect x="838.00" y="403.00" width="11.00" height="11.00" rx="1" fill="#4865a1"/>
+<text x="866.00" y="414.00" font-size="17" text-anchor="start" fill="#193a38">Deliver the mail</text>
+<text x="1062.00" y="414.00" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">E</text>
+<text x="800.00" y="436.30" font-size="16" text-anchor="middle" fill="#506864">12</text>
+<circle cx="843.00" cy="430.30" r="7" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="866.00" y="436.30" font-size="17" text-anchor="start" fill="#193a38">Return mail</text>
+<text x="1062.00" y="436.30" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">E</text>
+<text x="800.00" y="458.60" font-size="16" text-anchor="middle" fill="#506864">13</text>
+<circle cx="843.00" cy="452.60" r="7" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="866.00" y="458.60" font-size="17" text-anchor="start" fill="#193a38">Recover a journal</text>
+<text x="1062.00" y="458.60" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">C</text>
+<text x="800.00" y="480.90" font-size="16" text-anchor="middle" fill="#506864">14</text>
+<circle cx="843.00" cy="474.90" r="7" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="866.00" y="480.90" font-size="17" text-anchor="start" fill="#193a38">Timed delivery</text>
+<text x="1062.00" y="480.90" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">C</text>
+<text x="800.00" y="503.20" font-size="16" text-anchor="middle" fill="#506864">15</text>
+<rect x="838.00" y="492.20" width="11.00" height="11.00" rx="1" fill="#4865a1"/>
+<text x="866.00" y="503.20" font-size="17" text-anchor="start" fill="#193a38">Reach the inn</text>
+<text x="1062.00" y="503.20" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">G</text>
+<text x="800.00" y="525.50" font-size="16" text-anchor="middle" fill="#506864">16</text>
+<circle cx="843.00" cy="519.50" r="7" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="866.00" y="525.50" font-size="17" text-anchor="start" fill="#193a38">Return the cup</text>
+<text x="1062.00" y="525.50" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">G</text>
+<text x="800.00" y="547.80" font-size="16" text-anchor="middle" fill="#506864">17</text>
+<polygon points="836.00,547.80 843.00,534.80 850.00,547.80" fill="#94611c"/>
+<text x="866.00" y="547.80" font-size="17" text-anchor="start" fill="#193a38">Train at the inn</text>
+<text x="1062.00" y="547.80" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">G</text>
+<text x="800.00" y="570.10" font-size="16" text-anchor="middle" fill="#506864">18</text>
+<rect x="838.00" y="559.10" width="11.00" height="11.00" rx="1" fill="#4865a1"/>
+<text x="866.00" y="570.10" font-size="17" text-anchor="start" fill="#193a38">Return the mail</text>
+<text x="1062.00" y="570.10" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">C</text>
+<text x="800.00" y="592.40" font-size="16" text-anchor="middle" fill="#506864">19</text>
+<rect x="838.00" y="581.40" width="11.00" height="11.00" rx="1" fill="#4865a1"/>
+<text x="866.00" y="592.40" font-size="17" text-anchor="start" fill="#193a38">Bring back the cup</text>
+<text x="1062.00" y="592.40" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">C</text>
+<text x="800.00" y="614.70" font-size="16" text-anchor="middle" fill="#506864">20</text>
+<circle cx="843.00" cy="608.70" r="6" fill="#fbf9f3" stroke="#795685" stroke-width="1.8"/>
+<circle cx="843.00" cy="608.70" r="4" fill="#795685" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="866.00" y="614.70" font-size="17" text-anchor="start" fill="#193a38">Reach level five</text>
+<text x="1062.00" y="614.70" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">D</text>
+<circle cx="330.20" cy="576.56" r="36" fill="#ebdfef" stroke="#795685" stroke-width="1.8"/>
+<text x="800.00" y="637.00" font-size="16" text-anchor="middle" fill="#506864">21</text>
+<polygon points="836.00,631.00 843.00,624.00 850.00,631.00 843.00,638.00" fill="#af4a27"/>
+<text x="866.00" y="637.00" font-size="17" text-anchor="start" fill="#193a38">Retrieve the journal</text>
+<text x="1062.00" y="637.00" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">H</text>
+<text x="800.00" y="659.30" font-size="16" text-anchor="middle" fill="#506864">22</text>
+<rect x="838.00" y="648.30" width="11.00" height="11.00" rx="1" fill="#4865a1"/>
+<text x="866.00" y="659.30" font-size="17" text-anchor="start" fill="#193a38">Return the journal</text>
+<text x="1062.00" y="659.30" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">C</text>
+<text x="800.00" y="681.60" font-size="16" text-anchor="middle" fill="#506864">23</text>
+<circle cx="843.00" cy="675.60" r="7" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="866.00" y="681.60" font-size="17" text-anchor="start" fill="#193a38">Pass dispatch</text>
+<text x="1062.00" y="681.60" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">C</text>
+<text x="800.00" y="703.90" font-size="16" text-anchor="middle" fill="#506864">24</text>
+<rect x="838.00" y="692.90" width="11.00" height="11.00" rx="1" fill="#4865a1"/>
+<text x="866.00" y="703.90" font-size="17" text-anchor="start" fill="#193a38">Reach the pass</text>
+<text x="1062.00" y="703.90" font-size="16" text-anchor="middle" fill="#176956" font-weight="bold">I</text>
+<polyline points="105.24,343.28 161.48,343.28" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="161.48,343.28 161.48,421.04" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="161.48,421.04 231.78,485.84" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="231.78,485.84 273.96,485.84" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="273.96,485.84 273.96,531.20" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="273.96,485.84 302.08,401.60" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="273.96,485.84 358.32,485.84" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="273.96,531.20 330.20,576.56" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="302.08,401.60 372.38,401.60" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="330.20,576.56 414.56,654.32" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="358.32,485.84 414.56,434.00" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="358.32,485.84 583.28,485.84" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="372.38,401.60 435.65,343.28" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="414.56,252.56 414.56,434.00" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="414.56,252.56 470.80,200.72" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="414.56,654.32 498.92,654.32" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="435.65,343.28 527.04,343.28" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="470.80,395.12 527.04,382.16" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="498.92,654.32 555.16,602.48" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="527.04,343.28 527.04,382.16" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="583.28,485.84 695.76,427.52" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="695.76,369.20 695.76,427.52" fill="none" stroke="#fbf9f3" stroke-width="9"/>
+<polyline points="105.24,343.28 161.48,343.28" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="161.48,343.28 161.48,421.04" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="161.48,421.04 231.78,485.84" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="231.78,485.84 273.96,485.84" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="273.96,485.84 273.96,531.20" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="273.96,485.84 302.08,401.60" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="273.96,485.84 358.32,485.84" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="273.96,531.20 330.20,576.56" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="302.08,401.60 372.38,401.60" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="330.20,576.56 414.56,654.32" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="358.32,485.84 414.56,434.00" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="358.32,485.84 583.28,485.84" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="372.38,401.60 435.65,343.28" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="414.56,252.56 414.56,434.00" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="414.56,252.56 470.80,200.72" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="414.56,654.32 498.92,654.32" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="435.65,343.28 527.04,343.28" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="470.80,395.12 527.04,382.16" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="498.92,654.32 555.16,602.48" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="527.04,343.28 527.04,382.16" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="583.28,485.84 695.76,427.52" fill="none" stroke="#176956" stroke-width="4"/>
+<polyline points="695.76,369.20 695.76,427.52" fill="none" stroke="#176956" stroke-width="4"/>
+<polygon points="148.36,343.28 136.36,337.28 136.36,349.28" fill="#176956"/>
+<polygon points="118.36,343.28 130.36,349.28 130.36,337.28" fill="#176956"/>
+<polygon points="212.29,467.87 207.53,455.33 199.40,464.15" fill="#176956"/>
+<polygon points="180.97,439.01 185.73,451.55 193.86,442.73" fill="#176956"/>
+<polygon points="315.75,564.90 310.17,552.70 302.64,562.04" fill="#176956"/>
+<polygon points="288.41,542.86 293.99,555.06 301.52,545.72" fill="#176956"/>
+<polygon points="390.29,631.95 385.53,619.40 377.40,628.23" fill="#176956"/>
+<polygon points="476.80,485.84 464.80,479.84 464.80,491.84" fill="#176956"/>
+<polygon points="414.56,378.31 420.56,366.31 408.56,366.31" fill="#176956"/>
+<polygon points="414.56,308.25 408.56,320.25 420.56,320.25" fill="#176956"/>
+<polygon points="354.47,598.93 359.23,611.48 367.36,602.65" fill="#176956"/>
+<polygon points="513.77,385.22 500.72,382.07 503.42,393.76" fill="#176956"/>
+<polygon points="475.35,343.28 487.35,349.28 487.35,337.28" fill="#176956"/>
+<polygon points="484.07,392.06 497.12,395.21 494.42,383.52" fill="#176956"/>
+<circle cx="161.48" cy="421.04" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="231.78" cy="485.84" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="273.96" cy="531.20" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="302.08" cy="401.60" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="330.20" cy="576.56" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="358.32" cy="485.84" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="372.38" cy="401.60" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="414.56" cy="252.56" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="414.56" cy="434.00" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="414.56" cy="654.32" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="435.65" cy="343.28" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="498.92" cy="654.32" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="527.04" cy="382.16" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="583.28" cy="485.84" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="695.76" cy="427.52" r="3" fill="#fbf9f3" stroke="#176956" stroke-width="1.8"/>
+<circle cx="527.04" cy="343.28" r="17" fill="#193a38" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="527.04" y="349.28" font-size="17" text-anchor="middle" fill="#fbf9f3" font-weight="bold">A</text>
+<text x="529.04" y="313.28" font-size="17" text-anchor="middle" fill="#193a38" font-weight="bold">Start</text>
+<circle cx="470.80" cy="395.12" r="17" fill="#193a38" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="470.80" y="401.12" font-size="17" text-anchor="middle" fill="#fbf9f3" font-weight="bold">B</text>
+<text x="513.80" y="423.12" font-size="17" text-anchor="middle" fill="#193a38" font-weight="bold">Wolves</text>
+<circle cx="273.96" cy="485.84" r="17" fill="#193a38" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="273.96" y="491.84" font-size="17" text-anchor="middle" fill="#fbf9f3" font-weight="bold">C</text>
+<text x="232.96" y="454.84" font-size="17" text-anchor="middle" fill="#193a38" font-weight="bold">Camp</text>
+<circle cx="330.20" cy="576.56" r="17" fill="#193a38" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="330.20" y="582.56" font-size="17" text-anchor="middle" fill="#fbf9f3" font-weight="bold">D</text>
+<text x="236.20" y="584.56" font-size="17" text-anchor="middle" fill="#193a38" font-weight="bold">Level gate</text>
+<circle cx="161.48" cy="343.28" r="17" fill="#193a38" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="161.48" y="349.28" font-size="17" text-anchor="middle" fill="#fbf9f3" font-weight="bold">E</text>
+<text x="168.48" y="313.28" font-size="17" text-anchor="middle" fill="#193a38" font-weight="bold">Mail</text>
+<circle cx="105.24" cy="343.28" r="17" fill="#193a38" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="105.24" y="349.28" font-size="17" text-anchor="middle" fill="#fbf9f3" font-weight="bold">F</text>
+<text x="99.24" y="387.28" font-size="17" text-anchor="middle" fill="#193a38" font-weight="bold">Boars</text>
+<circle cx="470.80" cy="200.72" r="17" fill="#193a38" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="470.80" y="206.72" font-size="17" text-anchor="middle" fill="#fbf9f3" font-weight="bold">G</text>
+<text x="516.80" y="207.72" font-size="17" text-anchor="middle" fill="#193a38" font-weight="bold">Inn</text>
+<circle cx="555.16" cy="602.48" r="17" fill="#193a38" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="555.16" y="608.48" font-size="17" text-anchor="middle" fill="#fbf9f3" font-weight="bold">H</text>
+<text x="616.16" y="608.48" font-size="17" text-anchor="middle" fill="#193a38" font-weight="bold">Journal</text>
+<circle cx="695.76" cy="369.20" r="17" fill="#193a38" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="695.76" y="375.20" font-size="17" text-anchor="middle" fill="#fbf9f3" font-weight="bold">I</text>
+<text x="695.76" y="338.20" font-size="17" text-anchor="middle" fill="#193a38" font-weight="bold">Pass</text>
+<polyline points="81.00,213.00 81.00,184.00" fill="none" stroke="#506864" stroke-width="2"/>
+<polygon points="81.00,178.00 75.00,190.00 87.00,190.00" fill="#506864"/>
+<text x="81.00" y="239.00" font-size="15" text-anchor="middle" fill="#506864" font-weight="bold">N</text>
+<circle cx="57.00" cy="697.00" r="7" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="71.00" y="703.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Pickup</text>
+<polygon points="189.00,697.00 196.00,690.00 203.00,697.00 196.00,704.00" fill="#af4a27"/>
+<text x="210.00" y="703.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Objective</text>
+<rect x="330.00" y="692.00" width="11.00" height="11.00" rx="1" fill="#4865a1"/>
+<text x="349.00" y="703.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Turn-in</text>
+<circle cx="474.00" cy="697.00" r="6" fill="#fbf9f3" stroke="#795685" stroke-width="1.8"/>
+<circle cx="474.00" cy="697.00" r="4" fill="#795685" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="488.00" y="703.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Grind</text>
+<polygon points="606.00,703.00 613.00,690.00 620.00,703.00" fill="#94611c"/>
+<text x="627.00" y="703.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Service</text>
+<polyline points="44.00,729.00 1076.00,729.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="44.00" y="764.00" font-size="16" text-anchor="start" fill="#506864">Stops are approximate. Connections and waypoint dots are hand-drawn. Arrows show direction. Letters identify sites.</text>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: QuestTempo
+## Notes: Dwarf Warrior route cards, navigation and opt-in local measurements. Type /qt for controls.
+## Version: 0.1.0
+## SavedVariablesPerCharacter: QuestTempoDB
+
+Route.lua
+Engine.lua
+Card.lua
+Map.lua
+QuestAssist.lua
+RewardGear.lua
+Recorder.lua
+PlayState.lua
+PlayCombat.lua
+PlayEvents.lua
+PlayPanel.lua
+Events.lua

@@ -1,0 +1,443 @@
+{
+  "synthetic": true,
+  "profile": {
+    "class": "WARRIOR",
+    "race": "Dwarf",
+    "faction": "Alliance",
+    "raceMask": 4
+  },
+  "mobs": {
+    "705": {
+      "name": "Grey wolf",
+      "pos": [
+        1,
+        32,
+        45
+      ],
+      "level": 1,
+      "grind": true
+    },
+    "706": {
+      "name": "Ridge cat",
+      "pos": [
+        1,
+        83,
+        19
+      ],
+      "level": 3,
+      "grind": true
+    },
+    "707": {
+      "name": "Marsh hawk",
+      "pos": [
+        1,
+        85,
+        80
+      ],
+      "level": 2,
+      "grind": true
+    }
+  },
+  "quests": {
+    "1": {
+      "title": "Guard the trail",
+      "eligible": true,
+      "min": 1,
+      "level": 1,
+      "requires": [],
+      "money": 12,
+      "xp": 210,
+      "wait": 0,
+      "start": {
+        "name": "Scout",
+        "pos": [
+          1,
+          10,
+          60
+        ]
+      },
+      "end": {
+        "name": "Scout",
+        "pos": [
+          1,
+          10,
+          60
+        ]
+      },
+      "objectives": [
+        {
+          "kind": "kill",
+          "index": 1,
+          "name": "Grey wolf",
+          "count": 12,
+          "p": 1,
+          "pSource": "estimate",
+          "mob": 705,
+          "item": null,
+          "pos": [
+            1,
+            32,
+            45
+          ],
+          "spots": []
+        }
+      ],
+      "items": [],
+      "followups": [
+        4
+      ]
+    },
+    "2": {
+      "title": "Winter pelts",
+      "eligible": true,
+      "min": 1,
+      "level": 1,
+      "requires": [],
+      "money": 12,
+      "xp": 300,
+      "wait": 0,
+      "start": {
+        "name": "Scout",
+        "pos": [
+          1,
+          10,
+          60
+        ]
+      },
+      "end": {
+        "name": "Scout",
+        "pos": [
+          1,
+          10,
+          60
+        ]
+      },
+      "objectives": [
+        {
+          "kind": "drop",
+          "index": 1,
+          "name": "Wolf pelt",
+          "count": 8,
+          "p": 0.5,
+          "pSource": "estimate",
+          "mob": 705,
+          "item": 1,
+          "pos": [
+            1,
+            32,
+            45
+          ],
+          "spots": []
+        }
+      ],
+      "items": []
+    },
+    "3": {
+      "title": "Recover the bell",
+      "eligible": true,
+      "min": 1,
+      "level": 1,
+      "requires": [],
+      "money": 12,
+      "xp": 160,
+      "wait": 0,
+      "start": {
+        "name": "Scout",
+        "pos": [
+          1,
+          10,
+          60
+        ]
+      },
+      "end": {
+        "name": "Scout",
+        "pos": [
+          1,
+          10,
+          60
+        ]
+      },
+      "objectives": [
+        {
+          "kind": "gather",
+          "index": 1,
+          "name": "Bell",
+          "count": 1,
+          "p": 1,
+          "pSource": "estimate",
+          "mob": null,
+          "item": 2,
+          "pos": [
+            1,
+            32,
+            45
+          ],
+          "spots": []
+        }
+      ],
+      "items": []
+    },
+    "4": {
+      "title": "Dispatch",
+      "eligible": true,
+      "min": 2,
+      "level": 2,
+      "requires": [
+        1
+      ],
+      "money": 12,
+      "xp": 250,
+      "wait": 0,
+      "start": {
+        "name": "Scout",
+        "pos": [
+          1,
+          10,
+          60
+        ]
+      },
+      "end": {
+        "name": "Warden",
+        "pos": [
+          1,
+          70,
+          47
+        ]
+      },
+      "objectives": [],
+      "items": [],
+      "followups": [
+        5,
+        6
+      ]
+    },
+    "5": {
+      "title": "Ridge patrol",
+      "eligible": true,
+      "min": 2,
+      "level": 2,
+      "requires": [
+        4
+      ],
+      "money": 12,
+      "xp": 360,
+      "wait": 0,
+      "start": {
+        "name": "Warden",
+        "pos": [
+          1,
+          70,
+          47
+        ]
+      },
+      "end": {
+        "name": "Warden",
+        "pos": [
+          1,
+          70,
+          47
+        ]
+      },
+      "objectives": [
+        {
+          "kind": "kill",
+          "index": 1,
+          "name": "Ridge cat",
+          "count": 6,
+          "p": 1,
+          "pSource": "estimate",
+          "mob": 706,
+          "item": null,
+          "pos": [
+            1,
+            83,
+            19
+          ],
+          "spots": []
+        }
+      ],
+      "items": []
+    },
+    "6": {
+      "title": "Highland blooms",
+      "eligible": true,
+      "min": 2,
+      "level": 2,
+      "requires": [
+        4
+      ],
+      "money": 12,
+      "xp": 240,
+      "wait": 0,
+      "start": {
+        "name": "Warden",
+        "pos": [
+          1,
+          70,
+          47
+        ]
+      },
+      "end": {
+        "name": "Warden",
+        "pos": [
+          1,
+          70,
+          47
+        ]
+      },
+      "objectives": [
+        {
+          "kind": "gather",
+          "index": 1,
+          "name": "Wildflower",
+          "count": 3,
+          "p": 1,
+          "pSource": "estimate",
+          "mob": null,
+          "item": 3,
+          "pos": [
+            1,
+            83,
+            19
+          ],
+          "spots": []
+        }
+      ],
+      "items": []
+    },
+    "7": {
+      "title": "Hawk feathers",
+      "eligible": true,
+      "min": 1,
+      "level": 1,
+      "requires": [],
+      "money": 12,
+      "xp": 270,
+      "wait": 0,
+      "start": {
+        "name": "Scout",
+        "pos": [
+          1,
+          10,
+          60
+        ]
+      },
+      "end": {
+        "name": "Keeper",
+        "pos": [
+          1,
+          45,
+          86
+        ]
+      },
+      "objectives": [
+        {
+          "kind": "drop",
+          "index": 1,
+          "name": "Feather",
+          "count": 4,
+          "p": 0.6,
+          "pSource": "estimate",
+          "mob": 707,
+          "item": 4,
+          "pos": [
+            1,
+            85,
+            80
+          ],
+          "spots": []
+        }
+      ],
+      "items": []
+    },
+    "8": {
+      "title": "Far watch",
+      "eligible": true,
+      "min": 1,
+      "level": 1,
+      "requires": [],
+      "money": 12,
+      "xp": 135,
+      "wait": 0,
+      "start": {
+        "name": "Scout",
+        "pos": [
+          1,
+          10,
+          60
+        ]
+      },
+      "end": {
+        "name": "Lookout",
+        "pos": [
+          1,
+          43,
+          18
+        ]
+      },
+      "objectives": [],
+      "items": [],
+      "followups": [
+        9
+      ]
+    },
+    "9": {
+      "title": "Return orders",
+      "eligible": true,
+      "min": 1,
+      "level": 1,
+      "requires": [
+        8
+      ],
+      "money": 12,
+      "xp": 125,
+      "wait": 0,
+      "start": {
+        "name": "Lookout",
+        "pos": [
+          1,
+          43,
+          18
+        ]
+      },
+      "end": {
+        "name": "Scout",
+        "pos": [
+          1,
+          10,
+          60
+        ]
+      },
+      "objectives": [],
+      "items": []
+    },
+    "10": {
+      "title": "Southern trail",
+      "eligible": true,
+      "min": 2,
+      "level": 2,
+      "requires": [],
+      "money": 12,
+      "xp": 180,
+      "wait": 0,
+      "start": {
+        "name": "Keeper",
+        "pos": [
+          1,
+          45,
+          86
+        ]
+      },
+      "end": {
+        "name": "Smith",
+        "pos": [
+          1,
+          85,
+          80
+        ]
+      },
+      "objectives": [],
+      "items": []
+    }
+  }
+}

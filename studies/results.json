@@ -1,0 +1,1954 @@
+{
+  "format": 1,
+  "unit": "minutes unless specified",
+  "scope": "Dwarf Warrior · separate historical studies, no live completion beyond level 6",
+  "strategies": [
+    {
+      "id": "manual",
+      "name": "Authored guide",
+      "fixed": {
+        "mean": 719.703,
+        "median": 719.828,
+        "p95": 736.423,
+        "p90": 733.012,
+        "cvar90": 737.539,
+        "se": 0.32,
+        "n": 1024,
+        "xph": 13942,
+        "turns": 123.12,
+        "grind": 12.03,
+        "travel": 398.877,
+        "failureRate": 0.5752,
+        "allocation": {
+          "corpse": 1.823,
+          "fighting": 126.584,
+          "gathering": 9.46,
+          "interaction": 35.43,
+          "loot": 18.289,
+          "recovering": 43.976,
+          "travel": 398.877,
+          "waiting": 85.264
+        }
+      },
+      "varying": {
+        "mean": 906.723,
+        "median": 884.058,
+        "p95": 1127.432,
+        "p90": 1050.067,
+        "cvar90": 1154.964,
+        "se": 8.114,
+        "n": 1000,
+        "xph": 11229,
+        "turns": 117.06,
+        "grind": 5.59,
+        "travel": 488.152,
+        "failureRate": 0.572,
+        "allocation": {
+          "corpse": 2.44,
+          "fighting": 149.449,
+          "gathering": 9.297,
+          "interaction": 33.342,
+          "loot": 20.548,
+          "recovering": 55.085,
+          "travel": 488.152,
+          "waiting": 148.411
+        },
+        "aleatoricSD": 22.272,
+        "epistemicSD": 114.317
+      },
+      "earlier": 664.08,
+      "travelOnly": 672.653,
+      "campsOnly": 710.042
+    },
+    {
+      "id": "nearest",
+      "name": "Nearest objective",
+      "fixed": {
+        "mean": 754.408,
+        "median": 754.636,
+        "p95": 775.664,
+        "p90": 771.583,
+        "cvar90": 777.815,
+        "se": 0.425,
+        "n": 1024,
+        "xph": 13302,
+        "turns": 120.44,
+        "grind": 17.84,
+        "travel": 394.865,
+        "failureRate": 0.7461,
+        "allocation": {
+          "corpse": 3.598,
+          "fighting": 154.107,
+          "gathering": 7.011,
+          "interaction": 34.283,
+          "loot": 20.065,
+          "recovering": 55.523,
+          "travel": 394.865,
+          "waiting": 84.956
+        }
+      },
+      "varying": {
+        "mean": 938.302,
+        "median": 910.757,
+        "p95": 1176.589,
+        "p90": 1083.33,
+        "cvar90": 1208.61,
+        "se": 8.656,
+        "n": 1000,
+        "xph": 10863,
+        "turns": 113.36,
+        "grind": 9.09,
+        "travel": 470.417,
+        "failureRate": 0.778,
+        "allocation": {
+          "corpse": 4.574,
+          "fighting": 182.38,
+          "gathering": 6.89,
+          "interaction": 32.946,
+          "loot": 22.444,
+          "recovering": 69.211,
+          "travel": 470.417,
+          "waiting": 149.44
+        },
+        "aleatoricSD": 31.494,
+        "epistemicSD": 121.6
+      },
+      "earlier": 709.017,
+      "travelOnly": 705.762,
+      "campsOnly": 759.109
+    },
+    {
+      "id": "greedy",
+      "name": "Greedy XP/min",
+      "fixed": {
+        "mean": 710.606,
+        "median": 705.987,
+        "p95": 717.99,
+        "p90": 714.672,
+        "cvar90": 762.024,
+        "se": 0.905,
+        "n": 1024,
+        "xph": 14137,
+        "turns": 21,
+        "grind": 1083.38,
+        "travel": 178.133,
+        "failureRate": 0.2852,
+        "allocation": {
+          "corpse": 5.146,
+          "fighting": 338.495,
+          "gathering": 1.733,
+          "interaction": 7.736,
+          "loot": 25.085,
+          "recovering": 107.485,
+          "travel": 178.133,
+          "waiting": 46.793
+        }
+      },
+      "varying": {
+        "mean": 849.838,
+        "median": 819.808,
+        "p95": 1100.32,
+        "p90": 1008.685,
+        "cvar90": 1131.507,
+        "se": 8.765,
+        "n": 1000,
+        "xph": 12048,
+        "turns": 20.98,
+        "grind": 1044.19,
+        "travel": 209.479,
+        "failureRate": 0.451,
+        "allocation": {
+          "corpse": 6.973,
+          "fighting": 370.696,
+          "gathering": 1.733,
+          "interaction": 7.671,
+          "loot": 25.264,
+          "recovering": 124.802,
+          "travel": 209.479,
+          "waiting": 103.22
+        },
+        "aleatoricSD": 41.786,
+        "epistemicSD": 122.539
+      },
+      "earlier": 648.813,
+      "travelOnly": 648.341,
+      "campsOnly": 710.68
+    },
+    {
+      "id": "original",
+      "name": "Incumbent",
+      "fixed": {
+        "mean": 570.19,
+        "median": 570.05,
+        "p95": 578.133,
+        "p90": 576.017,
+        "cvar90": 578.71,
+        "se": 0.145,
+        "n": 1024,
+        "xph": 17595,
+        "turns": 44,
+        "grind": 838.93,
+        "travel": 179.032,
+        "failureRate": 0.168,
+        "allocation": {
+          "corpse": 4.173,
+          "fighting": 201.459,
+          "gathering": 3.733,
+          "interaction": 13.973,
+          "loot": 22.525,
+          "recovering": 64.612,
+          "travel": 179.032,
+          "waiting": 80.684
+        }
+      },
+      "varying": {
+        "mean": 696.807,
+        "median": 662.92,
+        "p95": 956.01,
+        "p90": 863.883,
+        "cvar90": 977.053,
+        "se": 8.877,
+        "n": 1000,
+        "xph": 14802,
+        "turns": 44.0,
+        "grind": 787.46,
+        "travel": 212.264,
+        "failureRate": 0.535,
+        "allocation": {
+          "corpse": 5.77,
+          "fighting": 221.02,
+          "gathering": 3.733,
+          "interaction": 14.258,
+          "loot": 22.803,
+          "recovering": 74.595,
+          "travel": 212.264,
+          "waiting": 142.363
+        },
+        "aleatoricSD": 10.873,
+        "epistemicSD": 125.439
+      },
+      "earlier": 504.085,
+      "travelOnly": 505.542,
+      "campsOnly": 569.276
+    },
+    {
+      "id": "new",
+      "name": "Fresh search",
+      "fixed": {
+        "mean": 575.862,
+        "median": 575.845,
+        "p95": 583.751,
+        "p90": 581.716,
+        "cvar90": 584.44,
+        "se": 0.149,
+        "n": 1024,
+        "xph": 17422,
+        "turns": 50.0,
+        "grind": 658.01,
+        "travel": 198.837,
+        "failureRate": 0.0664,
+        "allocation": {
+          "corpse": 3.524,
+          "fighting": 185.232,
+          "gathering": 5.2,
+          "interaction": 15.528,
+          "loot": 21.778,
+          "recovering": 61.044,
+          "travel": 198.837,
+          "waiting": 84.717
+        }
+      },
+      "varying": {
+        "mean": 697.731,
+        "median": 663.873,
+        "p95": 938.51,
+        "p90": 860.504,
+        "cvar90": 965.062,
+        "se": 8.488,
+        "n": 1000,
+        "xph": 14748,
+        "turns": 49.98,
+        "grind": 574.24,
+        "travel": 238.666,
+        "failureRate": 0.105,
+        "allocation": {
+          "corpse": 4.736,
+          "fighting": 196.388,
+          "gathering": 5.2,
+          "interaction": 15.503,
+          "loot": 21.976,
+          "recovering": 68.401,
+          "travel": 238.666,
+          "waiting": 146.861
+        },
+        "aleatoricSD": 9.29,
+        "epistemicSD": 119.965
+      },
+      "earlier": 519.796,
+      "travelOnly": 515.769,
+      "campsOnly": 578.889
+    },
+    {
+      "id": "mean",
+      "name": "Robust mean",
+      "fixed": {
+        "mean": 578.513,
+        "median": 578.494,
+        "p95": 586.464,
+        "p90": 584.924,
+        "cvar90": 587.397,
+        "se": 0.159,
+        "n": 1024,
+        "xph": 17342,
+        "turns": 44.0,
+        "grind": 870.57,
+        "travel": 182.601,
+        "failureRate": 0.6729,
+        "allocation": {
+          "corpse": 3.933,
+          "fighting": 204.796,
+          "gathering": 3.2,
+          "interaction": 13.676,
+          "loot": 22.507,
+          "recovering": 64.892,
+          "travel": 182.601,
+          "waiting": 82.909
+        }
+      },
+      "varying": {
+        "mean": 700.433,
+        "median": 665.193,
+        "p95": 961.698,
+        "p90": 874.313,
+        "cvar90": 987.853,
+        "se": 8.996,
+        "n": 1000,
+        "xph": 14729,
+        "turns": 43.98,
+        "grind": 814.07,
+        "travel": 217.606,
+        "failureRate": 0.685,
+        "allocation": {
+          "corpse": 5.14,
+          "fighting": 217.64,
+          "gathering": 3.199,
+          "interaction": 13.694,
+          "loot": 22.689,
+          "recovering": 72.886,
+          "travel": 217.606,
+          "waiting": 147.579
+        },
+        "aleatoricSD": 13.902,
+        "epistemicSD": 127.065
+      },
+      "earlier": 515.421,
+      "travelOnly": 512.666,
+      "campsOnly": 579.654
+    },
+    {
+      "id": "p90",
+      "name": "Robust P90",
+      "fixed": {
+        "mean": 577.463,
+        "median": 568.089,
+        "p95": 630.905,
+        "p90": 625.767,
+        "cvar90": 631.701,
+        "se": 0.743,
+        "n": 1024,
+        "xph": 17400,
+        "turns": 42.98,
+        "grind": 881.31,
+        "travel": 184.352,
+        "failureRate": 0.2637,
+        "allocation": {
+          "corpse": 4.62,
+          "fighting": 211.723,
+          "gathering": 5.198,
+          "interaction": 13.282,
+          "loot": 21.676,
+          "recovering": 67.336,
+          "travel": 184.352,
+          "waiting": 69.275
+        }
+      },
+      "varying": {
+        "mean": 723.436,
+        "median": 701.04,
+        "p95": 955.494,
+        "p90": 879.176,
+        "cvar90": 984.975,
+        "se": 8.339,
+        "n": 1000,
+        "xph": 14201,
+        "turns": 42.96,
+        "grind": 841.76,
+        "travel": 221.884,
+        "failureRate": 0.596,
+        "allocation": {
+          "corpse": 6.243,
+          "fighting": 251.544,
+          "gathering": 5.197,
+          "interaction": 12.895,
+          "loot": 22.002,
+          "recovering": 84.558,
+          "travel": 221.884,
+          "waiting": 119.115
+        },
+        "aleatoricSD": 22.527,
+        "epistemicSD": 117.506
+      },
+      "earlier": 521.85,
+      "travelOnly": 516.463,
+      "campsOnly": 583.677
+    },
+    {
+      "id": "cvar90",
+      "name": "Robust CVaR",
+      "fixed": {
+        "mean": 656.186,
+        "median": 655.688,
+        "p95": 665.499,
+        "p90": 663.373,
+        "cvar90": 666.304,
+        "se": 0.165,
+        "n": 1024,
+        "xph": 15289,
+        "turns": 95.9,
+        "grind": 208.27,
+        "travel": 350.486,
+        "failureRate": 0.5684,
+        "allocation": {
+          "corpse": 4.242,
+          "fighting": 155.945,
+          "gathering": 7.467,
+          "interaction": 26.363,
+          "loot": 16.034,
+          "recovering": 51.011,
+          "travel": 350.486,
+          "waiting": 44.639
+        }
+      },
+      "varying": {
+        "mean": 800.519,
+        "median": 787.094,
+        "p95": 938.93,
+        "p90": 904.691,
+        "cvar90": 964.109,
+        "se": 5.621,
+        "n": 1000,
+        "xph": 12646,
+        "turns": 95.71,
+        "grind": 177.24,
+        "travel": 443.216,
+        "failureRate": 0.633,
+        "allocation": {
+          "corpse": 5.317,
+          "fighting": 164.382,
+          "gathering": 7.467,
+          "interaction": 26.41,
+          "loot": 16.265,
+          "recovering": 56.816,
+          "travel": 443.216,
+          "waiting": 80.647
+        },
+        "aleatoricSD": 7.649,
+        "epistemicSD": 79.423
+      },
+      "earlier": 620.957,
+      "travelOnly": 618.919,
+      "campsOnly": 658.722
+    }
+  ],
+  "sensitivity": [
+    {
+      "name": "Cash per kill −20%",
+      "delta": 18.005,
+      "low": 13.806,
+      "high": 22.203
+    },
+    {
+      "name": "Fight time ×1.2 at level 20+",
+      "delta": 38.713,
+      "low": 36.913,
+      "high": 40.512
+    },
+    {
+      "name": "Density −20% for level 20+ mobs",
+      "delta": 156.659,
+      "low": 149.27,
+      "high": 164.048
+    },
+    {
+      "name": "Respawn time −20%",
+      "delta": -123.739,
+      "low": -131.635,
+      "high": -115.842
+    },
+    {
+      "name": "Boar drop rates halved",
+      "delta": 3.213,
+      "low": 1.88,
+      "high": 4.546
+    },
+    {
+      "name": "No Arms or Rush benefit",
+      "delta": 28.856,
+      "low": 27.343,
+      "high": 30.368
+    },
+    {
+      "name": "Flagged offers unavailable",
+      "delta": 7.711,
+      "low": 6.381,
+      "high": 9.041
+    },
+    {
+      "name": "Travel scale +20%",
+      "delta": 48.126,
+      "low": 47.542,
+      "high": 48.71
+    }
+  ],
+  "stressReference": 1552.139,
+  "progression": [
+    {
+      "level": 2,
+      "observed": 2.533,
+      "fixed": {
+        "mean": 2.445,
+        "median": 2.426,
+        "p05": 2.256,
+        "p95": 2.631,
+        "p90": 2.57
+      },
+      "mean": 2.838,
+      "median": 2.63,
+      "p05": 2.313,
+      "p95": 4.619,
+      "p90": 3.817
+    },
+    {
+      "level": 3,
+      "observed": 9.783,
+      "fixed": {
+        "mean": 10.585,
+        "median": 10.442,
+        "p05": 9.51,
+        "p95": 12.428,
+        "p90": 11.605
+      },
+      "mean": 12.496,
+      "median": 11.986,
+      "p05": 9.963,
+      "p95": 16.65,
+      "p90": 15.494
+    },
+    {
+      "level": 4,
+      "observed": 15.483,
+      "fixed": {
+        "mean": 17.807,
+        "median": 17.79,
+        "p05": 15.885,
+        "p95": 19.982,
+        "p90": 19.292
+      },
+      "mean": 21.064,
+      "median": 20.315,
+      "p05": 16.727,
+      "p95": 28.064,
+      "p90": 25.631
+    },
+    {
+      "level": 5,
+      "observed": 24.467,
+      "fixed": {
+        "mean": 26.101,
+        "median": 25.903,
+        "p05": 24.606,
+        "p95": 28.274,
+        "p90": 27.671
+      },
+      "mean": 31.172,
+      "median": 30.2,
+      "p05": 25.569,
+      "p95": 39.921,
+      "p90": 36.995
+    },
+    {
+      "level": 6,
+      "observed": 44.667,
+      "fixed": {
+        "mean": 41.828,
+        "median": 41.707,
+        "p05": 39.572,
+        "p95": 44.438,
+        "p90": 43.825
+      },
+      "mean": 50.272,
+      "median": 49.17,
+      "p05": 42.485,
+      "p95": 61.624,
+      "p90": 58.146
+    }
+  ],
+  "shortSweep": [
+    {
+      "width": 10,
+      "states": 759,
+      "proposals": 24598,
+      "wallSeconds": 1.46,
+      "peakMiB": 105.73,
+      "mean": 39.663,
+      "se": 0.068
+    },
+    {
+      "width": 24,
+      "states": 1787,
+      "proposals": 59986,
+      "wallSeconds": 3.04,
+      "peakMiB": 122.12,
+      "mean": 38.781,
+      "se": 0.084
+    },
+    {
+      "width": 50,
+      "states": 3659,
+      "proposals": 124262,
+      "wallSeconds": 5.87,
+      "peakMiB": 144.56,
+      "mean": 38.781,
+      "se": 0.084
+    },
+    {
+      "width": 100,
+      "states": 7259,
+      "proposals": 245981,
+      "wallSeconds": 11.31,
+      "peakMiB": 187.89,
+      "mean": 38.585,
+      "se": 0.088
+    },
+    {
+      "width": 250,
+      "states": 17973,
+      "proposals": 615505,
+      "wallSeconds": 28.39,
+      "peakMiB": 315.59,
+      "mean": 38.585,
+      "se": 0.088
+    },
+    {
+      "width": 500,
+      "states": 35723,
+      "proposals": 1229109,
+      "wallSeconds": 58.5,
+      "peakMiB": 536.23,
+      "mean": 38.585,
+      "se": 0.088
+    },
+    {
+      "width": 1000,
+      "states": 71223,
+      "proposals": 2450102,
+      "wallSeconds": 117.26,
+      "peakMiB": 972.34,
+      "mean": 38.585,
+      "se": 0.088
+    },
+    {
+      "width": 2000,
+      "states": 141442,
+      "proposals": 4871192,
+      "wallSeconds": 229.33,
+      "peakMiB": 1838.48,
+      "mean": 38.527,
+      "se": 0.092
+    }
+  ],
+  "convergence": [
+    {
+      "width": 10,
+      "states": 3279,
+      "proposals": 112354,
+      "wallSeconds": 10.22,
+      "peakMiB": 136.12,
+      "mean": 585.096,
+      "se": 0.377
+    },
+    {
+      "width": 24,
+      "states": 7835,
+      "proposals": 249450,
+      "wallSeconds": 16.44,
+      "peakMiB": 159.97,
+      "mean": 584.064,
+      "se": 0.302
+    },
+    {
+      "width": 50,
+      "states": 16259,
+      "proposals": 533199,
+      "wallSeconds": 35.01,
+      "peakMiB": 218.14,
+      "mean": 575.157,
+      "se": 0.287
+    },
+    {
+      "width": 100,
+      "states": 32459,
+      "proposals": 1094120,
+      "wallSeconds": 65.58,
+      "peakMiB": 315.88,
+      "mean": 597.618,
+      "se": 2.201
+    },
+    {
+      "width": 250,
+      "states": 80973,
+      "proposals": 2796940,
+      "wallSeconds": 168.33,
+      "peakMiB": 663.36,
+      "mean": 574.764,
+      "se": 1.179
+    },
+    {
+      "width": 500,
+      "states": 161723,
+      "proposals": 5532426,
+      "wallSeconds": 325.03,
+      "peakMiB": 1174.02,
+      "mean": 574.449,
+      "se": 1.172
+    }
+  ],
+  "checkpoint": {
+    "minutes": 44.917,
+    "kills": 72,
+    "quests": 10,
+    "grind": 16,
+    "events": 15491,
+    "travel": 20.829,
+    "combat": 16.319,
+    "xph": 10243,
+    "matches": 62,
+    "species": 6,
+    "pace": 1.08,
+    "paceLogSd": 0.1
+  },
+  "calibration": [
+    {
+      "name": "incumbent",
+      "mean": 649.975,
+      "median": 621.278,
+      "p05": 511.411,
+      "p95": 909.062,
+      "p90": 792.81,
+      "fixed": 528.151,
+      "quests": 33.9902,
+      "grind": 774.2402,
+      "travel": 190.079,
+      "gain": 0.0,
+      "lower": 0.0
+    },
+    {
+      "name": "beam-50",
+      "mean": 656.322,
+      "median": 624.406,
+      "p05": 519.78,
+      "p95": 906.447,
+      "p90": 806.121,
+      "fixed": 536.671,
+      "quests": 32.9766,
+      "grind": 786.8848,
+      "travel": 187.794,
+      "gain": -6.348,
+      "lower": -8.626
+    },
+    {
+      "name": "incumbent-local",
+      "mean": 644.939,
+      "median": 615.642,
+      "p05": 503.268,
+      "p95": 903.188,
+      "p90": 791.187,
+      "fixed": 525.782,
+      "quests": 32.9883,
+      "grind": 804.5039,
+      "travel": 186.603,
+      "gain": 5.035,
+      "lower": 3.005
+    },
+    {
+      "name": "beam-50-local",
+      "mean": 652.101,
+      "median": 620.318,
+      "p05": 517.321,
+      "p95": 897.406,
+      "p90": 802.474,
+      "fixed": 533.955,
+      "quests": 32.9668,
+      "grind": 776.0762,
+      "travel": 186.259,
+      "gain": -2.126,
+      "lower": -4.815
+    },
+    {
+      "name": "ready",
+      "mean": 651.077,
+      "median": 620.44,
+      "p05": 510.63,
+      "p95": 909.947,
+      "p90": 800.922,
+      "fixed": 528.861,
+      "quests": 33.9941,
+      "grind": 771.0117,
+      "travel": 191.224,
+      "gain": -1.103,
+      "lower": -2.635
+    },
+    {
+      "name": "shared",
+      "mean": 649.323,
+      "median": 620.124,
+      "p05": 508.812,
+      "p95": 908.662,
+      "p90": 803.748,
+      "fixed": 527.933,
+      "quests": 33.9883,
+      "grind": 774.5312,
+      "travel": 189.491,
+      "gain": 0.651,
+      "lower": -1.542
+    },
+    {
+      "name": "ready-shared",
+      "mean": 649.693,
+      "median": 618.638,
+      "p05": 512.731,
+      "p95": 899.644,
+      "p90": 803.986,
+      "fixed": 527.992,
+      "quests": 33.9883,
+      "grind": 776.4199,
+      "travel": 190.005,
+      "gain": 0.282,
+      "lower": -2.019
+    },
+    {
+      "name": "omit-317",
+      "mean": 652.957,
+      "median": 624.458,
+      "p05": 513.623,
+      "p95": 903.13,
+      "p90": 805.281,
+      "fixed": 530.716,
+      "quests": 32.9922,
+      "grind": 778.7168,
+      "travel": 189.756,
+      "gain": -2.982,
+      "lower": -5.351
+    },
+    {
+      "name": "omit-384",
+      "mean": 651.769,
+      "median": 620.02,
+      "p05": 513.424,
+      "p95": 897.013,
+      "p90": 799.837,
+      "fixed": 529.747,
+      "quests": 32.9883,
+      "grind": 786.8711,
+      "travel": 188.972,
+      "gain": -1.794,
+      "lower": -4.324
+    }
+  ],
+  "horizon": {
+    "n": 12288,
+    "fixedN": 3072,
+    "fixed": {
+      "mean": 1274.141,
+      "median": 1273.884,
+      "p05": 1263.16,
+      "p95": 1285.582,
+      "p90": 1282.888
+    },
+    "segments": {
+      "6-10": {
+        "mean": 88.964,
+        "median": 87.048,
+        "p05": 74.88,
+        "p95": 110.281,
+        "p90": 103.258,
+        "xph": 13631,
+        "grind": 46.4,
+        "quests": 18.0,
+        "travel": 34.989,
+        "fighting": 26.015,
+        "recovering": 7.17,
+        "waiting": 11.538,
+        "other": 9.253
+      },
+      "10-15": {
+        "mean": 229.107,
+        "median": 221.258,
+        "p05": 185.472,
+        "p95": 301.048,
+        "p90": 278.938,
+        "xph": 13603,
+        "grind": 77.05,
+        "quests": 12.39,
+        "travel": 81.078,
+        "fighting": 74.088,
+        "recovering": 22.836,
+        "waiting": 39.647,
+        "other": 11.458
+      },
+      "15-20": {
+        "mean": 330.343,
+        "median": 318.175,
+        "p05": 262.293,
+        "p95": 443.983,
+        "p90": 406.234,
+        "xph": 16546,
+        "grind": 416.38,
+        "quests": 14.57,
+        "travel": 94.964,
+        "fighting": 124.659,
+        "recovering": 40.712,
+        "waiting": 54.717,
+        "other": 15.29
+      },
+      "20-25": {
+        "mean": 426.481,
+        "median": 410.39,
+        "p05": 333.474,
+        "p95": 578.566,
+        "p90": 528.346,
+        "xph": 19805,
+        "grind": 669.3,
+        "quests": 9.04,
+        "travel": 120.167,
+        "fighting": 151.756,
+        "recovering": 51.371,
+        "waiting": 85.89,
+        "other": 17.295
+      },
+      "25-30": {
+        "mean": 485.552,
+        "median": 465.544,
+        "p05": 366.689,
+        "p95": 676.196,
+        "p90": 616.076,
+        "xph": 24937,
+        "grind": 830.75,
+        "quests": 22.0,
+        "travel": 117.609,
+        "fighting": 180.845,
+        "recovering": 59.606,
+        "waiting": 106.264,
+        "other": 21.228
+      },
+      "6-20": {
+        "mean": 648.415,
+        "median": 626.625,
+        "p05": 525.509,
+        "p95": 854.714,
+        "p90": 786.026,
+        "xph": 15087,
+        "grind": 539.82,
+        "quests": 44.96,
+        "travel": 211.031,
+        "fighting": 224.762,
+        "recovering": 70.718,
+        "waiting": 105.903,
+        "other": 36.001
+      },
+      "6-30": {
+        "mean": 1560.447,
+        "median": 1502.125,
+        "p05": 1230.084,
+        "p95": 2105.428,
+        "p90": 1928.401,
+        "xph": 19405,
+        "grind": 2039.88,
+        "quests": 76.0,
+        "travel": 448.807,
+        "fighting": 557.363,
+        "recovering": 181.696,
+        "waiting": 298.057,
+        "other": 74.524
+      }
+    },
+    "locked": {
+      "mean": 1625.064,
+      "median": 1560.242,
+      "p05": 1261.36,
+      "p95": 2223.522,
+      "p90": 2031.199,
+      "xph": 18687,
+      "grind": 2375.02,
+      "quests": 58.95,
+      "travel": 445.349,
+      "fighting": 584.575,
+      "recovering": 185.129,
+      "waiting": 334.62,
+      "other": 75.391
+    },
+    "locked20": {
+      "mean": 656.011,
+      "median": 629.058,
+      "p05": 514.449,
+      "p95": 894.668,
+      "p90": 815.58,
+      "xph": 15014,
+      "grind": 805.9,
+      "quests": 32.99,
+      "travel": 186.875,
+      "fighting": 231.281,
+      "recovering": 72.115,
+      "waiting": 131.209,
+      "other": 34.531
+    },
+    "gain": {
+      "mean": 64.617,
+      "low": 63.593,
+      "high": 65.641
+    },
+    "gain20": {
+      "mean": 7.596,
+      "low": 6.901,
+      "high": 8.29
+    },
+    "pFaster": 0.9798,
+    "expanded": 740047,
+    "proposed": 29360500,
+    "jobs": 19,
+    "schedule": {
+      "6": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p05": 0.0,
+        "p95": 0.0
+      },
+      "7": {
+        "mean": 16.538,
+        "median": 16.011,
+        "p05": 13.266,
+        "p95": 21.465
+      },
+      "8": {
+        "mean": 37.564,
+        "median": 36.21,
+        "p05": 28.865,
+        "p95": 51.101
+      },
+      "9": {
+        "mean": 57.618,
+        "median": 56.417,
+        "p05": 48.118,
+        "p95": 71.146
+      },
+      "10": {
+        "mean": 88.964,
+        "median": 87.048,
+        "p05": 74.88,
+        "p95": 110.281
+      },
+      "11": {
+        "mean": 128.719,
+        "median": 125.991,
+        "p05": 108.755,
+        "p95": 158.845
+      },
+      "12": {
+        "mean": 169.666,
+        "median": 166.106,
+        "p05": 140.466,
+        "p95": 212.266
+      },
+      "13": {
+        "mean": 223.467,
+        "median": 217.737,
+        "p05": 186.534,
+        "p95": 281.751
+      },
+      "14": {
+        "mean": 267.852,
+        "median": 260.233,
+        "p05": 221.409,
+        "p95": 341.421
+      },
+      "15": {
+        "mean": 318.071,
+        "median": 308.222,
+        "p05": 261.105,
+        "p95": 410.848
+      },
+      "16": {
+        "mean": 367.61,
+        "median": 356.532,
+        "p05": 303.121,
+        "p95": 473.029
+      },
+      "17": {
+        "mean": 428.847,
+        "median": 415.285,
+        "p05": 350.575,
+        "p95": 559.063
+      },
+      "18": {
+        "mean": 502.603,
+        "median": 486.882,
+        "p05": 410.556,
+        "p95": 655.45
+      },
+      "19": {
+        "mean": 571.236,
+        "median": 551.667,
+        "p05": 462.445,
+        "p95": 755.569
+      },
+      "20": {
+        "mean": 648.415,
+        "median": 626.625,
+        "p05": 525.509,
+        "p95": 854.714
+      },
+      "21": {
+        "mean": 732.391,
+        "median": 708.929,
+        "p05": 594.608,
+        "p95": 961.595
+      },
+      "22": {
+        "mean": 808.467,
+        "median": 780.279,
+        "p05": 651.246,
+        "p95": 1070.895
+      },
+      "23": {
+        "mean": 896.465,
+        "median": 865.544,
+        "p05": 722.307,
+        "p95": 1187.523
+      },
+      "24": {
+        "mean": 982.893,
+        "median": 947.15,
+        "p05": 785.557,
+        "p95": 1312.063
+      },
+      "25": {
+        "mean": 1074.895,
+        "median": 1036.759,
+        "p05": 861.07,
+        "p95": 1432.024
+      },
+      "26": {
+        "mean": 1163.379,
+        "median": 1120.766,
+        "p05": 924.495,
+        "p95": 1561.577
+      },
+      "27": {
+        "mean": 1266.417,
+        "median": 1220.049,
+        "p05": 1006.502,
+        "p95": 1698.535
+      },
+      "28": {
+        "mean": 1360.961,
+        "median": 1310.378,
+        "p05": 1078.012,
+        "p95": 1830.105
+      },
+      "29": {
+        "mean": 1460.442,
+        "median": 1406.054,
+        "p05": 1155.14,
+        "p95": 1965.57
+      },
+      "30": {
+        "mean": 1560.447,
+        "median": 1502.125,
+        "p05": 1230.084,
+        "p95": 2105.428
+      }
+    },
+    "screenN": 768,
+    "screen": [
+      {
+        "name": "beam8",
+        "locked": false,
+        "mean": 1730.649,
+        "runtimeSeconds": 11.4
+      },
+      {
+        "name": "beam32",
+        "locked": false,
+        "mean": 1661.485,
+        "runtimeSeconds": 40.08
+      },
+      {
+        "name": "beam96",
+        "locked": false,
+        "mean": 1653.06,
+        "runtimeSeconds": 126.57
+      },
+      {
+        "name": "beam256",
+        "locked": false,
+        "mean": 1650.89,
+        "runtimeSeconds": 309.63
+      },
+      {
+        "name": "beam512",
+        "locked": false,
+        "mean": 1662.116,
+        "runtimeSeconds": 588.93
+      },
+      {
+        "name": "atlas",
+        "locked": false,
+        "mean": 1666.637,
+        "runtimeSeconds": 144.25
+      },
+      {
+        "name": "chains",
+        "locked": false,
+        "mean": 1689.432,
+        "runtimeSeconds": 120.25
+      },
+      {
+        "name": "links",
+        "locked": false,
+        "mean": 1639.714,
+        "runtimeSeconds": 99.88
+      },
+      {
+        "name": "frugal",
+        "locked": false,
+        "mean": 1661.023,
+        "runtimeSeconds": 124.94
+      },
+      {
+        "name": "quick",
+        "locked": false,
+        "mean": 1703.866,
+        "runtimeSeconds": 99.57
+      },
+      {
+        "name": "hills",
+        "locked": false,
+        "mean": 1757.886,
+        "runtimeSeconds": 81.89
+      },
+      {
+        "name": "crowds",
+        "locked": false,
+        "mean": 1842.701,
+        "runtimeSeconds": 133.38
+      },
+      {
+        "name": "credit",
+        "locked": false,
+        "mean": 1787.834,
+        "runtimeSeconds": 129.53
+      },
+      {
+        "name": "widehub",
+        "locked": false,
+        "mean": 1648.499,
+        "runtimeSeconds": 353.66
+      },
+      {
+        "name": "widequest",
+        "locked": false,
+        "mean": 1626.73,
+        "runtimeSeconds": 198.81
+      },
+      {
+        "name": "locked",
+        "locked": true,
+        "mean": 1652.439,
+        "runtimeSeconds": 99.53
+      },
+      {
+        "name": "locklinks",
+        "locked": true,
+        "mean": 1637.015,
+        "runtimeSeconds": 89.18
+      },
+      {
+        "name": "lockfast",
+        "locked": true,
+        "mean": 1644.153,
+        "runtimeSeconds": 55.72
+      },
+      {
+        "name": "lockatlas",
+        "locked": true,
+        "mean": 1665.004,
+        "runtimeSeconds": 65.89
+      },
+      {
+        "name": "polish32-global",
+        "locked": false,
+        "mean": 1656.494,
+        "runtimeSeconds": 51.17
+      },
+      {
+        "name": "polish96-global",
+        "locked": false,
+        "mean": 1646.03,
+        "runtimeSeconds": 60.05
+      },
+      {
+        "name": "hubfix-global",
+        "locked": false,
+        "mean": 1618.283,
+        "runtimeSeconds": 64.92
+      },
+      {
+        "name": "safe",
+        "locked": false,
+        "mean": 1604.156,
+        "runtimeSeconds": 78.18
+      },
+      {
+        "name": "grouped",
+        "locked": false,
+        "mean": 1597.748,
+        "runtimeSeconds": null
+      },
+      {
+        "name": "overlap",
+        "locked": false,
+        "mean": 1580.741,
+        "runtimeSeconds": null
+      },
+      {
+        "name": "tune-global",
+        "locked": false,
+        "mean": 1614.481,
+        "runtimeSeconds": 48.45
+      },
+      {
+        "name": "direct",
+        "locked": false,
+        "mean": 1573.572,
+        "runtimeSeconds": null
+      },
+      {
+        "name": "merged",
+        "locked": false,
+        "mean": 1572.285,
+        "runtimeSeconds": null
+      },
+      {
+        "name": "dual",
+        "locked": false,
+        "mean": 1580.63,
+        "runtimeSeconds": null
+      }
+    ],
+    "failures": 45
+  },
+  "fresh": {
+    "n": 512,
+    "decisions": 261,
+    "cards": 1214,
+    "schedule": {
+      "6": {
+        "mean": 53.404,
+        "median": 52.411,
+        "p05": 45.343,
+        "p95": 64.599,
+        "p90": 61.4
+      },
+      "10": {
+        "mean": 143.847,
+        "median": 140.325,
+        "p05": 122.056,
+        "p95": 179.329,
+        "p90": 168.073
+      },
+      "15": {
+        "mean": 374.16,
+        "median": 362.397,
+        "p05": 307.753,
+        "p95": 482.059,
+        "p90": 449.463
+      },
+      "20": {
+        "mean": 705.623,
+        "median": 679.621,
+        "p05": 569.771,
+        "p95": 930.037,
+        "p90": 853.944
+      },
+      "25": {
+        "mean": 1133.476,
+        "median": 1089.279,
+        "p05": 900.927,
+        "p95": 1503.216,
+        "p90": 1397.374
+      },
+      "30": {
+        "mean": 1620.741,
+        "median": 1556.26,
+        "p05": 1275.042,
+        "p95": 2185.133,
+        "p90": 2033.158
+      }
+    },
+    "reference": {
+      "turns": 86,
+      "grind": 2129,
+      "minutes": 1249.006,
+      "travel": 401.714
+    }
+  },
+  "navigation": {
+    "unit": "yards",
+    "legs": 31,
+    "windows": 62,
+    "offset": [
+      {
+        "fraction": 0.0,
+        "q25": 3.1,
+        "median": 19.3,
+        "q75": 19.7,
+        "p90": 70.4
+      },
+      {
+        "fraction": 0.1,
+        "q25": 3.9,
+        "median": 14.0,
+        "q75": 17.0,
+        "p90": 64.9
+      },
+      {
+        "fraction": 0.2,
+        "q25": 3.7,
+        "median": 11.2,
+        "q75": 15.5,
+        "p90": 57.9
+      },
+      {
+        "fraction": 0.3,
+        "q25": 2.9,
+        "median": 10.4,
+        "q75": 13.9,
+        "p90": 51.0
+      },
+      {
+        "fraction": 0.4,
+        "q25": 3.3,
+        "median": 8.5,
+        "q75": 12.3,
+        "p90": 39.1
+      },
+      {
+        "fraction": 0.5,
+        "q25": 2.8,
+        "median": 7.8,
+        "q75": 11.4,
+        "p90": 37.0
+      },
+      {
+        "fraction": 0.6,
+        "q25": 3.1,
+        "median": 7.0,
+        "q75": 12.8,
+        "p90": 32.0
+      },
+      {
+        "fraction": 0.7,
+        "q25": 2.5,
+        "median": 5.4,
+        "q75": 9.2,
+        "p90": 27.5
+      },
+      {
+        "fraction": 0.8,
+        "q25": 1.3,
+        "median": 4.4,
+        "q75": 8.1,
+        "p90": 25.3
+      },
+      {
+        "fraction": 0.9,
+        "q25": 1.9,
+        "median": 3.9,
+        "q75": 8.3,
+        "p90": 19.7
+      },
+      {
+        "fraction": 1.0,
+        "q25": 1.3,
+        "median": 2.8,
+        "q75": 7.3,
+        "p90": 15.4
+      }
+    ],
+    "absoluteLengthError": {
+      "q25": 6.1,
+      "median": 11.0,
+      "q75": 20.2,
+      "p90": 47.1
+    },
+    "detourRatio": {
+      "q25": 1.0,
+      "median": 1.0,
+      "q75": 1.1,
+      "p90": 1.2
+    },
+    "above50": 3,
+    "above50off": 5,
+    "meanOffset": {
+      "q25": 4.4,
+      "median": 8.0,
+      "q75": 11.7,
+      "p90": 38.7
+    }
+  },
+  "paired": {
+    "fixed": {
+      "new": {
+        "mean": {
+          "change": 5.671,
+          "low": 5.311,
+          "high": 6.024
+        },
+        "p90": {
+          "change": 5.7,
+          "low": 4.985,
+          "high": 6.438
+        },
+        "cvar90": {
+          "change": 5.73,
+          "low": 4.825,
+          "high": 6.568
+        }
+      },
+      "mean": {
+        "mean": {
+          "change": 8.323,
+          "low": 7.936,
+          "high": 8.662
+        },
+        "p90": {
+          "change": 8.907,
+          "low": 8.119,
+          "high": 9.577
+        },
+        "cvar90": {
+          "change": 8.687,
+          "low": 7.826,
+          "high": 9.548
+        }
+      },
+      "p90": {
+        "mean": {
+          "change": 7.273,
+          "low": 5.822,
+          "high": 8.754
+        },
+        "p90": {
+          "change": 49.75,
+          "low": 48.341,
+          "high": 51.314
+        },
+        "cvar90": {
+          "change": 52.991,
+          "low": 51.41,
+          "high": 54.515
+        }
+      },
+      "cvar90": {
+        "mean": {
+          "change": 85.996,
+          "low": 85.585,
+          "high": 86.409
+        },
+        "p90": {
+          "change": 87.356,
+          "low": 86.451,
+          "high": 88.108
+        },
+        "cvar90": {
+          "change": 87.594,
+          "low": 86.547,
+          "high": 88.57
+        }
+      }
+    },
+    "varying": {
+      "new": {
+        "mean": {
+          "change": 0.924,
+          "low": -1.694,
+          "high": 3.554
+        },
+        "p90": {
+          "change": -3.379,
+          "low": -15.186,
+          "high": 10.299
+        },
+        "cvar90": {
+          "change": -11.991,
+          "low": -22.201,
+          "high": -2.107
+        }
+      },
+      "mean": {
+        "mean": {
+          "change": 3.626,
+          "low": -0.11,
+          "high": 7.993
+        },
+        "p90": {
+          "change": 10.43,
+          "low": -3.228,
+          "high": 33.929
+        },
+        "cvar90": {
+          "change": 10.8,
+          "low": -9.328,
+          "high": 42.435
+        }
+      },
+      "p90": {
+        "mean": {
+          "change": 26.63,
+          "low": 21.312,
+          "high": 32.188
+        },
+        "p90": {
+          "change": 15.292,
+          "low": -8.653,
+          "high": 32.984
+        },
+        "cvar90": {
+          "change": 7.922,
+          "low": -15.217,
+          "high": 39.626
+        }
+      },
+      "cvar90": {
+        "mean": {
+          "change": 103.713,
+          "low": 93.095,
+          "high": 113.235
+        },
+        "p90": {
+          "change": 40.808,
+          "low": 2.882,
+          "high": 65.945
+        },
+        "cvar90": {
+          "change": -12.944,
+          "low": -42.862,
+          "high": 21.023
+        }
+      }
+    }
+  },
+  "adaptive": [
+    {
+      "width": 10,
+      "edits": 1518,
+      "local": 585.649,
+      "adaptive": 588.924
+    },
+    {
+      "width": 24,
+      "edits": 1487,
+      "local": 584.262,
+      "adaptive": 593.984
+    }
+  ],
+  "refit": {
+    "n": 512,
+    "costSeconds": 110.3,
+    "before": {
+      "mean": 528.861,
+      "median": 528.652,
+      "p05": 521.97,
+      "p95": 537.207
+    },
+    "after": {
+      "mean": 525.675,
+      "median": 525.389,
+      "p05": 518.846,
+      "p95": 533.553
+    },
+    "forecast": {
+      "mean": 655.465,
+      "median": 628.277,
+      "p05": 505.929,
+      "p95": 915.656
+    }
+  },
+  "questieOverlay": {
+    "unit": "seconds",
+    "draws": 1024,
+    "pilotDraws": 96,
+    "worldSeed": 1210000,
+    "eventSeed": 2210000,
+    "pilotOffsets": [
+      0,
+      30000
+    ],
+    "evaluationOffsets": [
+      10000,
+      50000
+    ],
+    "direction": "overlay minus control, or searched minus frozen within one catalog",
+    "unfitted": {
+      "frozenEffect": {
+        "mean": -0.511,
+        "mc95HalfWidth": 0.947,
+        "faster": 70
+      },
+      "searchedEffect": {
+        "mean": 42.389,
+        "mc95HalfWidth": 62.727,
+        "faster": 465
+      },
+      "control": {
+        "frozen": {
+          "mean": 96809.3384,
+          "p05": 74435.465,
+          "median": 93264.905,
+          "p95": 130292.835,
+          "quests": 86,
+          "grind": 2047.7168,
+          "travel": 28438.5041
+        },
+        "firstEdit": {
+          "mean": 96714.0619,
+          "p05": 74667.879,
+          "median": 93234.617,
+          "p95": 130316.695,
+          "quests": 87,
+          "grind": 2044.1299,
+          "travel": 28423.6852
+        },
+        "firstEditEffect": {
+          "mean": -95.277,
+          "mc95HalfWidth": 23.13,
+          "faster": 623
+        },
+        "secondBlockFrozen": {
+          "mean": 96574.0233,
+          "p05": 74855.194,
+          "median": 92986.385,
+          "p95": 131187.326,
+          "quests": 86,
+          "grind": 2046.998,
+          "travel": 28354.7292
+        },
+        "searched": {
+          "mean": 96350.2515,
+          "p05": 74419.16,
+          "median": 92719.119,
+          "p95": 130350.095,
+          "quests": 86,
+          "grind": 2055.2266,
+          "travel": 28038.3702
+        },
+        "searchEffect": {
+          "mean": -223.772,
+          "mc95HalfWidth": 63.658,
+          "faster": 699
+        }
+      },
+      "overlay": {
+        "frozen": {
+          "mean": 96808.8272,
+          "p05": 74411.172,
+          "median": 93264.905,
+          "p95": 130292.835,
+          "quests": 86,
+          "grind": 2047.6543,
+          "travel": 28438.4889
+        },
+        "firstEdit": {
+          "mean": 96713.7247,
+          "p05": 74667.879,
+          "median": 93234.617,
+          "p95": 130316.695,
+          "quests": 87,
+          "grind": 2044.1162,
+          "travel": 28423.6916
+        },
+        "firstEditEffect": {
+          "mean": -95.103,
+          "mc95HalfWidth": 23.133,
+          "faster": 621
+        },
+        "secondBlockFrozen": {
+          "mean": 96573.1193,
+          "p05": 74855.194,
+          "median": 92986.385,
+          "p95": 131187.326,
+          "quests": 86,
+          "grind": 2046.9629,
+          "travel": 28354.7998
+        },
+        "searched": {
+          "mean": 96392.6409,
+          "p05": 74836.557,
+          "median": 93033.118,
+          "p95": 130669.118,
+          "quests": 88,
+          "grind": 2035.2295,
+          "travel": 28470.8035
+        },
+        "searchEffect": {
+          "mean": -180.478,
+          "mc95HalfWidth": 41.084,
+          "faster": 676
+        }
+      }
+    },
+    "calibrated": {
+      "frozenEffect": {
+        "mean": 0.215,
+        "mc95HalfWidth": 0.981,
+        "faster": 50
+      },
+      "searchedEffect": {
+        "mean": -1.229,
+        "mc95HalfWidth": 1.339,
+        "faster": 74
+      },
+      "control": {
+        "frozen": {
+          "mean": 97506.4467,
+          "p05": 76375.51,
+          "median": 93853.811,
+          "p95": 130598.307,
+          "quests": 86,
+          "grind": 2052.3027,
+          "travel": 28434.107
+        },
+        "firstEdit": {
+          "mean": 97421.3105,
+          "p05": 76220.178,
+          "median": 93712.945,
+          "p95": 130871.506,
+          "quests": 87,
+          "grind": 2048.3145,
+          "travel": 28418.2459
+        },
+        "firstEditEffect": {
+          "mean": -85.136,
+          "mc95HalfWidth": 26.201,
+          "faster": 621
+        },
+        "secondBlockFrozen": {
+          "mean": 97096.8031,
+          "p05": 75950.386,
+          "median": 93430.968,
+          "p95": 130351.034,
+          "quests": 86,
+          "grind": 2050.8516,
+          "travel": 28339.8474
+        },
+        "searched": {
+          "mean": 96915.227,
+          "p05": 75890.856,
+          "median": 93118.667,
+          "p95": 130416.329,
+          "quests": 88,
+          "grind": 2046.2754,
+          "travel": 28343.4346
+        },
+        "searchEffect": {
+          "mean": -181.576,
+          "mc95HalfWidth": 65.624,
+          "faster": 645
+        }
+      },
+      "overlay": {
+        "frozen": {
+          "mean": 97506.6618,
+          "p05": 76375.51,
+          "median": 93853.811,
+          "p95": 130598.307,
+          "quests": 86,
+          "grind": 2052.3184,
+          "travel": 28434.2076
+        },
+        "firstEdit": {
+          "mean": 97420.4465,
+          "p05": 76220.178,
+          "median": 93712.945,
+          "p95": 130871.506,
+          "quests": 87,
+          "grind": 2048.3262,
+          "travel": 28418.0829
+        },
+        "firstEditEffect": {
+          "mean": -86.215,
+          "mc95HalfWidth": 26.173,
+          "faster": 624
+        },
+        "secondBlockFrozen": {
+          "mean": 97096.5467,
+          "p05": 75950.386,
+          "median": 93430.968,
+          "p95": 130351.034,
+          "quests": 86,
+          "grind": 2050.8682,
+          "travel": 28340.1536
+        },
+        "searched": {
+          "mean": 96913.9979,
+          "p05": 75890.856,
+          "median": 93118.667,
+          "p95": 130416.329,
+          "quests": 88,
+          "grind": 2046.2148,
+          "travel": 28343.4313
+        },
+        "searchEffect": {
+          "mean": -182.549,
+          "mc95HalfWidth": 65.654,
+          "faster": 649
+        }
+      }
+    },
+    "checkpoint": {
+      "control": {
+        "mean": 94193.1538,
+        "p05": 73383.485,
+        "median": 90354.952,
+        "p95": 126486.072,
+        "quests": 92,
+        "grind": 2037.7529,
+        "travel": 26960.4363
+      },
+      "overlay": {
+        "mean": 94192.2784,
+        "p05": 73383.485,
+        "median": 90354.952,
+        "p95": 126486.072,
+        "quests": 92,
+        "grind": 2037.7559,
+        "travel": 26960.7074
+      },
+      "change": {
+        "mean": -0.875,
+        "mc95HalfWidth": 0.863,
+        "faster": 63
+      }
+    }
+  }
+}

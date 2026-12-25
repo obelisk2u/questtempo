@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>QuestTempo · A leveling route, decision by decision</title>
+<meta name="description" content="Explore a generated WoW Forever route, calculate the cost of overlapping objectives and compare eight strategies in simulation.">
+<style>:root {
+  --ink:#193a38; --pine:#176956; --paper:#fbf9f3; --cream:#fffef9; --text:#506361;
+  --line:#d4dcd1; --sea:#e9f2e9; --accent:#bd5a30; --blue:#4865a1; --muted:#c3d6cb;
+  --display:Georgia,"Times New Roman",serif; --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-variant-numeric:tabular-nums; color:var(--ink); background:var(--paper);
+}
+* { box-sizing:border-box }
+body,p,h1,h2,h3,dl,dd { margin:0 }
+h1,h2,h3 { text-wrap:balance; line-height:1.07 }
+h1,h2 { font:normal clamp(44px,6.2vw,82px)/1.03 var(--display); letter-spacing:-.056em }
+h2 { font-size:clamp(34px,4.2vw,52px) }
+h3 { font-size:26px; letter-spacing:-.03em }
+p { color:var(--text) }
+a { color:var(--pine); text-decoration:none; text-underline-offset:5px }
+a:hover { text-decoration:underline }
+button,select,input { font:inherit; color:inherit; cursor:pointer; min-width:0; accent-color:var(--pine) }
+button,select { min-height:40px; border-radius:8px; border:1px solid #b4c5bb; font-size:14px; background:var(--cream); padding:7px 11px; font-weight:600 }
+select { max-width:100% }
+button:hover,select:hover,summary:hover { color:var(--pine); background:var(--sea) }
+button:disabled { opacity:.42; cursor:default }
+:focus-visible { outline:3px solid #ac4c27; outline-offset:3px }
+[hidden] { display:none!important }
+.skip { position:absolute; top:-150px; padding:12px; background:white; z-index:10 }
+.skip:focus { top:0 }
+header,footer,main { max-width:1192px; margin:auto; padding-inline:28px }
+.row,header,nav,.wordmark,.legend,.legend span,.transport,label { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+header,.row,.transport { justify-content:space-between }
+header,footer { padding-block:20px; font-size:14px }
+header { border-bottom:1px solid var(--line) }
+.wordmark { font-size:23px; color:var(--ink); font-weight:720; letter-spacing:-.045em }
+.wordmark:hover { text-decoration:none }
+nav { gap:23px; font-weight:600 }
+nav a { color:var(--ink) }
+footer { border-top:1px solid var(--line); margin-top:45px; color:var(--text) }
+section { padding-top:60px }
+#route { padding-top:36px }
+.intro,.heading { margin-bottom:22px }
+.intro p,.heading p { max-width:78ch; margin-top:11px; font-size:17px; line-height:1.45 }
+.overline { color:var(--pine); text-transform:uppercase; font:600 11px/1.45 var(--mono); letter-spacing:.12em }
+.intro .overline,.heading .overline { margin-bottom:8px }
+.card { border-radius:17px; background:var(--cream); border:1px solid var(--line); box-shadow:0 4px 13px #193a3804; overflow:hidden }
+.caption { font-size:13px; line-height:1.55; color:var(--text) }
+p.caption { margin-top:13px; max-width:110ch }
+.caption b { color:var(--ink) }
+.atlas { display:grid; grid-template-columns:minmax(0,1.62fr) minmax(343px,1fr); grid-template-areas:"map info" "control control" }
+.paper { grid-area:map; background:linear-gradient(110deg,#f7f9ef 15%,#eef3e8 94%); display:flex; flex-direction:column; justify-content:space-between }
+.paperhead { font-size:17px; padding:17px 22px 0; letter-spacing:-.03em }
+.legend { font-size:12px; gap:7px 16px; color:#4b605c; letter-spacing:0 }
+.legend span { gap:6px }
+.swatch { display:inline-block; width:10px; height:10px; border-radius:2px }
+.line,.dashed,.accent { width:18px; height:0; border-top:3px solid var(--pine); border-radius:0 }
+.dashed { border-top:2px dashed #6e8883 }
+.accent { border-color:var(--accent) }
+.green { background:var(--pine) }
+.orange { background:var(--accent) }
+.blue { background:var(--blue) }
+.pale { background:#b9dfce }
+#map { width:100%; position:relative; margin:0 auto; max-width:642px }
+#course,#levels { display:block; width:100% }
+#course { aspect-ratio:600/404 }
+#places { position:absolute; inset:0 }
+.place {
+  position:absolute; transform:translate(-50%,-50%); min-height:0;
+  width:36px; height:36px; border:0; background:none!important; padding:0;
+  display:grid; place-items:center; border-radius:50%; color:var(--ink)
+}
+.pin { display:grid; place-items:center; font-weight:650; width:25px; height:25px; font-size:12px;
+  background:var(--cream); border:1.8px solid #68837e; border-radius:50%; box-shadow:0 0 0 3px #f4f8ed }
+.place[data-visited=true] .pin { color:var(--cream); background:var(--pine); border-color:var(--pine) }
+.place[aria-current=true] { z-index:2 }
+.place[aria-current=true] .pin { background:#a44825; color:white; border-color:#a44825; box-shadow:0 0 0 3px #f8eee2,0 0 0 6px #c94f263b }
+.place:hover .pin,.place:focus-visible .pin { border-color:#a44825; box-shadow:0 0 0 4px #f6c7a4 }
+.location { position:absolute; white-space:nowrap; padding-inline:3px; border-radius:3px; background:#f3f7eeed; font-size:13px; line-height:1.35; letter-spacing:-.01em }
+.top .location { bottom:102% }
+.bottom .location { top:102% }
+.right .location { left:104% }
+.left .location { right:104% }
+.place[aria-current=true] .location { color:#943d1a }
+.paperfoot { color:var(--text); padding:0 22px 16px; font-size:12px }
+.cardinfo { grid-area:info; background:var(--ink); color:white; padding:28px; display:flex; flex-direction:column; gap:20px }
+.cardinfo .overline,.cardinfo p,.cardinfo dt,.jump { color:#d2e6db }
+.cardinfo .pill { color:#ffca9e; border-radius:16px; background:#a8c6ad1f; padding:4px 11px; font-size:13px; font-weight:600 }
+.cardinfo h2 { font-size:clamp(30px,3vw,40px); letter-spacing:-.035em; margin-bottom:9px }
+#stepInfo p { font-size:15.5px; line-height:1.5 }
+#stats { margin-top:auto; display:grid; grid-template-columns:repeat(3,1fr); padding-block:13px; border-block:1px solid #476561 }
+#stats dt,.log strong,.jump { font-size:13px; font-weight:500 }
+#stats dd { font-size:24px; font-weight:540; letter-spacing:-.03em }
+#stepInfo #increment { color:#ffca9e; font-size:13px; margin-top:12px; font-weight:600 }
+.log p { font-size:14px; line-height:1.4; margin-top:3px }
+.jump { flex-direction:column; align-items:stretch; gap:6px }
+.jump select { color:var(--ink) }
+.transport { grid-area:control; padding:15px 22px; border-top:1px solid var(--line); gap:20px }
+.buttons { gap:5px }
+#speed { min-width:68px }
+.buttons svg { vertical-align:middle; fill:none; stroke:currentColor; stroke-width:2 }
+#play { min-width:86px; background:var(--pine); border-color:var(--pine); color:white }
+#play:hover { background:var(--ink) }
+.scrub { flex:1; flex-wrap:nowrap; white-space:nowrap; font:600 12px/1.5 var(--mono) }
+input[type=range] { margin:0; width:100%; height:26px }
+.split,.benchmark { display:grid; grid-template-columns:1fr 1.64fr }
+.controls,.calc,.chartarea,.policy,.studies article { padding:27px }
+.controls,.policy { background:var(--sea) }
+.controls { display:grid; gap:12px }
+label { color:var(--ink); font-weight:600; font-size:14px }
+.controls label { justify-content:space-between; gap:6px }
+output { font:600 16px var(--mono); color:var(--pine) }
+input[type=checkbox] { margin:0; width:17px; height:17px }
+.quiet { background:transparent; min-height:36px }
+.number { display:block; color:var(--pine); font:normal 48px/1.25 var(--display); letter-spacing:-.055em }
+.calc p { font-size:15px }
+#bars { margin:20px 0 16px }
+#bars .row { font-size:14px; margin-bottom:5px }
+.stack { display:flex; height:14px; border-radius:3px; overflow:hidden; margin-bottom:13px }
+details { margin-top:14px; font-size:15px }
+summary { cursor:pointer; color:var(--pine); font-weight:600; padding:5px 0 }
+details p { margin-top:9px; max-width:88ch }
+.equation { color:var(--ink); font:21px/1.4 var(--display) }
+.settings { padding:15px 24px; border-bottom:1px solid var(--line) }
+.benchmark { grid-template-columns:1.95fr 1fr }
+.axis { color:var(--text); font-size:13px; margin-bottom:8px; padding-inline:9px }
+.policyrow { display:grid; grid-template-columns:139px 1fr 65px; text-align:left; gap:10px; align-items:center; width:100%; border:1px solid transparent; padding:10px 8px; font-weight:500 }
+.policyrow strong { text-align:right; font-weight:600 }
+.track { background:#e5eae4; border-radius:3px }
+.track i { display:block; height:12px; background:#829893; border-radius:3px }
+.policyrow[aria-pressed=true] { border:1px solid var(--pine); background:var(--sea); font-weight:650 }
+.policyrow[aria-pressed=true] .track i { background:var(--pine) }
+.policy h3,.studies h3 { margin:7px 0 10px }
+.policy p,.studies article>p { font-size:14px }
+.policy dl { margin-top:16px; font-size:14px }
+.policy dl div { display:flex; justify-content:space-between; border-top:1px solid #cbd9ce; gap:10px; padding:5px 0 }
+.policy dl dd { font-weight:650 }
+.info { border-top:1px solid var(--line); padding:15px 24px }
+.info p+p { margin-top:4px }
+.studies { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+.forecast { margin-bottom:10px; justify-content:space-between }
+#levels { margin:15px auto 8px; max-width:490px }
+#levelChoices { margin:20px 0 10px; display:grid; grid-template-columns:repeat(5,1fr); gap:6px }
+#levelChoices button { padding-inline:4px }
+#levelChoices [aria-pressed=true] { color:white; background:var(--pine); border-color:var(--pine) }
+.readout { background:var(--sea); padding:12px 16px; border-radius:8px; color:var(--ink) }
+#stress { font-size:13px; margin-block:15px }
+.effect { position:relative; height:13px; background:#f0f2ea; margin:4px 0 10px; border-radius:2px }
+.effect * { position:absolute }
+.effect i { top:1px; height:11px }
+.effect .whisker { height:9px; top:2px; border-inline:1px solid var(--ink); background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat }
+.effect .origin { top:-2px; height:17px; width:1px; background:var(--ink) }
+.studies .caption { font-size:13px }
+.method { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; font-size:14px }
+.method b { color:var(--ink) }
+code { color:var(--ink); font-size:.92em; overflow-wrap:anywhere }
+.widthPlot { padding:30px 23px 20px 68px; min-width:0 }
+#sweep { position:relative; margin-right:2px; height:195px }
+#sweep svg { display:block; width:100%; height:100% }
+.tick { position:absolute; width:65px; right:calc(100% + 5px); transform:translateY(-50%); text-align:right; color:var(--text); font-size:12px }
+.point { position:absolute; transform:translate(-50%,-50%); background:none; padding:0; border:none; display:grid; place-items:center; width:32px; min-height:32px; border-radius:50%; color:var(--ink) }
+.point::after { content:""; width:11px; height:11px; background:var(--pine); border-radius:50%; border:1px solid var(--cream) }
+.point[aria-pressed=true]::after { background:var(--accent); box-shadow:0 0 0 3px #bd5a304a }
+.point:hover { background:#1769561a }
+.pointlabel { position:absolute; transform:translateX(-50%); top:calc(100% + 9px); font-size:13px }
+.pointlabel.highlight { font-weight:700; color:#9e4521 }
+#sweepKey { margin:42px 0 0 -42px }
+.widthslider { justify-content:space-between }
+@media (max-width:960px) {
+  .cardinfo { padding:21px; gap:16px }
+  .atlas { grid-template-columns:minmax(0,1.5fr) minmax(314px,1fr) }
+  .intro p,.heading p { font-size:16px }
+  .benchmark { grid-template-columns:1.6fr 1fr }
+  .studies article,.chartarea,.controls,.policy,.calc { padding:19px }
+  .location { font-size:11px }
+  .policyrow { grid-template-columns:120px 1fr 55px; font-size:13px; gap:7px }
+  .method { grid-template-columns:1fr; gap:12px }
+}
+@media (max-width:775px) {
+  header,footer,main { padding-inline:16px }
+  header { padding-block:13px; gap:12px }
+  nav { gap:14px; font-size:13px }
+  section { padding-top:44px }
+  #route { padding-top:24px }
+  .intro,.heading { margin-bottom:18px }
+  .intro p,.heading p { font-size:15px }
+  .widthPlot { padding-left:58px; padding-right:13px }
+  .pointlabel,.tick { font-size:11px }
+  .atlas { grid-template-columns:1fr; grid-template-areas:"map" "control" "info" }
+  #map { max-width:530px }
+  .paperhead,.paperfoot { padding-inline:14px }
+  .paperhead { padding-top:13px }
+  .paperfoot { padding-bottom:11px }
+  .transport { padding:13px 15px; gap:10px }
+  .cardinfo { gap:13px }
+  .cardinfo h2 { font-size:34px }
+  #stats { padding-block:9px }
+  .split,.studies,.benchmark { grid-template-columns:1fr }
+  .settings { padding:13px 16px }
+  .chartarea { padding:14px 8px }
+  .settings label { width:100%; justify-content:space-between }
+  .settings select { width:62% }
+  .info { padding-inline:16px }
+  .studies article { min-width:0 }
+  .intro .overline { font-size:10px; letter-spacing:.08em }
+}
+@media (max-width:550px) {
+  h1 { font-size:clamp(36px,9vw,46px) }
+  nav { width:100%; justify-content:space-between; gap:5px }
+  .paperhead { gap:5px }
+  .paperhead .legend { gap:9px }
+  .paperfoot { gap:2px; font-size:11px }
+  .transport { gap:3px 7px }
+  .scrub { order:1; flex-basis:100% }
+  .location { font-size:10.5px; padding-inline:2px }
+  .pin { width:20px; height:20px; font-size:10px }
+  .place { width:27px; height:27px }
+  .top .location { bottom:100% }
+  .buttons button { min-height:38px; padding-inline:9px }
+  #play { min-width:72px }
+  #speed { min-width:52px }
+  .legend { gap:12px; font-size:11px }
+  .policyrow { grid-template-columns:111px 1fr 53px; font-size:12px; gap:6px }
+  #levelChoices button { font-size:12px }
+  #stats dd { font-size:21px }
+  footer { justify-content:flex-start }
+}
+@media (max-width:430px) {
+  nav { font-size:12px; display:grid; grid-template-columns:repeat(3,1fr); gap:4px }
+}
+@media (max-width:380px) {
+  .settings label { display:grid; grid-template-columns:65px 1fr }
+  .settings select { width:100%; padding-inline:6px; font-size:13px }
+  .location { font-size:9.5px }
+  .pointlabel { font-size:10px }
+  .point { width:25px; min-height:25px }
+  .transport select { font-size:12px; padding-inline:3px }
+  .buttons button { padding-inline:7px }
+  #play { min-width:65px }
+  .paperhead { flex-direction:column; align-items:flex-start }
+  .intro .overline { font-size:9px }
+  .cardinfo { padding:16px }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the demo</a>
+<header>
+  <a class="wordmark" href="#main">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="10" fill="#193a38"/>
+      <path d="M8 23 15 10 26 15 20 25 8 23" stroke="#fffdf8" stroke-width="1.8" fill="none"/>
+      <circle cx="8" cy="23" r="3" fill="#fffdf8"/><circle cx="15" cy="10" r="3" fill="#fffdf8"/>
+      <rect x="22.7" y="11.7" width="6.6" height="6.6" fill="#ffa56d" transform="rotate(45 26 15)"/>
+    </svg>QuestTempo
+  </a>
+  <nav aria-label="Explore"><a href="#route">Route</a><a href="#overlap">Objectives</a><a href="#compare">Strategies</a><a href="#beam">Search</a><a href="#evidence">Evidence</a><a href="#notes">Sources</a></nav>
+</header>
+<main id="main">
+<noscript>The interactive charts require JavaScript. They run locally and make no network requests.</noscript>
+<section id="route">
+  <div class="intro">
+    <div class="overline">WoW Forever &nbsp; / &nbsp; Dwarf Warrior &nbsp; / &nbsp; Simulation</div>
+    <h1>One valley, 24 decisions.</h1>
+    <p>QuestTempo searches for a route that minimizes expected time to a target level. Follow the opening of a generated guide to see how travel, rewards and level requirements shape the order.</p>
+  </div>
+  <div class="atlas card">
+    <div class="paper">
+      <div class="paperhead row">
+        <strong id="region"></strong>
+        <div class="legend">
+          <span><i class="swatch line"></i>Traveled</span>
+          <span><i class="swatch accent"></i>Current</span>
+          <span><i class="swatch dashed"></i>Ahead</span>
+        </div>
+      </div>
+      <div id="map" role="group" aria-label="Schematic course. Select a location to cycle through its visits.">
+        <svg id="course" viewBox="0 0 600 404" aria-hidden="true">
+          <defs>
+            <pattern id="grid" x="10" y="10" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M0 2V0H2M30 0H32V2M32 30V32H30M2 32H0V30" fill="none" stroke="#cfd8ca" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="600" height="404" fill="url(#grid)"/>
+          <g id="paths"></g>
+        </svg>
+        <div id="places"></div>
+      </div>
+      <div class="paperfoot row">
+        <span>Schematic · dots are illustrative waypoints</span>
+        <span>Select a stop to cycle visits</span>
+      </div>
+    </div>
+    <aside class="cardinfo">
+      <div class="row">
+        <span class="overline" id="stepNumber"></span>
+        <span class="pill" id="kind"></span>
+      </div>
+      <div id="stepInfo" aria-live="polite" aria-atomic="true">
+        <h2 id="label"></h2>
+        <p id="detail"></p><p id="increment"></p>
+      </div>
+      <dl id="stats">
+        <div><dt>Elapsed (m:s)</dt><dd id="elapsed"></dd></div>
+        <div><dt>Level</dt><dd id="level"></dd></div>
+        <div><dt>Total XP</dt><dd id="xp"></dd></div>
+      </dl>
+      <div class="log"><strong>Active after this decision</strong><p id="tasks"></p></div>
+      <label class="jump">Inspect a decision<select id="jump"></select></label>
+    </aside>
+    <div class="transport">
+      <div class="row buttons">
+        <button id="restart" aria-label="Return to first decision" title="Return to first decision"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 3V13M12 3 7 8 12 13"/></svg></button>
+        <button id="back" aria-label="Previous decision" title="Previous decision">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m11 3-5 5 5 5"/></svg>
+        </button>
+        <button id="play">Play</button>
+        <button id="next" aria-label="Next decision" title="Next decision">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m5 3 5 5-5 5"/></svg>
+        </button>
+      </div>
+      <label class="scrub"><span id="scrubText">Decision</span><input type="range" min="1" max="24" id="scrub" aria-label="Decision number"></label>
+      <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="0.5">½×</option></select>
+    </div>
+  </div>
+  <p class="caption"><b>One precomputed replay.</b> The simulation starts at zero XP and opens here on the first hunt. Numbers mark each stop’s first or most recent decision. Playback advances one decision per tick. Adjacent counters share a marker. The lines and waypoint bends are hand-drawn. This diagram is unsuitable for in-game navigation.</p>
+</section>
+<section id="overlap">
+  <div class="heading">
+    <div class="overline">01 &nbsp; / &nbsp; Live calculation &nbsp; / &nbsp; Synthetic example</div>
+    <h2>What does a second quest cost?</h2>
+    <p>A wolf can count toward a kill target and drop a pelt in the same fight. A nearby errand can share the trip. Adjust the requirements and see how much time is counted twice when each quest is priced alone.</p>
+  </div>
+  <div class="card split">
+    <div class="controls">
+      <label>Wolves to defeat <output id="killsOut" for="kills"></output><input type="range" id="kills" min="1" max="30" value="12"></label>
+      <label>Pelts to gather <output id="peltsOut" for="pelts"></output><input type="range" id="pelts" min="1" max="20" value="8"></label>
+      <label>Drop probability <output id="dropOut" for="drop"></output><input type="range" id="drop" min="5" max="100" step="5" value="50"></label>
+      <div class="row">
+        <label><input type="checkbox" id="errand" checked> Nearby errand</label>
+        <button id="reset" class="quiet">Reset</button>
+      </div>
+    </div>
+    <div class="calc" aria-live="polite">
+      <div class="overline">Expected time saved</div>
+      <strong class="number" id="savings"></strong>
+      <p id="shared"></p>
+      <div id="bars"></div>
+      <div class="legend"><span><i class="swatch green"></i>Fights</span><span><i class="swatch blue"></i>Round trips</span><span><i class="swatch orange"></i>Errand</span></div>
+    </div>
+  </div>
+  <details>
+    <summary>How the shared stopping time works</summary>
+    <p>Suppose a fight takes 15 seconds, each trip takes two minutes round trip and a nearby errand adds 45 seconds on site. Separate visits require two trips, or three with the errand. A combined visit requires one. These are illustrative inputs.</p>
+    <p>Let <i>k</i> be the kill target and <i>m</i> the required pelts. Each kill independently drops at most one pelt with probability <i>p</i>. After <i>k</i> kills the pelt count <i>B</i> has a binomial distribution. Each missing pelt needs another 1/<i>p</i> kills on average. This gives the exact expectation below, evaluated in the browser by summing binomial probabilities.</p>
+    <p class="equation">Expected shared kills = <i>k</i> + E[max(0, <i>m</i> − <i>B</i>)] / <i>p</i></p>
+    <p>Separate visits cost <i>k</i> + <i>m</i>/<i>p</i> expected kills. The example ignores interference, respawns, interruptions and changes in fight duration. It illustrates shared credit independently of the route replay.</p>
+  </details>
+</section>
+<section id="compare">
+  <div class="heading">
+    <div class="overline">02 &nbsp; / &nbsp; Precomputed simulations &nbsp; / &nbsp; Levels 1–20</div>
+    <h2>Hold the simulator fixed. Change the route.</h2>
+    <p>Eight policies face the same evaluation conditions within each setting. Compare their averages or inspect the slower runs. Select a policy to see its trade-offs.</p>
+  </div>
+  <div class="card">
+    <div class="row settings">
+      <label>Parameters<select id="assumptions"><option value="fixed">Fixed</option><option value="varying">Varying</option></select></label>
+      <label>Compare<select id="metric">
+        <option value="mean">Mean time</option><option value="median">Median time</option>
+        <option value="p90">90th percentile</option><option value="p95">95th percentile</option>
+        <option value="cvar90">Slowest 10% mean</option><option value="travel">Travel time</option>
+        <option value="grind">Grinding kills</option><option value="turns">Quest turn-ins</option><option value="xph">XP per hour</option>
+      </select></label>
+    </div>
+    <div class="benchmark">
+      <div class="chartarea">
+        <div class="row axis"><span>Policy</span><span id="units"></span></div>
+        <div id="policyRows" role="group" aria-label="Select a strategy"></div>
+      </div>
+      <aside class="policy" aria-live="polite">
+        <div class="overline">Selected policy</div>
+        <h3 id="policyName"></h3>
+        <p id="policyComparison"></p>
+        <dl id="policyStats"></dl>
+      </aside>
+    </div>
+    <div class="caption info"><p id="settingNote"></p><p>Time includes the fallback work needed to reach level 20. Failed actions include unaffordable purchases or training. The authored comparison uses the historical service plan. No complete live run validates these estimates.</p></div>
+  </div>
+</section>
+<section id="beam">
+  <div class="heading">
+    <div class="overline">03 &nbsp; / &nbsp; Precomputed search experiments</div>
+    <h2>Does a wider beam help?</h2>
+    <p>Beam search keeps a limited set of promising partial routes. Raising the width lets more choices survive each round. The level 20 experiment found a slower route at width 100 than at 50, despite evaluating more candidates.</p>
+  </div>
+  <div class="card">
+    <div class="row settings">
+      <label>Horizon<select id="horizon"><option value="convergence">Levels 1–20</option><option value="shortSweep">Levels 1–6</option></select></label>
+      <label>Measure<select id="measure">
+        <option value="mean">Route time (min)</option>
+        <option value="states">Expansions</option>
+        <option value="proposals">Proposals</option>
+        <option value="wallSeconds">Wall time (s)</option>
+        <option value="peakMiB">Memory (MiB)</option>
+      </select></label>
+    </div>
+    <div class="benchmark">
+      <div class="widthPlot">
+        <div id="sweep" role="group" aria-label="Select a beam width"></div>
+        <p class="caption" id="sweepKey"></p>
+      </div>
+      <aside class="policy" aria-live="polite">
+        <label class="widthslider">Beam width <output id="widthOut" for="width"></output><input id="width" type="range" min="0" max="5" value="3"></label>
+        <dl id="searchStats"></dl>
+      </aside>
+    </div>
+    <div class="caption info">
+      At each width, 96 simulations selected the raw or locally improved plan. A separate 256 estimated its time. Wall time includes setup and evaluation. Peak memory covers one process. The shorter horizon is a separate scaling test.
+    </div>
+  </div>
+</section>
+<section id="evidence">
+  <div class="heading">
+    <div class="overline">04 &nbsp; / &nbsp; Separate studies</div>
+    <h2>Where predictions need more evidence</h2>
+    <p>One early run can expose a mismatch. Stress tests can show where to look next. The two studies below start from different states and answer different questions.</p>
+  </div>
+  <div class="studies">
+    <article class="card">
+      <div class="overline">Levels 1–6 &nbsp; / &nbsp; One observed run</div>
+      <h3>Time to each level</h3>
+      <label class="forecast">Forecast<select id="forecast"><option value="varying">Varying parameters</option><option value="fixed">Fixed parameters</option></select></label>
+      <p>The shaded range spans the 5th to 95th percentiles of an earlier forecast. Dots show cumulative minutes for one run with that guide.</p>
+      <svg id="levels" viewBox="0 0 420 240" role="img" aria-label="Cumulative progression in minutes. Select levels below for exact values."></svg>
+      <div class="legend"><span><i class="swatch green"></i>Median</span><span><i class="swatch pale"></i>90% range</span><span><i class="swatch orange"></i>Observed</span></div>
+      <div id="levelChoices" role="group" aria-label="Inspect a level"></div>
+      <p class="readout" id="residual" aria-live="polite"></p>
+    </article>
+    <article class="card">
+      <div class="overline">Levels 6–30 &nbsp; / &nbsp; Simulated continuation</div>
+      <h3>Changing one assumption</h3>
+      <p>Each bar is the shift in mean completion time across 1,024 paired simulations relative to the reference continuation.</p>
+      <div id="stress"></div>
+      <p class="caption">Signed differences are in minutes. Whiskers are simultaneous 95% normal intervals using a Bonferroni adjustment across eight tests. The scenarios perturb different quantities by different amounts. The bar lengths depend on the chosen ranges and cannot establish a universal ranking of parameter importance.</p>
+    </article>
+  </div>
+</section>
+<section id="notes">
+  <div class="heading"><div class="overline">05 &nbsp; / &nbsp; Methods and attribution</div><h2>What runs in the browser</h2></div>
+  <div class="method">
+    <p><b>Replay.</b> <span id="source"></span> The opener comes from a previously optimized guide. A replay through the expanded model gives the displayed times and XP. The search is approximate and has no global optimality certificate.</p>
+    <p><b>Studies.</b> The controls select stored aggregate results. Only the shared-objective calculator recomputes a cost from new assumptions. This page runs locally without game files. Rebuild it from <code>studies/route.json</code> and <code>studies/results.json</code> with <code>python tools/build_site.py</code>.</p>
+    <p><b>Provenance.</b> <span id="inputs"></span> The progression panel uses only rounded level milestones. All other panels show model output or an explicitly synthetic calculation.</p>
+  </div>
+</section>
+</main>
+<footer class="row"><strong>QuestTempo</strong><span>Independent research project · Unaffiliated with Blizzard or Questie</span><a href="#main">Back to top ↑</a></footer>
+<script id="study" type="application/json">{"route":{"title":"Coldridge Valley","width":100,"height":100,"source":"Opening 24 decisions of a generated Dwarf Warrior itinerary, replayed from zero XP under the level 30 model. Times are simulated elapsed seconds rounded to the nearest second. Stops use a coarse local layout. All waypoint bends and connections were drawn by hand for this illustration. Labels are editorial summaries.","inputs":"QuestTempo simulation output. Sources include data from Efficient Games (efficient.games) and the Forever guide\u2019s players (guide.wow4ever.se), each licensed under CC BY 4.0. The model also uses World of Warcraft mechanics and Shortest Path Forever for travel estimates. This diagram abbreviates objectives and omits map assets, quest records, terrain cells and player traces.","steps":[{"kind":"pickup","label":"Wolf supplies","detail":"Start the supply task before heading southwest. Kill credit alone cannot satisfy a collection requirement.","task":"Supplies","path":[[68,36],[68,36]],"via":[],"seconds":5,"level":1,"xp":0,"fights":0},{"kind":"objective","label":"Gather eight drops","detail":"Stay until eight pieces have dropped. The number of pulls varies even when the route stays fixed.","task":"Supplies","path":[[68,36],[68,42],[60,44]],"via":[[68,42]],"seconds":340,"level":2,"xp":680,"fights":15},{"kind":"turnin","label":"Return the supplies","detail":"Return to the starting post. The reward and the next pickup share a stop.","task":"Supplies","path":[[60,44],[68,42],[68,36]],"via":[[68,42]],"seconds":387,"level":2,"xp":760,"fights":0},{"kind":"pickup","label":"Westbound mail","detail":"Carry this task across the next two hunts. The recipient is already on the planned western loop.","task":"Westbound mail","path":[[68,36],[68,36]],"via":[],"seconds":391,"level":2,"xp":760,"fights":0},{"kind":"pickup","label":"Cave patrol","detail":"Add a fixed kill count at the southern camp. The mail can wait while this shorter loop closes.","task":"Cave patrol","path":[[68,36],[55,36],[46,45],[36,45],[32,58]],"via":[[55,36],[46,45],[36,45]],"seconds":441,"level":2,"xp":760,"fights":0},{"kind":"objective","label":"Clear 14 targets","detail":"Work south from the camp. The guide includes a level check before the hunt.","task":"Cave patrol","path":[[32,58],[32,65],[40,72]],"via":[[32,65]],"seconds":847,"level":3,"xp":1624,"fights":14},{"kind":"turnin","label":"Collect a weapon","detail":"Take the reward back at camp. The guide checks whether the new hammer improves the current weapon.","task":"Cave patrol","path":[[40,72],[32,65],[32,58]],"via":[[32,65]],"seconds":886,"level":3,"xp":1984,"fights":0},{"kind":"pickup","label":"Boar hunt","detail":"Pick up the local hunt before delivering the mail. This creates two rewards on the return trip.","task":"Boars","path":[[32,58],[26,58],[16,48],[16,36]],"via":[[26,58],[16,48]],"seconds":919,"level":3,"xp":1984,"fights":0},{"kind":"objective","label":"Hunt 12 boars","detail":"Move west to the nearby hunting ground. Count credited kills here, independent of loot.","task":"Boars","path":[[16,36],[8,36]],"via":[],"seconds":1181,"level":4,"xp":2704,"fights":12},{"kind":"turnin","label":"Close the hunt","detail":"Return to the western post. Stay here to hand over the mail on the next decision.","task":"Boars","path":[[8,36],[16,36]],"via":[],"seconds":1196,"level":4,"xp":2954,"fights":0},{"kind":"turnin","label":"Deliver the mail","detail":"The earlier pickup pays off at the hunting post. No additional walking separates these two rewards.","task":"Westbound mail","path":[[16,36],[16,36]],"via":[],"seconds":1202,"level":4,"xp":3144,"fights":0},{"kind":"pickup","label":"Return mail","detail":"Open the return leg of the delivery before heading back toward camp.","task":"Return mail","path":[[16,36],[16,36]],"via":[],"seconds":1206,"level":4,"xp":3144,"fights":0},{"kind":"pickup","label":"Recover a journal","detail":"Accept the retrieval task now. Its target can wait while the northern delivery runs on a timer.","task":"Journal","path":[[16,36],[16,48],[26,58],[32,58]],"via":[[16,48],[26,58]],"seconds":1239,"level":4,"xp":3144,"fights":0},{"kind":"pickup","label":"Timed delivery","detail":"The guide checks for level four before pickup. Once accepted, this delivery has a five-minute deadline.","task":"Timed delivery","path":[[32,58],[32,58]],"via":[],"seconds":1245,"level":4,"xp":3144,"fights":0},{"kind":"turnin","label":"Reach the inn","detail":"Close the timed task before visiting the trainer. The next pickup starts in the same building.","task":"Timed delivery","path":[[32,58],[44,58],[52,50],[52,22],[60,14]],"via":[[44,58],[52,50],[52,22]],"seconds":1313,"level":4,"xp":3374,"fights":0},{"kind":"pickup","label":"Return the cup","detail":"Carry the cup back toward the same camp as the mail. Both returns now share the southbound walk.","task":"Cup","path":[[60,14],[60,14]],"via":[],"seconds":1317,"level":4,"xp":3374,"fights":0},{"kind":"service","label":"Train at the inn","detail":"Check affordability while already in the settlement. Skill purchases trade current money for future combat options.","task":"","path":[[60,14],[60,14]],"via":[],"seconds":1337,"level":4,"xp":3374,"fights":0},{"kind":"turnin","label":"Return the mail","detail":"Head south with both delivery tasks active. Close the mail at camp while the journal task stays open.","task":"Return mail","path":[[60,14],[52,22],[52,50],[44,58],[32,58]],"via":[[52,22],[52,50],[44,58]],"seconds":1400,"level":4,"xp":3644,"fights":0},{"kind":"turnin","label":"Bring back the cup","detail":"Complete the second delivery at the neighboring counter. Both counters share a symbol at this scale.","task":"Cup","path":[[32,58],[32,58]],"via":[],"seconds":1408,"level":4,"xp":4094,"fights":0},{"kind":"grind","label":"Reach level five","detail":"Revisit the earlier cave patrol area. The stopping rule is a level threshold, so the number of extra fights can change.","task":"","path":[[32,58],[32,65],[40,72]],"via":[[32,65]],"seconds":1659,"level":5,"xp":4809,"fights":11},{"kind":"objective","label":"Retrieve the journal","detail":"Continue east through the cave for one item. The return follows much of the approach in reverse.","task":"Journal","path":[[40,72],[52,84],[64,84],[72,76]],"via":[[52,84],[64,84]],"seconds":1784,"level":5,"xp":4879,"fights":1},{"kind":"turnin","label":"Return the journal","detail":"Backtrack to the southern camp to close the task before leaving the valley.","task":"Journal","path":[[72,76],[64,84],[52,84],[40,72],[32,65],[32,58]],"via":[[64,84],[52,84],[40,72],[32,65]],"seconds":1850,"level":5,"xp":5429,"fights":0},{"kind":"pickup","label":"Pass dispatch","detail":"Pick up a final dispatch at camp. The eastern exit is also the delivery destination.","task":"Dispatch","path":[[32,58],[32,58]],"via":[],"seconds":1854,"level":5,"xp":5429,"fights":0},{"kind":"turnin","label":"Reach the pass","detail":"Hand over the dispatch by the eastern pass. The guide continues beyond this opening section.","task":"Dispatch","path":[[32,58],[44,58],[76,58],[92,49],[92,40]],"via":[[44,58],[76,58],[92,49]],"seconds":1932,"level":5,"xp":5769,"fights":0}]},"strategies":[{"id":"manual","name":"Authored guide","fixed":{"mean":719.703,"median":719.828,"p90":733.012,"p95":736.423,"cvar90":737.539,"xph":13942,"turns":123.12,"travel":398.877,"grind":12.03,"failureRate":0.5752,"se":0.32},"varying":{"mean":906.723,"median":884.058,"p90":1050.067,"p95":1127.432,"cvar90":1154.964,"xph":11229,"turns":117.06,"travel":488.152,"grind":5.59,"failureRate":0.572,"se":8.114}},{"id":"nearest","name":"Nearest objective","fixed":{"mean":754.408,"median":754.636,"p90":771.583,"p95":775.664,"cvar90":777.815,"xph":13302,"turns":120.44,"travel":394.865,"grind":17.84,"failureRate":0.7461,"se":0.425},"varying":{"mean":938.302,"median":910.757,"p90":1083.33,"p95":1176.589,"cvar90":1208.61,"xph":10863,"turns":113.36,"travel":470.417,"grind":9.09,"failureRate":0.778,"se":8.656}},{"id":"greedy","name":"Greedy XP/min","fixed":{"mean":710.606,"median":705.987,"p90":714.672,"p95":717.99,"cvar90":762.024,"xph":14137,"turns":21,"travel":178.133,"grind":1083.38,"failureRate":0.2852,"se":0.905},"varying":{"mean":849.838,"median":819.808,"p90":1008.685,"p95":1100.32,"cvar90":1131.507,"xph":12048,"turns":20.98,"travel":209.479,"grind":1044.19,"failureRate":0.451,"se":8.765}},{"id":"original","name":"Incumbent","fixed":{"mean":570.19,"median":570.05,"p90":576.017,"p95":578.133,"cvar90":578.71,"xph":17595,"turns":44,"travel":179.032,"grind":838.93,"failureRate":0.168,"se":0.145},"varying":{"mean":696.807,"median":662.92,"p90":863.883,"p95":956.01,"cvar90":977.053,"xph":14802,"turns":44.0,"travel":212.264,"grind":787.46,"failureRate":0.535,"se":8.877}},{"id":"new","name":"Fresh search","fixed":{"mean":575.862,"median":575.845,"p90":581.716,"p95":583.751,"cvar90":584.44,"xph":17422,"turns":50.0,"travel":198.837,"grind":658.01,"failureRate":0.0664,"se":0.149},"varying":{"mean":697.731,"median":663.873,"p90":860.504,"p95":938.51,"cvar90":965.062,"xph":14748,"turns":49.98,"travel":238.666,"grind":574.24,"failureRate":0.105,"se":8.488}},{"id":"mean","name":"Robust mean","fixed":{"mean":578.513,"median":578.494,"p90":584.924,"p95":586.464,"cvar90":587.397,"xph":17342,"turns":44.0,"travel":182.601,"grind":870.57,"failureRate":0.6729,"se":0.159},"varying":{"mean":700.433,"median":665.193,"p90":874.313,"p95":961.698,"cvar90":987.853,"xph":14729,"turns":43.98,"travel":217.606,"grind":814.07,"failureRate":0.685,"se":8.996}},{"id":"p90","name":"Robust P90","fixed":{"mean":577.463,"median":568.089,"p90":625.767,"p95":630.905,"cvar90":631.701,"xph":17400,"turns":42.98,"travel":184.352,"grind":881.31,"failureRate":0.2637,"se":0.743},"varying":{"mean":723.436,"median":701.04,"p90":879.176,"p95":955.494,"cvar90":984.975,"xph":14201,"turns":42.96,"travel":221.884,"grind":841.76,"failureRate":0.596,"se":8.339}},{"id":"cvar90","name":"Robust CVaR","fixed":{"mean":656.186,"median":655.688,"p90":663.373,"p95":665.499,"cvar90":666.304,"xph":15289,"turns":95.9,"travel":350.486,"grind":208.27,"failureRate":0.5684,"se":0.165},"varying":{"mean":800.519,"median":787.094,"p90":904.691,"p95":938.93,"cvar90":964.109,"xph":12646,"turns":95.71,"travel":443.216,"grind":177.24,"failureRate":0.633,"se":5.621}}],"sweeps":{"convergence":[{"width":10,"states":3279,"proposals":112354,"wallSeconds":10.22,"peakMiB":136.12,"mean":585.096,"se":0.377},{"width":24,"states":7835,"proposals":249450,"wallSeconds":16.44,"peakMiB":159.97,"mean":584.064,"se":0.302},{"width":50,"states":16259,"proposals":533199,"wallSeconds":35.01,"peakMiB":218.14,"mean":575.157,"se":0.287},{"width":100,"states":32459,"proposals":1094120,"wallSeconds":65.58,"peakMiB":315.88,"mean":597.618,"se":2.201},{"width":250,"states":80973,"proposals":2796940,"wallSeconds":168.33,"peakMiB":663.36,"mean":574.764,"se":1.179},{"width":500,"states":161723,"proposals":5532426,"wallSeconds":325.03,"peakMiB":1174.02,"mean":574.449,"se":1.172}],"shortSweep":[{"width":10,"states":759,"proposals":24598,"wallSeconds":1.46,"peakMiB":105.73,"mean":39.663,"se":0.068},{"width":24,"states":1787,"proposals":59986,"wallSeconds":3.04,"peakMiB":122.12,"mean":38.781,"se":0.084},{"width":50,"states":3659,"proposals":124262,"wallSeconds":5.87,"peakMiB":144.56,"mean":38.781,"se":0.084},{"width":100,"states":7259,"proposals":245981,"wallSeconds":11.31,"peakMiB":187.89,"mean":38.585,"se":0.088},{"width":250,"states":17973,"proposals":615505,"wallSeconds":28.39,"peakMiB":315.59,"mean":38.585,"se":0.088},{"width":500,"states":35723,"proposals":1229109,"wallSeconds":58.5,"peakMiB":536.23,"mean":38.585,"se":0.088},{"width":1000,"states":71223,"proposals":2450102,"wallSeconds":117.26,"peakMiB":972.34,"mean":38.585,"se":0.088},{"width":2000,"states":141442,"proposals":4871192,"wallSeconds":229.33,"peakMiB":1838.48,"mean":38.527,"se":0.092}]},"progression":[{"level":2,"observed":2.533,"median":2.63,"p05":2.313,"p95":4.619,"fixed":{"median":2.426,"p05":2.256,"p95":2.631}},{"level":3,"observed":9.783,"median":11.986,"p05":9.963,"p95":16.65,"fixed":{"median":10.442,"p05":9.51,"p95":12.428}},{"level":4,"observed":15.483,"median":20.315,"p05":16.727,"p95":28.064,"fixed":{"median":17.79,"p05":15.885,"p95":19.982}},{"level":5,"observed":24.467,"median":30.2,"p05":25.569,"p95":39.921,"fixed":{"median":25.903,"p05":24.606,"p95":28.274}},{"level":6,"observed":44.667,"median":49.17,"p05":42.485,"p95":61.624,"fixed":{"median":41.707,"p05":39.572,"p95":44.438}}],"sensitivity":[{"name":"Cash per kill \u221220%","delta":18.005,"low":13.806,"high":22.203},{"name":"Fight time \u00d71.2 at level 20+","delta":38.713,"low":36.913,"high":40.512},{"name":"Density \u221220% for level 20+ mobs","delta":156.659,"low":149.27,"high":164.048},{"name":"Respawn time \u221220%","delta":-123.739,"low":-131.635,"high":-115.842},{"name":"Boar drop rates halved","delta":3.213,"low":1.88,"high":4.546},{"name":"No Arms or Rush benefit","delta":28.856,"low":27.343,"high":30.368},{"name":"Flagged offers unavailable","delta":7.711,"low":6.381,"high":9.041},{"name":"Travel scale +20%","delta":48.126,"low":47.542,"high":48.71}]}</script>
+<script>(() => {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+  const put = (id, value) => { $(id).textContent = value; };
+  const format = (v, d = 0) => v.toLocaleString('en-US', {
+    minimumFractionDigits: d, maximumFractionDigits: d,
+  });
+  const signed = v => (v < 0 ? '−' : v > 0 ? '+' : '') + format(Math.abs(v), 1);
+  const clock = seconds => [Math.floor(seconds / 60), seconds % 60]
+    .map(i => String(i).padStart(2, '0')).join(':');
+  const data = JSON.parse($('study').textContent);
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  function svg(parent, tag, attrs) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    parent.append(node);
+    return node;
+  }
+
+  // One publication schematic. A place can contain several ordered actions.
+  const {route} = data;
+  const steps = route.steps;
+  const kinds = {pickup: 'Pickup', objective: 'Objective', turnin: 'Turn-in',
+                 service: 'Training', grind: 'Grind'};
+  const project = ([x, y]) => [x * 600 / route.width, y * 440 / route.height];
+  const names = {
+    '68,36': ['Starting post', 'top'],
+    '60,44': ['Wolves', 'bottom'],
+    '16,36': ['West post', 'top'],
+    '8,36': ['Boars', 'bottom'],
+    '32,58': ['Camp', 'top'],
+    '60,14': ['Inn', 'right'],
+    '40,72': ['Cave · grind', 'right'],
+    '72,76': ['Journal', 'right'],
+    '92,40': ['Pass', 'top'],
+  };
+  const places = new Map();
+  const log = new Set(), logs = [];
+  put('region', route.title);
+  put('source', route.source);
+  put('inputs', route.inputs);
+  steps.forEach((step, i) => {
+    const target = step.path.at(-1);
+    const key = target.join(',');
+    if (!places.has(key)) places.set(key, {point: target, visits: []});
+    places.get(key).visits.push(i);
+    $('jump').add(new Option((i + 1) + ' · ' + step.label, i));
+    if (step.kind === 'pickup') log.add(step.task);
+    if (step.kind === 'turnin') log.delete(step.task);
+    logs.push(Array.from(log));
+  });
+
+  let selected = 0, timer = null;
+  for (const [key, place] of places) {
+    const [name, side] = names[key];
+    const [x, y] = project(place.point);
+    const button = el('button', 'place ' + side);
+    button.style.left = x / 6 + '%';
+    button.style.top = y / 4.04 + '%';
+    button.title = name + ' · Decisions ' + place.visits.map(i => i + 1).join(', ');
+    button.append(el('span', 'pin'), el('span', 'location', name));
+    $('places').append(button);
+    place.button = button;
+    place.name = name;
+    button.onclick = () => choose(place.next);
+  }
+
+  function drawLeg(step, state) {
+    const ahead = state === 'ahead', active = state === 'current';
+    const color = ahead ? '#75958d' : active ? '#bd5a30' : '#176956';
+    const points = step.path.map(project);
+    if (points.length < 3 && points[0].join() === points[1].join()) return;
+    const group = svg($('paths'), 'g', {fill: color});
+    // Sort each future edge before drawing it so a return trip never
+    // paints over the dashed line in the opposite direction.
+    if (ahead) {
+      points.slice(1).forEach((end, i) => {
+        const [start, finish] = [points[i], end].sort((a, b) => a[0]-b[0] || a[1]-b[1]);
+        svg(group, 'line', {
+          x1:start[0], y1:start[1], x2:finish[0], y2:finish[1],
+          stroke:color, 'stroke-linecap':'round', 'stroke-width':2.6, 'stroke-dasharray':'6 6',
+        });
+      });
+    } else svg(group, 'polyline', {
+      points: points.join(' '), stroke: color, fill: 'none',
+      'stroke-width': active ? 5.5 : 3.7,
+      'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+    });
+    for (const [x, y] of points.slice(1, -1)) {
+      svg(group, 'circle', {cx: x, cy: y, r: active ? 4.9 : 4, stroke: '#f5f7ef', 'stroke-width': 1.4});
+    }
+    if (!active) return;
+    if (timer !== null && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const dot = svg(group, 'circle', {r:6.2, fill:'#193a38', stroke:'white', 'stroke-width':2});
+      const motion = svg(dot, 'animateMotion', {
+        begin:'indefinite', dur:(1 / Number($('speed').value)) + 's',
+        path:'M' + points.join(' L'), fill:'freeze',
+      });
+      if (motion.beginElement) motion.beginElement();
+      else dot.remove();
+    }
+    // The arrow follows the longest visible segment, including return trips.
+    let length = 0, arrow = '';
+    points.slice(1).forEach(([x, y], i) => {
+      const [a, b] = points[i];
+      const span = Math.hypot(x-a, y-b);
+      if (span > length) {
+        length = span;
+        arrow = 'translate(' + (x+a)/2 + ' ' + (y+b)/2 + ') rotate(' +
+          (Math.atan2(y-b, x-a) * 180 / Math.PI) + ')';
+      }
+    });
+    if (length > 30) svg(group, 'path', {
+      d: 'M-6 -8 8 0 -6 8Z', transform: arrow,
+    });
+  }
+
+  function show(index) {
+    selected = index;
+    const step = steps[index], position = index + 1;
+    $('paths').replaceChildren();
+    for (let i = steps.length - 1; i > index; i--) drawLeg(steps[i], 'ahead');
+    for (let i = 0; i < index; i++) drawLeg(steps[i], 'past');
+    drawLeg(step, 'current');
+    for (const place of places.values()) {
+      const {button, visits, name} = place;
+      const current = visits.includes(index), next = visits.find(i => i > index);
+      const shown = visits.filter(i => i <= index).at(-1) ?? visits[0];
+      place.next = current ? next ?? visits[0] : shown;
+      button.firstChild.textContent = String(shown + 1);
+      button.dataset.visited = String(index >= visits[0]);
+      button.setAttribute('aria-current', current);
+      button.setAttribute('aria-label', name + '. Show decision ' + (place.next + 1) + '. ' + steps[place.next].label);
+    }
+    put('stepNumber', 'Decision ' + position + ' / ' + steps.length);
+    put('kind', kinds[step.kind]);
+    put('label', step.label);
+    put('detail', step.detail);
+    const before = steps[index-1] ?? {xp:0, seconds:0};
+    const changes = [clock(step.seconds - before.seconds) + ' this step'];
+    if (step.fights) changes.push(step.fights + (step.fights === 1 ? ' fight' : ' fights'));
+    if (step.xp > before.xp) changes.push('+' + format(step.xp-before.xp) + ' XP');
+    put('increment', changes.join(' · '));
+    put('elapsed', clock(step.seconds));
+    put('level', step.level);
+    put('xp', format(step.xp));
+    put('tasks', logs[index].join(' · ') || 'No open tasks');
+    put('scrubText', position + ' / ' + steps.length);
+    $('scrub').value = position;
+    $('scrub').setAttribute('aria-valuetext', 'Decision ' + position + ', ' + step.label);
+    $('jump').value = index;
+    $('restart').disabled = $('back').disabled = index === 0;
+    $('next').disabled = position === steps.length;
+    if (position === steps.length) pause();
+  }
+
+  function pause() {
+    clearInterval(timer);
+    timer = null;
+    $('paths').querySelector('animateMotion')?.parentNode.remove();
+    put('play', selected === steps.length - 1 ? 'Replay' : 'Play');
+  }
+  function play() {
+    if (selected === steps.length - 1) show(0);
+    put('play', 'Pause');
+    timer = setInterval(() => show(selected + 1), 3200 / Number($('speed').value));
+    show(selected);
+  }
+  function choose(i) {
+    show(i);
+    pause();
+  }
+  $('jump').onchange = e => choose(Number(e.target.value));
+  $('scrub').oninput = e => choose(Number(e.target.value) - 1);
+  $('restart').onclick = () => choose(0);
+  $('back').onclick = () => choose(selected - 1);
+  $('next').onclick = () => choose(selected + 1);
+  $('play').onclick = () => timer === null ? play() : pause();
+  $('speed').onchange = () => {
+    if (timer !== null) { pause(); play(); }
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  // Open on the first hunt with both an active leg and a visible return.
+  show(1);
+
+  // Conditional expectation after k kills. Dynamic programming also handles p = 1.
+  function sharedKills(k, m, p) {
+    const mass = Array(k + 1).fill(0);
+    mass[0] = 1;
+    for (let trial = 1; trial <= k; trial++) {
+      for (let j = trial; j >= 0; j--) {
+        mass[j] = mass[j] * (1 - p) + (j ? mass[j-1] * p : 0);
+      }
+    }
+    return k + mass.reduce((sum, prob, j) => sum + prob * Math.max(0, m-j), 0) / p;
+  }
+  function calculate() {
+    const k = +$('kills').value, m = +$('pelts').value, p = +$('drop').value / 100;
+    const extra = $('errand').checked;
+    put('killsOut', k);
+    put('peltsOut', m);
+    put('dropOut', format(100 * p) + '%');
+    const solo = k + m / p, joint = sharedKills(k, m, p);
+    const tours = extra ? 3 : 2, errand = extra ? 45 : 0;
+    const seconds = (count, trips) => count * 15 + trips * 120 + errand;
+    const before = seconds(solo, tours), after = seconds(joint, 1);
+    put('savings', format((before - after) / 60, 2) + ' min');
+    put('shared', 'Expected fights fall from ' + format(solo, 2) + ' to ' + format(joint, 2) +
+        '. The combined visit also saves ' + (extra ? 'two round trips.' : 'one round trip.'));
+    $('bars').replaceChildren();
+    function bar(name, count, trips) {
+      const title = el('div', 'row');
+      title.append(el('span', '', name), el('strong', '', format(seconds(count, trips)/60, 2) + ' min'));
+      const track = el('div', 'stack');
+      for (const [cls, value] of [['green', count*15], ['blue', trips*120], ['orange', errand]]) {
+        const portion = el('span', cls);
+        portion.style.width = (100 * value / before) + '%';
+        track.append(portion);
+      }
+      $('bars').append(title, track);
+    }
+    bar('Separate visits', solo, tours);
+    bar('Combined visit', joint, 1);
+  }
+  for (const id of ['kills', 'pelts', 'drop', 'errand']) $(id).oninput = calculate;
+  $('reset').onclick = () => {
+    for (const id of ['kills', 'pelts', 'drop']) $(id).value = $(id).defaultValue;
+    $('errand').checked = true;
+    calculate();
+  };
+  calculate();
+
+  // Each column comes from a matched benchmark. Keep policy order stable.
+  const policies = data.strategies;
+  let picked = 'original';
+  const policyButtons = policies.map(policy => {
+    const button = el('button', 'policyrow');
+    const track = el('span', 'track');
+    track.append(el('i'));
+    button.append(el('span', '', policy.name), track, el('strong'));
+    button.onclick = () => { picked = policy.id; comparison(); };
+    $('policyRows').append(button);
+    return button;
+  });
+  function comparison() {
+    const world = $('assumptions').value, metric = $('metric').value;
+    const unit = {grind:'kills', turns:'quests', xph:'XP/h'}[metric] || 'min';
+    const high = Math.max(...policies.map(p => p[world][metric]));
+    put('units', {grind:'Mean kills', turns:'Mean turn-ins', xph:'Mean XP / hour'}[metric] || 'Minutes');
+    policies.forEach((p, i) => {
+      const button = policyButtons[i];
+      const v = p[world][metric];
+      const label = format(v, metric === 'xph' ? 0 : 1);
+      button.setAttribute('aria-pressed', p.id === picked);
+      button.setAttribute('aria-label', p.name + ', ' + label + ' ' + unit);
+      button.querySelector('i').style.width = 100 * v / high + '%';
+      button.lastChild.textContent = label;
+    });
+    const active = policies.find(p => p.id === picked);
+    const results = active[world];
+    const ref = policies.find(p => p.id === (picked === 'manual' ? 'original' : 'manual'));
+    const difference = results[metric] - ref[world][metric];
+    const descriptions = {
+      manual:'Original authored sequence.',
+      nearest:'Prefers nearby objectives.',
+      greedy:'Prioritizes estimated XP per minute.',
+      original:'An earlier optimized route retained for comparison.',
+      new:'A new search without the earlier action order.',
+      mean:'Selected for low average time across sampled worlds.',
+      p90:'Selected for a low 90th percentile across sampled worlds.',
+      cvar90:'Selected for a low average time in the slowest tenth.',
+    };
+    put('policyName', active.name);
+    put('policyComparison', descriptions[picked] + ' ' + $('metric').selectedOptions[0].textContent + ' differs by ' +
+        signed(difference) + ' ' + unit + ' from “' + ref.name + '” under the same assumptions.');
+    $('policyStats').replaceChildren();
+    for (const [key, val] of [
+      ['Mean time', format(results.mean, 1) + ' min'],
+      ['Mean SE', format(results.se, 2) + ' min'],
+      ['XP per hour', format(results.xph)],
+      ['Mean turn-ins', format(results.turns, 1)],
+      ['Mean grind kills', format(results.grind, 1)],
+      ['Mean travel', format(results.travel, 1) + ' min'],
+      ['Any failed action', format(100*results.failureRate, 1) + '%'],
+    ]) {
+      const line = el('div');
+      line.append(el('dt', '', key), el('dd', '', val));
+      $('policyStats').append(line);
+    }
+    const design = world === 'fixed'
+      ? 'Fixed parameters, 1,024 simulated runs per policy. Gameplay events still vary.'
+      : 'Varying parameters, 200 simulated worlds with five runs per world. Standard errors group runs within worlds.';
+    put('settingNote', design + ' SE measures simulation uncertainty in the mean. Bars start at zero and rescale for each view.');
+  }
+  $('metric').onchange = $('assumptions').onchange = comparison;
+  comparison();
+
+  // Width is categorical. The horizontal spacing does not express a ratio.
+  function sweep() {
+    const rows = data.sweeps[$('horizon').value], metric = $('measure').value;
+    const means = metric === 'mean';
+    const spread = r => means ? r.se : 0;
+    const min = means ? Math.min(...rows.map(r => r.mean - r.se)) : 0;
+    const max = Math.max(...rows.map(r => r[metric] + spread(r)));
+    const interval = (max-min)/4;
+    const power = Math.pow(10, Math.floor(Math.log10(interval)));
+    const step = Math.ceil(interval/power) * power;
+    const low = Math.floor(min/step) * step, high = Math.ceil(max/step) * step;
+    const x = i => 100*(i+0.5)/rows.length;
+    const y = v => 100*(high-v)/(high-low);
+    const box = $('sweep');
+    box.replaceChildren();
+    const plot = svg(box, 'svg', {'aria-hidden':true});
+    for (let j=0; j <= Math.round((high-low)/step); j++) {
+      const val = low + j * step;
+      const top = y(val) + '%';
+      svg(plot, 'line', {x1:'0%', y1:top, x2:'100%', y2:top, stroke:'#d4dcd1'});
+      const axis = val >= 1000000 ? format(val/1000000,1)+'M'
+        : val >= 1000 ? format(val/1000,val%1000 ? 1 : 0)+'k' : format(val,step < 1 ? 1 : 0);
+      const tick = el('span', 'tick', axis);
+      tick.style.top = top;
+      box.append(tick);
+    }
+    const readout = $('width');
+    readout.max = rows.length - 1;
+    const buttons = rows.map((r, i) => {
+      const left = x(i) + '%';
+      const top = y(r[metric]) + '%';
+      if (i > 0) svg(plot, 'line', {
+        x1:x(i-1)+'%', y1:y(rows[i-1][metric])+'%', x2:left, y2:top,
+        stroke:'#78a796', 'stroke-width':2,
+      });
+      if (means) {
+        const l = y(r.mean-r.se)+'%', h = y(r.mean+r.se)+'%';
+        svg(plot,'line',{x1:left,y1:l,x2:left,y2:h,stroke:'#193a38','stroke-width':1.5});
+        for (const edge of [l,h]) svg(plot, 'line', {
+          x1:(x(i)-1)+'%',x2:(x(i)+1)+'%',y1:edge,y2:edge,stroke:'#193a38',
+        });
+      }
+      const mark = el('button', 'point');
+      const label = el('span', 'pointlabel', r.width >= 1000 ? r.width/1000 + 'k' : r.width);
+      label.style.left = mark.style.left = left;
+      mark.style.top = top;
+      mark.title = 'Width ' + r.width + ' · ' + $('measure').selectedOptions[0].textContent +
+                   ' · ' + format(r[metric],Number.isInteger(r[metric]) ? 0 : 2);
+      mark.setAttribute('aria-label',mark.title);
+      mark.onclick = () => { readout.value = i; inspect(); };
+      box.append(label,mark);
+      return {mark, label};
+    });
+    function inspect() {
+      const index = +readout.value, row = rows[index];
+      put('widthOut',format(row.width));
+      readout.setAttribute('aria-valuetext','Width ' + row.width);
+      buttons.forEach(({mark,label}, i) => {
+        mark.setAttribute('aria-pressed', i === index);
+        label.classList.toggle('highlight',i === index);
+      });
+      $('searchStats').replaceChildren();
+      for (const [label,val] of [
+        ['Mean route time',format(row.mean,2) + ' min'],
+        ['Mean SE',format(row.se,2) + ' min'],
+        ['Expanded states',format(row.states)],
+        ['Proposals',format(row.proposals)],
+        ['Wall time',format(row.wallSeconds,2) + ' s'],
+        ['Peak memory',format(row.peakMiB,1) + ' MiB'],
+      ]) {
+        const line = el('div');
+        line.append(el('dt','',label),el('dd','',val));
+        $('searchStats').append(line);
+      }
+    }
+    readout.oninput = inspect;
+    put('sweepKey','Beam width, shown as equally spaced settings. ' +
+        (means ? 'Vertical marks span one standard error on each side of the mean. Lower is faster.' :
+         'Each point shows the resources used by one search.'));
+    inspect();
+  }
+  $('measure').onchange = $('horizon').onchange = sweep;
+  sweep();
+
+  // The observed milestones come from a different, earlier study than the map.
+  let levelIndex = data.progression.length - 1;
+  const choices = data.progression.map((row, i) => {
+    const button = el('button', '', 'Lv ' + row.level);
+    button.onclick = () => { levelIndex = i; progression(); };
+    $('levelChoices').append(button);
+    return button;
+  });
+  function progression() {
+    const rows = data.progression.map(row =>
+      $('forecast').value === 'fixed' ? {...row, ...row.fixed} : row);
+    const chart = $('levels');
+    chart.replaceChildren();
+    const limit = 10 * Math.ceil(Math.max(...data.progression.map(r => r.p95)) / 10);
+    const x = i => 46 + i * 350 / (rows.length - 1), y = v => 208 - 190 * v / limit;
+    const path = metric => rows.map((row, i) => x(i) + ',' + y(row[metric]));
+    const label = (x, y, text, anchor = 'end') => {
+      svg(chart, 'text', {x, y, 'text-anchor':anchor, fill:'#506361', 'font-size':13}).textContent = text;
+    };
+    for (let tick = 0; tick <= limit; tick += 10) {
+      svg(chart, 'path', {d:'M40 ' + y(tick) + ' H404', stroke:'#d4dcd1'});
+      label(30, y(tick)+4, tick);
+    }
+    svg(chart, 'polygon', {points:path('p05').concat(path('p95').reverse()).join(' '), fill:'#b9dfce'});
+    svg(chart, 'polyline', {points:path('median').join(' '), stroke:'#176956', 'stroke-width':3, fill:'none'});
+    svg(chart, 'path', {d:'M' + x(levelIndex) + ' 14 V208', stroke:'#5e7772', 'stroke-dasharray':'4 4'});
+    rows.forEach((row, i) => {
+      choices[i].setAttribute('aria-pressed', i === levelIndex);
+      svg(chart, 'circle', {cx:x(i), cy:y(row.observed), r:i === levelIndex ? 7 : 5,
+        stroke:'white', 'stroke-width':1.5, fill:'#bd5a30'});
+      label(x(i), 232, 'Lv ' + row.level, 'middle');
+    });
+    const r = rows[levelIndex];
+    put('residual', 'Level ' + r.level + ' took ' + format(r.observed, 1) +
+        ' min. The predicted median was ' + format(r.median, 1) + ' min (' +
+        format(r.p05, 1) + '–' + format(r.p95, 1) + '). The observed difference was ' +
+        signed(r.observed - r.median) + ' min.');
+  }
+  $('forecast').onchange = progression;
+  progression();
+
+  const extent = Math.max(...data.sensitivity.flatMap(s => [Math.abs(s.low), Math.abs(s.high)]));
+  const at = v => 50 * (1 + v / extent);
+  for (const {name, delta, low, high} of data.sensitivity) {
+    const line = el('div', 'row');
+    line.append(el('span', '', name), el('strong', '', signed(delta) + ' min'));
+    const effect = el('div', 'effect');
+    const bar = el('i', delta >= 0 ? 'orange' : 'green');
+    const whisker = el('span', 'whisker');
+    const origin = el('span', 'origin');
+    origin.style.left = '50%';
+    bar.style.left = Math.min(50, at(delta)) + '%';
+    bar.style.width = Math.abs(at(delta) - 50) + '%';
+    whisker.style.left = at(low) + '%';
+    whisker.style.width = (at(high) - at(low)) + '%';
+    effect.title = '95% interval from ' + signed(low) + ' to ' + signed(high) + ' minutes';
+    effect.setAttribute('role', 'img');
+    effect.setAttribute('aria-label', effect.title);
+    effect.append(bar, origin, whisker);
+    $('stress').append(line, effect);
+  }
+})();
+</script>
+</body>
+</html>

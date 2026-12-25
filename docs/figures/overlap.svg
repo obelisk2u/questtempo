@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="652" viewBox="0 0 1120 652" role="img" aria-labelledby="title desc">
+<title id="title">One hunt can satisfy two stopping rules</title><desc id="desc">Kill 12 wolves and obtain eight pelts. Every kill counts for both tasks and drops a pelt independently with p = 0.5.</desc>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0.00" y="0.00" width="1120.00" height="652.00" rx="0" fill="#fbf9f3"/>
+<rect x="0.00" y="0.00" width="1120.00" height="6.00" rx="0" fill="#176956"/>
+<text x="44.00" y="40.00" font-size="15" text-anchor="start" fill="#176956" font-weight="bold" letter-spacing="1.6">QUESTTEMPO   /   WORKED EXAMPLE   /   SYNTHETIC</text>
+<text x="1076.00" y="40.00" font-size="15" text-anchor="end" fill="#506864" font-weight="bold" letter-spacing="1.6">FIG.  09</text>
+<text x="42.00" y="87.00" font-size="38" text-anchor="start" fill="#193a38" font-weight="bold" font-family="Georgia, Times New Roman, serif">One hunt can satisfy two stopping rules</text>
+<text x="44.00" y="120.00" font-size="19" text-anchor="start" fill="#506864">Kill 12 wolves and obtain eight pelts. Every kill counts for both tasks and drops a pelt independently with p = 0.5.</text>
+<rect x="44.00" y="151.00" width="1032.00" height="110.00" rx="9" fill="#dcebe3"/>
+<text x="64.00" y="196.00" font-size="22" text-anchor="start" fill="#176956" font-weight="bold">Pick up both</text>
+<text x="64.00" y="230.00" font-size="17" text-anchor="start" fill="#193a38">Activate before pulling</text>
+<text x="350.00" y="196.00" font-size="22" text-anchor="start" fill="#176956" font-weight="bold">Hunt wolves</text>
+<text x="350.00" y="230.00" font-size="17" text-anchor="start" fill="#193a38">Stop when both finish</text>
+<text x="631.00" y="196.00" font-size="22" text-anchor="start" fill="#176956" font-weight="bold">Nearby objective</text>
+<text x="631.00" y="230.00" font-size="17" text-anchor="start" fill="#193a38">Share the same visit</text>
+<text x="902.00" y="196.00" font-size="22" text-anchor="start" fill="#176956" font-weight="bold">Turn in</text>
+<text x="902.00" y="230.00" font-size="17" text-anchor="start" fill="#193a38">Claim rewards</text>
+<polyline points="285.00,204.00 308.00,204.00" fill="none" stroke="#176956" stroke-width="2"/>
+<polygon points="316.00,204.00 300.00,196.00 300.00,212.00" fill="#176956"/>
+<polyline points="563.00,204.00 586.00,204.00" fill="none" stroke="#176956" stroke-width="2"/>
+<polygon points="594.00,204.00 578.00,196.00 578.00,212.00" fill="#176956"/>
+<polyline points="839.00,204.00 862.00,204.00" fill="none" stroke="#176956" stroke-width="2"/>
+<polygon points="870.00,204.00 854.00,196.00 854.00,212.00" fill="#176956"/>
+<text x="44.00" y="302.00" font-size="19" text-anchor="start" fill="#193a38" font-weight="bold">Probability both tasks are complete</text>
+<polyline points="105.00,512.00 671.00,512.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="91.00" y="518.00" font-size="16" text-anchor="end" fill="#506864">0%</text>
+<polyline points="105.00,465.50 671.00,465.50" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="91.00" y="471.50" font-size="16" text-anchor="end" fill="#506864">25%</text>
+<polyline points="105.00,419.00 671.00,419.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="91.00" y="425.00" font-size="16" text-anchor="end" fill="#506864">50%</text>
+<polyline points="105.00,372.50 671.00,372.50" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="91.00" y="378.50" font-size="16" text-anchor="end" fill="#506864">75%</text>
+<polyline points="105.00,326.00 671.00,326.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="91.00" y="332.00" font-size="16" text-anchor="end" fill="#506864">100%</text>
+<text x="105.00" y="540.00" font-size="16" text-anchor="middle" fill="#506864">6</text>
+<text x="175.75" y="540.00" font-size="16" text-anchor="middle" fill="#506864">9</text>
+<text x="246.50" y="540.00" font-size="16" text-anchor="middle" fill="#506864">12</text>
+<text x="317.25" y="540.00" font-size="16" text-anchor="middle" fill="#506864">15</text>
+<text x="388.00" y="540.00" font-size="16" text-anchor="middle" fill="#506864">18</text>
+<text x="458.75" y="540.00" font-size="16" text-anchor="middle" fill="#506864">21</text>
+<text x="529.50" y="540.00" font-size="16" text-anchor="middle" fill="#506864">24</text>
+<text x="600.25" y="540.00" font-size="16" text-anchor="middle" fill="#506864">27</text>
+<text x="671.00" y="540.00" font-size="16" text-anchor="middle" fill="#506864">30</text>
+<polyline points="105.00,512.00 128.58,512.00 128.58,512.00 152.17,512.00 152.17,512.00 175.75,512.00 175.75,512.00 199.33,512.00 199.33,512.00 222.92,512.00 222.92,512.00 246.50,512.00 246.50,475.94 270.08,475.94 270.08,457.96 293.67,457.96 293.67,438.48 317.25,438.48 317.25,419.00 340.83,419.00 340.83,400.74 364.42,400.74 364.42,384.50 388.00,384.50 388.00,370.70 411.58,370.70 411.58,359.41 435.17,359.41 435.17,350.48 458.75,350.48 458.75,343.60 482.33,343.60 482.33,338.44 505.92,338.44 505.92,334.66 529.50,334.66 529.50,331.94 553.08,331.94 553.08,330.03 576.67,330.03 576.67,328.69 600.25,328.69 600.25,327.78 623.83,327.78 623.83,327.17 647.42,327.17 647.42,326.76 671.00,326.76 671.00,326.49" fill="none" stroke="#176956" stroke-width="3"/>
+<circle cx="246.50" cy="475.94" r="7" fill="#af4a27" stroke="#fbf9f3" stroke-width="1.8"/>
+<text x="239.50" y="459.94" font-size="18" text-anchor="end" fill="#af4a27" font-weight="bold">19.4%</text>
+<text x="390.00" y="574.00" font-size="17" text-anchor="middle" fill="#506864">Wolves killed</text>
+<polyline points="730.00,299.00 730.00,559.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="775.00" y="365.00" font-size="50" text-anchor="start" fill="#506864" font-weight="bold" font-family="Georgia, Times New Roman, serif">28.00</text>
+<text x="775.00" y="399.00" font-size="18" text-anchor="start" fill="#193a38">Expected kills separately</text>
+<text x="775.00" y="481.00" font-size="50" text-anchor="start" fill="#176956" font-weight="bold" font-family="Georgia, Times New Roman, serif">16.19</text>
+<text x="775.00" y="515.00" font-size="18" text-anchor="start" fill="#193a38">Expected kills together</text>
+<polyline points="44.00,593.00 1076.00,593.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="44.00" y="628.00" font-size="16" text-anchor="start" fill="#506864">The nearby stop shares travel. Its work and any detour still cost time. The calculation counts wolf kills only.</text>
+</g>
+</svg>

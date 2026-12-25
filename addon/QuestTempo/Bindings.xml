@@ -1,0 +1,11 @@
+<Bindings>
+    <Binding name="QUESTTEMPO_TOGGLE" header="QUESTTEMPO">
+        QuestTempo_Toggle()
+    </Binding>
+    <Binding name="QUESTTEMPO_OBSTACLE" header="QUESTTEMPO">
+        if QuestTempo_Flag then QuestTempo_Flag("obstacle") end
+    </Binding>
+    <Binding name="QUESTTEMPO_ISSUE" header="QUESTTEMPO">
+        if QuestTempo_Flag then QuestTempo_Flag("guide") end
+    </Binding>
+</Bindings>

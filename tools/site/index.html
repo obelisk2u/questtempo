@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>QuestTempo · A leveling route, decision by decision</title>
+<meta name="description" content="Explore a generated WoW Forever route, calculate the cost of overlapping objectives and compare eight strategies in simulation.">
+<style>{{STYLE}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the demo</a>
+<header>
+  <a class="wordmark" href="#main">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="10" fill="#193a38"/>
+      <path d="M8 23 15 10 26 15 20 25 8 23" stroke="#fffdf8" stroke-width="1.8" fill="none"/>
+      <circle cx="8" cy="23" r="3" fill="#fffdf8"/><circle cx="15" cy="10" r="3" fill="#fffdf8"/>
+      <rect x="22.7" y="11.7" width="6.6" height="6.6" fill="#ffa56d" transform="rotate(45 26 15)"/>
+    </svg>QuestTempo
+  </a>
+  <nav aria-label="Explore"><a href="#route">Route</a><a href="#overlap">Objectives</a><a href="#compare">Strategies</a><a href="#beam">Search</a><a href="#evidence">Evidence</a><a href="#notes">Sources</a></nav>
+</header>
+<main id="main">
+<noscript>The interactive charts require JavaScript. They run locally and make no network requests.</noscript>
+<section id="route">
+  <div class="intro">
+    <div class="overline">WoW Forever &nbsp; / &nbsp; Dwarf Warrior &nbsp; / &nbsp; Simulation</div>
+    <h1>One valley, 24 decisions.</h1>
+    <p>QuestTempo searches for a route that minimizes expected time to a target level. Follow the opening of a generated guide to see how travel, rewards and level requirements shape the order.</p>
+  </div>
+  <div class="atlas card">
+    <div class="paper">
+      <div class="paperhead row">
+        <strong id="region"></strong>
+        <div class="legend">
+          <span><i class="swatch line"></i>Traveled</span>
+          <span><i class="swatch accent"></i>Current</span>
+          <span><i class="swatch dashed"></i>Ahead</span>
+        </div>
+      </div>
+      <div id="map" role="group" aria-label="Schematic course. Select a location to cycle through its visits.">
+        <svg id="course" viewBox="0 0 600 404" aria-hidden="true">
+          <defs>
+            <pattern id="grid" x="10" y="10" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M0 2V0H2M30 0H32V2M32 30V32H30M2 32H0V30" fill="none" stroke="#cfd8ca" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="600" height="404" fill="url(#grid)"/>
+          <g id="paths"></g>
+        </svg>
+        <div id="places"></div>
+      </div>
+      <div class="paperfoot row">
+        <span>Schematic · dots are illustrative waypoints</span>
+        <span>Select a stop to cycle visits</span>
+      </div>
+    </div>
+    <aside class="cardinfo">
+      <div class="row">
+        <span class="overline" id="stepNumber"></span>
+        <span class="pill" id="kind"></span>
+      </div>
+      <div id="stepInfo" aria-live="polite" aria-atomic="true">
+        <h2 id="label"></h2>
+        <p id="detail"></p><p id="increment"></p>
+      </div>
+      <dl id="stats">
+        <div><dt>Elapsed (m:s)</dt><dd id="elapsed"></dd></div>
+        <div><dt>Level</dt><dd id="level"></dd></div>
+        <div><dt>Total XP</dt><dd id="xp"></dd></div>
+      </dl>
+      <div class="log"><strong>Active after this decision</strong><p id="tasks"></p></div>
+      <label class="jump">Inspect a decision<select id="jump"></select></label>
+    </aside>
+    <div class="transport">
+      <div class="row buttons">
+        <button id="restart" aria-label="Return to first decision" title="Return to first decision"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 3V13M12 3 7 8 12 13"/></svg></button>
+        <button id="back" aria-label="Previous decision" title="Previous decision">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m11 3-5 5 5 5"/></svg>
+        </button>
+        <button id="play">Play</button>
+        <button id="next" aria-label="Next decision" title="Next decision">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m5 3 5 5-5 5"/></svg>
+        </button>
+      </div>
+      <label class="scrub"><span id="scrubText">Decision</span><input type="range" min="1" max="24" id="scrub" aria-label="Decision number"></label>
+      <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="0.5">½×</option></select>
+    </div>
+  </div>
+  <p class="caption"><b>One precomputed replay.</b> The simulation starts at zero XP and opens here on the first hunt. Numbers mark each stop’s first or most recent decision. Playback advances one decision per tick. Adjacent counters share a marker. The lines and waypoint bends are hand-drawn. This diagram is unsuitable for in-game navigation.</p>
+</section>
+<section id="overlap">
+  <div class="heading">
+    <div class="overline">01 &nbsp; / &nbsp; Live calculation &nbsp; / &nbsp; Synthetic example</div>
+    <h2>What does a second quest cost?</h2>
+    <p>A wolf can count toward a kill target and drop a pelt in the same fight. A nearby errand can share the trip. Adjust the requirements and see how much time is counted twice when each quest is priced alone.</p>
+  </div>
+  <div class="card split">
+    <div class="controls">
+      <label>Wolves to defeat <output id="killsOut" for="kills"></output><input type="range" id="kills" min="1" max="30" value="12"></label>
+      <label>Pelts to gather <output id="peltsOut" for="pelts"></output><input type="range" id="pelts" min="1" max="20" value="8"></label>
+      <label>Drop probability <output id="dropOut" for="drop"></output><input type="range" id="drop" min="5" max="100" step="5" value="50"></label>
+      <div class="row">
+        <label><input type="checkbox" id="errand" checked> Nearby errand</label>
+        <button id="reset" class="quiet">Reset</button>
+      </div>
+    </div>
+    <div class="calc" aria-live="polite">
+      <div class="overline">Expected time saved</div>
+      <strong class="number" id="savings"></strong>
+      <p id="shared"></p>
+      <div id="bars"></div>
+      <div class="legend"><span><i class="swatch green"></i>Fights</span><span><i class="swatch blue"></i>Round trips</span><span><i class="swatch orange"></i>Errand</span></div>
+    </div>
+  </div>
+  <details>
+    <summary>How the shared stopping time works</summary>
+    <p>Suppose a fight takes 15 seconds, each trip takes two minutes round trip and a nearby errand adds 45 seconds on site. Separate visits require two trips, or three with the errand. A combined visit requires one. These are illustrative inputs.</p>
+    <p>Let <i>k</i> be the kill target and <i>m</i> the required pelts. Each kill independently drops at most one pelt with probability <i>p</i>. After <i>k</i> kills the pelt count <i>B</i> has a binomial distribution. Each missing pelt needs another 1/<i>p</i> kills on average. This gives the exact expectation below, evaluated in the browser by summing binomial probabilities.</p>
+    <p class="equation">Expected shared kills = <i>k</i> + E[max(0, <i>m</i> − <i>B</i>)] / <i>p</i></p>
+    <p>Separate visits cost <i>k</i> + <i>m</i>/<i>p</i> expected kills. The example ignores interference, respawns, interruptions and changes in fight duration. It illustrates shared credit independently of the route replay.</p>
+  </details>
+</section>
+<section id="compare">
+  <div class="heading">
+    <div class="overline">02 &nbsp; / &nbsp; Precomputed simulations &nbsp; / &nbsp; Levels 1–20</div>
+    <h2>Hold the simulator fixed. Change the route.</h2>
+    <p>Eight policies face the same evaluation conditions within each setting. Compare their averages or inspect the slower runs. Select a policy to see its trade-offs.</p>
+  </div>
+  <div class="card">
+    <div class="row settings">
+      <label>Parameters<select id="assumptions"><option value="fixed">Fixed</option><option value="varying">Varying</option></select></label>
+      <label>Compare<select id="metric">
+        <option value="mean">Mean time</option><option value="median">Median time</option>
+        <option value="p90">90th percentile</option><option value="p95">95th percentile</option>
+        <option value="cvar90">Slowest 10% mean</option><option value="travel">Travel time</option>
+        <option value="grind">Grinding kills</option><option value="turns">Quest turn-ins</option><option value="xph">XP per hour</option>
+      </select></label>
+    </div>
+    <div class="benchmark">
+      <div class="chartarea">
+        <div class="row axis"><span>Policy</span><span id="units"></span></div>
+        <div id="policyRows" role="group" aria-label="Select a strategy"></div>
+      </div>
+      <aside class="policy" aria-live="polite">
+        <div class="overline">Selected policy</div>
+        <h3 id="policyName"></h3>
+        <p id="policyComparison"></p>
+        <dl id="policyStats"></dl>
+      </aside>
+    </div>
+    <div class="caption info"><p id="settingNote"></p><p>Time includes the fallback work needed to reach level 20. Failed actions include unaffordable purchases or training. The authored comparison uses the historical service plan. No complete live run validates these estimates.</p></div>
+  </div>
+</section>
+<section id="beam">
+  <div class="heading">
+    <div class="overline">03 &nbsp; / &nbsp; Precomputed search experiments</div>
+    <h2>Does a wider beam help?</h2>
+    <p>Beam search keeps a limited set of promising partial routes. Raising the width lets more choices survive each round. The level 20 experiment found a slower route at width 100 than at 50, despite evaluating more candidates.</p>
+  </div>
+  <div class="card">
+    <div class="row settings">
+      <label>Horizon<select id="horizon"><option value="convergence">Levels 1–20</option><option value="shortSweep">Levels 1–6</option></select></label>
+      <label>Measure<select id="measure">
+        <option value="mean">Route time (min)</option>
+        <option value="states">Expansions</option>
+        <option value="proposals">Proposals</option>
+        <option value="wallSeconds">Wall time (s)</option>
+        <option value="peakMiB">Memory (MiB)</option>
+      </select></label>
+    </div>
+    <div class="benchmark">
+      <div class="widthPlot">
+        <div id="sweep" role="group" aria-label="Select a beam width"></div>
+        <p class="caption" id="sweepKey"></p>
+      </div>
+      <aside class="policy" aria-live="polite">
+        <label class="widthslider">Beam width <output id="widthOut" for="width"></output><input id="width" type="range" min="0" max="5" value="3"></label>
+        <dl id="searchStats"></dl>
+      </aside>
+    </div>
+    <div class="caption info">
+      At each width, 96 simulations selected the raw or locally improved plan. A separate 256 estimated its time. Wall time includes setup and evaluation. Peak memory covers one process. The shorter horizon is a separate scaling test.
+    </div>
+  </div>
+</section>
+<section id="evidence">
+  <div class="heading">
+    <div class="overline">04 &nbsp; / &nbsp; Separate studies</div>
+    <h2>Where predictions need more evidence</h2>
+    <p>One early run can expose a mismatch. Stress tests can show where to look next. The two studies below start from different states and answer different questions.</p>
+  </div>
+  <div class="studies">
+    <article class="card">
+      <div class="overline">Levels 1–6 &nbsp; / &nbsp; One observed run</div>
+      <h3>Time to each level</h3>
+      <label class="forecast">Forecast<select id="forecast"><option value="varying">Varying parameters</option><option value="fixed">Fixed parameters</option></select></label>
+      <p>The shaded range spans the 5th to 95th percentiles of an earlier forecast. Dots show cumulative minutes for one run with that guide.</p>
+      <svg id="levels" viewBox="0 0 420 240" role="img" aria-label="Cumulative progression in minutes. Select levels below for exact values."></svg>
+      <div class="legend"><span><i class="swatch green"></i>Median</span><span><i class="swatch pale"></i>90% range</span><span><i class="swatch orange"></i>Observed</span></div>
+      <div id="levelChoices" role="group" aria-label="Inspect a level"></div>
+      <p class="readout" id="residual" aria-live="polite"></p>
+    </article>
+    <article class="card">
+      <div class="overline">Levels 6–30 &nbsp; / &nbsp; Simulated continuation</div>
+      <h3>Changing one assumption</h3>
+      <p>Each bar is the shift in mean completion time across 1,024 paired simulations relative to the reference continuation.</p>
+      <div id="stress"></div>
+      <p class="caption">Signed differences are in minutes. Whiskers are simultaneous 95% normal intervals using a Bonferroni adjustment across eight tests. The scenarios perturb different quantities by different amounts. The bar lengths depend on the chosen ranges and cannot establish a universal ranking of parameter importance.</p>
+    </article>
+  </div>
+</section>
+<section id="notes">
+  <div class="heading"><div class="overline">05 &nbsp; / &nbsp; Methods and attribution</div><h2>What runs in the browser</h2></div>
+  <div class="method">
+    <p><b>Replay.</b> <span id="source"></span> The opener comes from a previously optimized guide. A replay through the expanded model gives the displayed times and XP. The search is approximate and has no global optimality certificate.</p>
+    <p><b>Studies.</b> The controls select stored aggregate results. Only the shared-objective calculator recomputes a cost from new assumptions. This page runs locally without game files. Rebuild it from <code>studies/route.json</code> and <code>studies/results.json</code> with <code>python tools/build_site.py</code>.</p>
+    <p><b>Provenance.</b> <span id="inputs"></span> The progression panel uses only rounded level milestones. All other panels show model output or an explicitly synthetic calculation.</p>
+  </div>
+</section>
+</main>
+<footer class="row"><strong>QuestTempo</strong><span>Independent research project · Unaffiliated with Blizzard or Questie</span><a href="#main">Back to top ↑</a></footer>
+<script id="study" type="application/json">{{STUDY}}</script>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

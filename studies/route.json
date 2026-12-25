@@ -1,0 +1,742 @@
+{
+  "title": "Coldridge Valley",
+  "width": 100,
+  "height": 100,
+  "source": "Opening 24 decisions of a generated Dwarf Warrior itinerary, replayed from zero XP under the level 30 model. Times are simulated elapsed seconds rounded to the nearest second. Stops use a coarse local layout. All waypoint bends and connections were drawn by hand for this illustration. Labels are editorial summaries.",
+  "inputs": "QuestTempo simulation output. Sources include data from Efficient Games (efficient.games) and the Forever guide’s players (guide.wow4ever.se), each licensed under CC BY 4.0. The model also uses World of Warcraft mechanics and Shortest Path Forever for travel estimates. This diagram abbreviates objectives and omits map assets, quest records, terrain cells and player traces.",
+  "steps": [
+    {
+      "kind": "pickup",
+      "label": "Wolf supplies",
+      "detail": "Start the supply task before heading southwest. Kill credit alone cannot satisfy a collection requirement.",
+      "task": "Supplies",
+      "path": [
+        [
+          68,
+          36
+        ],
+        [
+          68,
+          36
+        ]
+      ],
+      "via": [],
+      "seconds": 5,
+      "level": 1,
+      "xp": 0,
+      "fights": 0
+    },
+    {
+      "kind": "objective",
+      "label": "Gather eight drops",
+      "detail": "Stay until eight pieces have dropped. The number of pulls varies even when the route stays fixed.",
+      "task": "Supplies",
+      "path": [
+        [
+          68,
+          36
+        ],
+        [
+          68,
+          42
+        ],
+        [
+          60,
+          44
+        ]
+      ],
+      "via": [
+        [
+          68,
+          42
+        ]
+      ],
+      "seconds": 340,
+      "level": 2,
+      "xp": 680,
+      "fights": 15
+    },
+    {
+      "kind": "turnin",
+      "label": "Return the supplies",
+      "detail": "Return to the starting post. The reward and the next pickup share a stop.",
+      "task": "Supplies",
+      "path": [
+        [
+          60,
+          44
+        ],
+        [
+          68,
+          42
+        ],
+        [
+          68,
+          36
+        ]
+      ],
+      "via": [
+        [
+          68,
+          42
+        ]
+      ],
+      "seconds": 387,
+      "level": 2,
+      "xp": 760,
+      "fights": 0
+    },
+    {
+      "kind": "pickup",
+      "label": "Westbound mail",
+      "detail": "Carry this task across the next two hunts. The recipient is already on the planned western loop.",
+      "task": "Westbound mail",
+      "path": [
+        [
+          68,
+          36
+        ],
+        [
+          68,
+          36
+        ]
+      ],
+      "via": [],
+      "seconds": 391,
+      "level": 2,
+      "xp": 760,
+      "fights": 0
+    },
+    {
+      "kind": "pickup",
+      "label": "Cave patrol",
+      "detail": "Add a fixed kill count at the southern camp. The mail can wait while this shorter loop closes.",
+      "task": "Cave patrol",
+      "path": [
+        [
+          68,
+          36
+        ],
+        [
+          55,
+          36
+        ],
+        [
+          46,
+          45
+        ],
+        [
+          36,
+          45
+        ],
+        [
+          32,
+          58
+        ]
+      ],
+      "via": [
+        [
+          55,
+          36
+        ],
+        [
+          46,
+          45
+        ],
+        [
+          36,
+          45
+        ]
+      ],
+      "seconds": 441,
+      "level": 2,
+      "xp": 760,
+      "fights": 0
+    },
+    {
+      "kind": "objective",
+      "label": "Clear 14 targets",
+      "detail": "Work south from the camp. The guide includes a level check before the hunt.",
+      "task": "Cave patrol",
+      "path": [
+        [
+          32,
+          58
+        ],
+        [
+          32,
+          65
+        ],
+        [
+          40,
+          72
+        ]
+      ],
+      "via": [
+        [
+          32,
+          65
+        ]
+      ],
+      "seconds": 847,
+      "level": 3,
+      "xp": 1624,
+      "fights": 14
+    },
+    {
+      "kind": "turnin",
+      "label": "Collect a weapon",
+      "detail": "Take the reward back at camp. The guide checks whether the new hammer improves the current weapon.",
+      "task": "Cave patrol",
+      "path": [
+        [
+          40,
+          72
+        ],
+        [
+          32,
+          65
+        ],
+        [
+          32,
+          58
+        ]
+      ],
+      "via": [
+        [
+          32,
+          65
+        ]
+      ],
+      "seconds": 886,
+      "level": 3,
+      "xp": 1984,
+      "fights": 0
+    },
+    {
+      "kind": "pickup",
+      "label": "Boar hunt",
+      "detail": "Pick up the local hunt before delivering the mail. This creates two rewards on the return trip.",
+      "task": "Boars",
+      "path": [
+        [
+          32,
+          58
+        ],
+        [
+          26,
+          58
+        ],
+        [
+          16,
+          48
+        ],
+        [
+          16,
+          36
+        ]
+      ],
+      "via": [
+        [
+          26,
+          58
+        ],
+        [
+          16,
+          48
+        ]
+      ],
+      "seconds": 919,
+      "level": 3,
+      "xp": 1984,
+      "fights": 0
+    },
+    {
+      "kind": "objective",
+      "label": "Hunt 12 boars",
+      "detail": "Move west to the nearby hunting ground. Count credited kills here, independent of loot.",
+      "task": "Boars",
+      "path": [
+        [
+          16,
+          36
+        ],
+        [
+          8,
+          36
+        ]
+      ],
+      "via": [],
+      "seconds": 1181,
+      "level": 4,
+      "xp": 2704,
+      "fights": 12
+    },
+    {
+      "kind": "turnin",
+      "label": "Close the hunt",
+      "detail": "Return to the western post. Stay here to hand over the mail on the next decision.",
+      "task": "Boars",
+      "path": [
+        [
+          8,
+          36
+        ],
+        [
+          16,
+          36
+        ]
+      ],
+      "via": [],
+      "seconds": 1196,
+      "level": 4,
+      "xp": 2954,
+      "fights": 0
+    },
+    {
+      "kind": "turnin",
+      "label": "Deliver the mail",
+      "detail": "The earlier pickup pays off at the hunting post. No additional walking separates these two rewards.",
+      "task": "Westbound mail",
+      "path": [
+        [
+          16,
+          36
+        ],
+        [
+          16,
+          36
+        ]
+      ],
+      "via": [],
+      "seconds": 1202,
+      "level": 4,
+      "xp": 3144,
+      "fights": 0
+    },
+    {
+      "kind": "pickup",
+      "label": "Return mail",
+      "detail": "Open the return leg of the delivery before heading back toward camp.",
+      "task": "Return mail",
+      "path": [
+        [
+          16,
+          36
+        ],
+        [
+          16,
+          36
+        ]
+      ],
+      "via": [],
+      "seconds": 1206,
+      "level": 4,
+      "xp": 3144,
+      "fights": 0
+    },
+    {
+      "kind": "pickup",
+      "label": "Recover a journal",
+      "detail": "Accept the retrieval task now. Its target can wait while the northern delivery runs on a timer.",
+      "task": "Journal",
+      "path": [
+        [
+          16,
+          36
+        ],
+        [
+          16,
+          48
+        ],
+        [
+          26,
+          58
+        ],
+        [
+          32,
+          58
+        ]
+      ],
+      "via": [
+        [
+          16,
+          48
+        ],
+        [
+          26,
+          58
+        ]
+      ],
+      "seconds": 1239,
+      "level": 4,
+      "xp": 3144,
+      "fights": 0
+    },
+    {
+      "kind": "pickup",
+      "label": "Timed delivery",
+      "detail": "The guide checks for level four before pickup. Once accepted, this delivery has a five-minute deadline.",
+      "task": "Timed delivery",
+      "path": [
+        [
+          32,
+          58
+        ],
+        [
+          32,
+          58
+        ]
+      ],
+      "via": [],
+      "seconds": 1245,
+      "level": 4,
+      "xp": 3144,
+      "fights": 0
+    },
+    {
+      "kind": "turnin",
+      "label": "Reach the inn",
+      "detail": "Close the timed task before visiting the trainer. The next pickup starts in the same building.",
+      "task": "Timed delivery",
+      "path": [
+        [
+          32,
+          58
+        ],
+        [
+          44,
+          58
+        ],
+        [
+          52,
+          50
+        ],
+        [
+          52,
+          22
+        ],
+        [
+          60,
+          14
+        ]
+      ],
+      "via": [
+        [
+          44,
+          58
+        ],
+        [
+          52,
+          50
+        ],
+        [
+          52,
+          22
+        ]
+      ],
+      "seconds": 1313,
+      "level": 4,
+      "xp": 3374,
+      "fights": 0
+    },
+    {
+      "kind": "pickup",
+      "label": "Return the cup",
+      "detail": "Carry the cup back toward the same camp as the mail. Both returns now share the southbound walk.",
+      "task": "Cup",
+      "path": [
+        [
+          60,
+          14
+        ],
+        [
+          60,
+          14
+        ]
+      ],
+      "via": [],
+      "seconds": 1317,
+      "level": 4,
+      "xp": 3374,
+      "fights": 0
+    },
+    {
+      "kind": "service",
+      "label": "Train at the inn",
+      "detail": "Check affordability while already in the settlement. Skill purchases trade current money for future combat options.",
+      "task": "",
+      "path": [
+        [
+          60,
+          14
+        ],
+        [
+          60,
+          14
+        ]
+      ],
+      "via": [],
+      "seconds": 1337,
+      "level": 4,
+      "xp": 3374,
+      "fights": 0
+    },
+    {
+      "kind": "turnin",
+      "label": "Return the mail",
+      "detail": "Head south with both delivery tasks active. Close the mail at camp while the journal task stays open.",
+      "task": "Return mail",
+      "path": [
+        [
+          60,
+          14
+        ],
+        [
+          52,
+          22
+        ],
+        [
+          52,
+          50
+        ],
+        [
+          44,
+          58
+        ],
+        [
+          32,
+          58
+        ]
+      ],
+      "via": [
+        [
+          52,
+          22
+        ],
+        [
+          52,
+          50
+        ],
+        [
+          44,
+          58
+        ]
+      ],
+      "seconds": 1400,
+      "level": 4,
+      "xp": 3644,
+      "fights": 0
+    },
+    {
+      "kind": "turnin",
+      "label": "Bring back the cup",
+      "detail": "Complete the second delivery at the neighboring counter. Both counters share a symbol at this scale.",
+      "task": "Cup",
+      "path": [
+        [
+          32,
+          58
+        ],
+        [
+          32,
+          58
+        ]
+      ],
+      "via": [],
+      "seconds": 1408,
+      "level": 4,
+      "xp": 4094,
+      "fights": 0
+    },
+    {
+      "kind": "grind",
+      "label": "Reach level five",
+      "detail": "Revisit the earlier cave patrol area. The stopping rule is a level threshold, so the number of extra fights can change.",
+      "task": "",
+      "path": [
+        [
+          32,
+          58
+        ],
+        [
+          32,
+          65
+        ],
+        [
+          40,
+          72
+        ]
+      ],
+      "via": [
+        [
+          32,
+          65
+        ]
+      ],
+      "seconds": 1659,
+      "level": 5,
+      "xp": 4809,
+      "fights": 11
+    },
+    {
+      "kind": "objective",
+      "label": "Retrieve the journal",
+      "detail": "Continue east through the cave for one item. The return follows much of the approach in reverse.",
+      "task": "Journal",
+      "path": [
+        [
+          40,
+          72
+        ],
+        [
+          52,
+          84
+        ],
+        [
+          64,
+          84
+        ],
+        [
+          72,
+          76
+        ]
+      ],
+      "via": [
+        [
+          52,
+          84
+        ],
+        [
+          64,
+          84
+        ]
+      ],
+      "seconds": 1784,
+      "level": 5,
+      "xp": 4879,
+      "fights": 1
+    },
+    {
+      "kind": "turnin",
+      "label": "Return the journal",
+      "detail": "Backtrack to the southern camp to close the task before leaving the valley.",
+      "task": "Journal",
+      "path": [
+        [
+          72,
+          76
+        ],
+        [
+          64,
+          84
+        ],
+        [
+          52,
+          84
+        ],
+        [
+          40,
+          72
+        ],
+        [
+          32,
+          65
+        ],
+        [
+          32,
+          58
+        ]
+      ],
+      "via": [
+        [
+          64,
+          84
+        ],
+        [
+          52,
+          84
+        ],
+        [
+          40,
+          72
+        ],
+        [
+          32,
+          65
+        ]
+      ],
+      "seconds": 1850,
+      "level": 5,
+      "xp": 5429,
+      "fights": 0
+    },
+    {
+      "kind": "pickup",
+      "label": "Pass dispatch",
+      "detail": "Pick up a final dispatch at camp. The eastern exit is also the delivery destination.",
+      "task": "Dispatch",
+      "path": [
+        [
+          32,
+          58
+        ],
+        [
+          32,
+          58
+        ]
+      ],
+      "via": [],
+      "seconds": 1854,
+      "level": 5,
+      "xp": 5429,
+      "fights": 0
+    },
+    {
+      "kind": "turnin",
+      "label": "Reach the pass",
+      "detail": "Hand over the dispatch by the eastern pass. The guide continues beyond this opening section.",
+      "task": "Dispatch",
+      "path": [
+        [
+          32,
+          58
+        ],
+        [
+          44,
+          58
+        ],
+        [
+          76,
+          58
+        ],
+        [
+          92,
+          49
+        ],
+        [
+          92,
+          40
+        ]
+      ],
+      "via": [
+        [
+          44,
+          58
+        ],
+        [
+          76,
+          58
+        ],
+        [
+          92,
+          49
+        ]
+      ],
+      "seconds": 1932,
+      "level": 5,
+      "xp": 5769,
+      "fights": 0
+    }
+  ]
+}

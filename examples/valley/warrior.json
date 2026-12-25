@@ -1,0 +1,77 @@
+{
+  "synthetic": true,
+  "class": "WARRIOR",
+  "race": "Dwarf",
+  "xp": [
+    0,
+    400,
+    850,
+    1400,
+    2100
+  ],
+  "creation": {
+    "weapon": 1,
+    "expectedSkills": [
+      "axe"
+    ],
+    "skillIDs": [
+      1
+    ]
+  },
+  "weapons": [
+    {
+      "id": 1,
+      "name": "Old axe",
+      "type": "axe",
+      "source": "initial",
+      "level": 1,
+      "speed": 2.5,
+      "verified": true,
+      "dps": 1.8
+    },
+    {
+      "id": 2,
+      "name": "Trail axe",
+      "type": "axe",
+      "source": "reward",
+      "level": 1,
+      "speed": 2.5,
+      "verified": true,
+      "dps": 3.4,
+      "questID": 1
+    },
+    {
+      "id": 3,
+      "name": "Bronze axe",
+      "type": "axe",
+      "source": "vendor",
+      "level": 1,
+      "speed": 2.5,
+      "verified": true,
+      "dps": 4.6,
+      "vendor": "Provisions",
+      "price": 50,
+      "position": [
+        1,
+        70,
+        47
+      ]
+    }
+  ],
+  "training": [
+    {
+      "name": "Charge",
+      "rank": 1,
+      "id": 1,
+      "level": 2,
+      "cost": 12,
+      "priority": "core"
+    }
+  ],
+  "food": [
+    {
+      "level": 1,
+      "price": 25
+    }
+  ]
+}

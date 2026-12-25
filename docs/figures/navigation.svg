@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="644" viewBox="0 0 1120 644" role="img" aria-labelledby="title desc">
+<title id="title">Where the player diverged from the guide</title><desc id="desc">Distance to the nearest point on the planned path, in yards. Each of 31 recorded walks has equal weight.</desc>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0.00" y="0.00" width="1120.00" height="644.00" rx="0" fill="#fbf9f3"/>
+<rect x="0.00" y="0.00" width="1120.00" height="6.00" rx="0" fill="#176956"/>
+<text x="44.00" y="40.00" font-size="15" text-anchor="start" fill="#176956" font-weight="bold" letter-spacing="1.6">QUESTTEMPO   /   FIELD CHECK   /   WALKING</text>
+<text x="1076.00" y="40.00" font-size="15" text-anchor="end" fill="#506864" font-weight="bold" letter-spacing="1.6">FIG.  08</text>
+<text x="42.00" y="87.00" font-size="38" text-anchor="start" fill="#193a38" font-weight="bold" font-family="Georgia, Times New Roman, serif">Where the player diverged from the guide</text>
+<text x="44.00" y="120.00" font-size="19" text-anchor="start" fill="#506864">Distance to the nearest point on the planned path, in yards. Each of 31 recorded walks has equal weight.</text>
+<polyline points="93.00,162.00 123.00,162.00" fill="none" stroke="#176956" stroke-width="4"/>
+<text x="135.00" y="168.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Median</text>
+<polyline points="249.00,162.00 279.00,162.00" fill="none" stroke="#af4a27" stroke-width="4" stroke-dasharray="5 4"/>
+<text x="291.00" y="168.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">90th percentile</text>
+<rect x="489.00" y="153.00" width="29.00" height="16.00" rx="0" fill="#dcebe3"/>
+<text x="530.00" y="168.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Middle 50%</text>
+<polyline points="102.00,498.00 734.00,498.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="87.00" y="504.00" font-size="17" text-anchor="end" fill="#506864">0</text>
+<polyline points="102.00,436.80 734.00,436.80" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="87.00" y="442.80" font-size="17" text-anchor="end" fill="#506864">15</text>
+<polyline points="102.00,375.60 734.00,375.60" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="87.00" y="381.60" font-size="17" text-anchor="end" fill="#506864">30</text>
+<polyline points="102.00,314.40 734.00,314.40" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="87.00" y="320.40" font-size="17" text-anchor="end" fill="#506864">45</text>
+<polyline points="102.00,253.20 734.00,253.20" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="87.00" y="259.20" font-size="17" text-anchor="end" fill="#506864">60</text>
+<polyline points="102.00,192.00 734.00,192.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="87.00" y="198.00" font-size="17" text-anchor="end" fill="#506864">75</text>
+<text x="102.00" y="530.00" font-size="17" text-anchor="middle" fill="#506864">0%</text>
+<text x="228.40" y="530.00" font-size="17" text-anchor="middle" fill="#506864">20%</text>
+<text x="354.80" y="530.00" font-size="17" text-anchor="middle" fill="#506864">40%</text>
+<text x="481.20" y="530.00" font-size="17" text-anchor="middle" fill="#506864">60%</text>
+<text x="607.60" y="530.00" font-size="17" text-anchor="middle" fill="#506864">80%</text>
+<text x="734.00" y="530.00" font-size="17" text-anchor="middle" fill="#506864">100%</text>
+<polygon points="102.00,417.62 165.20,428.64 228.40,434.76 291.60,441.29 354.80,447.82 418.00,451.49 481.20,445.78 544.40,460.46 607.60,464.95 670.80,464.14 734.00,468.22 734.00,492.70 670.80,490.25 607.60,492.70 544.40,487.80 481.20,485.35 418.00,486.58 354.80,484.54 291.60,486.17 228.40,482.90 165.20,482.09 102.00,485.35" fill="#dcebe3"/>
+<polyline points="102.00,210.77 165.20,233.21 228.40,261.77 291.60,289.92 354.80,338.47 418.00,347.04 481.20,367.44 544.40,385.80 607.60,394.78 670.80,417.62 734.00,435.17" fill="none" stroke="#af4a27" stroke-width="3" stroke-dasharray="6 5"/>
+<polyline points="102.00,419.26 165.20,440.88 228.40,452.30 291.60,455.57 354.80,463.32 418.00,466.18 481.20,469.44 544.40,475.97 607.60,480.05 670.80,482.09 734.00,486.58" fill="none" stroke="#176956" stroke-width="3"/>
+<circle cx="102.00" cy="419.26" r="5" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="165.20" cy="440.88" r="5" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="228.40" cy="452.30" r="5" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="291.60" cy="455.57" r="5" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="354.80" cy="463.32" r="5" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="418.00" cy="466.18" r="5" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="481.20" cy="469.44" r="5" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="544.40" cy="475.97" r="5" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="607.60" cy="480.05" r="5" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="670.80" cy="482.09" r="5" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<circle cx="734.00" cy="486.58" r="5" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<polyline points="102.00,498.00 734.00,498.00" fill="none" stroke="#193a38" stroke-width="2"/>
+<text x="418.00" y="562.00" font-size="18" text-anchor="middle" fill="#506864">Share of recorded walking distance</text>
+<polyline points="777.00,164.00 777.00,552.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="817.00" y="214.00" font-size="34" text-anchor="start" fill="#176956" font-weight="bold" font-family="Georgia, Times New Roman, serif">11 yd</text>
+<text x="817.00" y="244.00" font-size="18" text-anchor="start" fill="#193a38">Median absolute error</text>
+<text x="817.00" y="268.00" font-size="18" text-anchor="start" fill="#193a38">in total path length</text>
+<text x="817.00" y="341.00" font-size="34" text-anchor="start" fill="#176956" font-weight="bold" font-family="Georgia, Times New Roman, serif">3 of 31</text>
+<text x="817.00" y="371.00" font-size="18" text-anchor="start" fill="#193a38">Walks with a length</text>
+<text x="817.00" y="395.00" font-size="18" text-anchor="start" fill="#193a38">error above 50 yards</text>
+<text x="817.00" y="468.00" font-size="34" text-anchor="start" fill="#176956" font-weight="bold" font-family="Georgia, Times New Roman, serif">5 of 31</text>
+<text x="817.00" y="498.00" font-size="18" text-anchor="start" fill="#193a38">Walks straying over</text>
+<text x="817.00" y="522.00" font-size="18" text-anchor="start" fill="#193a38">50 yards from the plan</text>
+<polyline points="44.00,585.00 1076.00,585.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="44.00" y="620.00" font-size="16" text-anchor="start" fill="#506864">One run. Zero means on the planned line. A different starting position can produce a large offset without a path error.</text>
+</g>
+</svg>

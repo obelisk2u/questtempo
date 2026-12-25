@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="665" viewBox="0 0 1120 665" role="img" aria-labelledby="title desc">
+<title id="title">Eight policies across two sets of assumptions</title><desc id="desc">Mean completion time in minutes. All eight policies face the same model within each column.</desc>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0.00" y="0.00" width="1120.00" height="665.00" rx="0" fill="#fbf9f3"/>
+<rect x="0.00" y="0.00" width="1120.00" height="6.00" rx="0" fill="#176956"/>
+<text x="44.00" y="40.00" font-size="15" text-anchor="start" fill="#176956" font-weight="bold" letter-spacing="1.6">QUESTTEMPO   /   SIMULATION   /   LEVELS 1–20</text>
+<text x="1076.00" y="40.00" font-size="15" text-anchor="end" fill="#506864" font-weight="bold" letter-spacing="1.6">FIG.  05</text>
+<text x="42.00" y="87.00" font-size="38" text-anchor="start" fill="#193a38" font-weight="bold" font-family="Georgia, Times New Roman, serif">Eight policies across two sets of assumptions</text>
+<text x="44.00" y="120.00" font-size="19" text-anchor="start" fill="#506864">Mean completion time in minutes. All eight policies face the same model within each column.</text>
+<polyline points="252.00,162.00 282.00,162.00" fill="none" stroke="#176956" stroke-width="4"/>
+<text x="294.00" y="168.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Fixed parameters</text>
+<polyline points="526.00,162.00 556.00,162.00" fill="none" stroke="#af4a27" stroke-width="4"/>
+<text x="568.00" y="168.00" font-size="17" text-anchor="start" fill="#193a38" font-weight="bold">Varying parameters</text>
+<text x="952.00" y="168.00" font-size="17" text-anchor="end" fill="#176956" font-weight="bold">Fixed</text>
+<text x="1076.00" y="168.00" font-size="17" text-anchor="end" fill="#af4a27" font-weight="bold">Varying</text>
+<polyline points="260.00,185.00 260.00,548.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="260.00" y="579.00" font-size="17" text-anchor="middle" fill="#506864">500</text>
+<polyline points="380.20,185.00 380.20,548.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="380.20" y="579.00" font-size="17" text-anchor="middle" fill="#506864">600</text>
+<polyline points="500.40,185.00 500.40,548.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="500.40" y="579.00" font-size="17" text-anchor="middle" fill="#506864">700</text>
+<polyline points="620.60,185.00 620.60,548.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="620.60" y="579.00" font-size="17" text-anchor="middle" fill="#506864">800</text>
+<polyline points="740.80,185.00 740.80,548.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="740.80" y="579.00" font-size="17" text-anchor="middle" fill="#506864">900</text>
+<polyline points="861.00,185.00 861.00,548.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="861.00" y="579.00" font-size="17" text-anchor="middle" fill="#506864">1,000</text>
+<text x="44.00" y="214.00" font-size="19" text-anchor="start" fill="#193a38">Authored guide</text>
+<polyline points="524.08,208.00 748.88,208.00" fill="none" stroke="#97aca2" stroke-width="4"/>
+<circle cx="524.08" cy="208.00" r="8" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<rect x="741.88" y="201.00" width="14.00" height="14.00" rx="2" fill="#af4a27"/>
+<text x="952.00" y="214.00" font-size="19" text-anchor="end" fill="#176956" font-weight="bold">719.7</text>
+<text x="1076.00" y="214.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">906.7</text>
+<text x="44.00" y="259.00" font-size="19" text-anchor="start" fill="#193a38">Nearest objective</text>
+<polyline points="565.80,253.00 786.84,253.00" fill="none" stroke="#97aca2" stroke-width="4"/>
+<circle cx="565.80" cy="253.00" r="8" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<rect x="779.84" y="246.00" width="14.00" height="14.00" rx="2" fill="#af4a27"/>
+<text x="952.00" y="259.00" font-size="19" text-anchor="end" fill="#176956" font-weight="bold">754.4</text>
+<text x="1076.00" y="259.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">938.3</text>
+<text x="44.00" y="304.00" font-size="19" text-anchor="start" fill="#193a38">Greedy XP/min</text>
+<polyline points="513.15,298.00 680.51,298.00" fill="none" stroke="#97aca2" stroke-width="4"/>
+<circle cx="513.15" cy="298.00" r="8" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<rect x="673.51" y="291.00" width="14.00" height="14.00" rx="2" fill="#af4a27"/>
+<text x="952.00" y="304.00" font-size="19" text-anchor="end" fill="#176956" font-weight="bold">710.6</text>
+<text x="1076.00" y="304.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">849.8</text>
+<text x="44.00" y="349.00" font-size="19" text-anchor="start" fill="#193a38" font-weight="bold">Incumbent</text>
+<polyline points="344.37,343.00 496.56,343.00" fill="none" stroke="#97aca2" stroke-width="4"/>
+<circle cx="344.37" cy="343.00" r="8" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<rect x="489.56" y="336.00" width="14.00" height="14.00" rx="2" fill="#af4a27"/>
+<text x="952.00" y="349.00" font-size="19" text-anchor="end" fill="#176956" font-weight="bold">570.2</text>
+<text x="1076.00" y="349.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">696.8</text>
+<text x="44.00" y="394.00" font-size="19" text-anchor="start" fill="#193a38">Fresh search</text>
+<polyline points="351.19,388.00 497.67,388.00" fill="none" stroke="#97aca2" stroke-width="4"/>
+<circle cx="351.19" cy="388.00" r="8" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<rect x="490.67" y="381.00" width="14.00" height="14.00" rx="2" fill="#af4a27"/>
+<text x="952.00" y="394.00" font-size="19" text-anchor="end" fill="#176956" font-weight="bold">575.9</text>
+<text x="1076.00" y="394.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">697.7</text>
+<text x="44.00" y="439.00" font-size="19" text-anchor="start" fill="#193a38">Robust mean</text>
+<polyline points="354.37,433.00 500.92,433.00" fill="none" stroke="#97aca2" stroke-width="4"/>
+<circle cx="354.37" cy="433.00" r="8" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<rect x="493.92" y="426.00" width="14.00" height="14.00" rx="2" fill="#af4a27"/>
+<text x="952.00" y="439.00" font-size="19" text-anchor="end" fill="#176956" font-weight="bold">578.5</text>
+<text x="1076.00" y="439.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">700.4</text>
+<text x="44.00" y="484.00" font-size="19" text-anchor="start" fill="#193a38">Robust P90</text>
+<polyline points="353.11,478.00 528.57,478.00" fill="none" stroke="#97aca2" stroke-width="4"/>
+<circle cx="353.11" cy="478.00" r="8" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<rect x="521.57" y="471.00" width="14.00" height="14.00" rx="2" fill="#af4a27"/>
+<text x="952.00" y="484.00" font-size="19" text-anchor="end" fill="#176956" font-weight="bold">577.5</text>
+<text x="1076.00" y="484.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">723.4</text>
+<text x="44.00" y="529.00" font-size="19" text-anchor="start" fill="#193a38">Robust CVaR</text>
+<polyline points="447.74,523.00 621.22,523.00" fill="none" stroke="#97aca2" stroke-width="4"/>
+<circle cx="447.74" cy="523.00" r="8" fill="#176956" stroke="#fbf9f3" stroke-width="1.8"/>
+<rect x="614.22" y="516.00" width="14.00" height="14.00" rx="2" fill="#af4a27"/>
+<text x="952.00" y="529.00" font-size="19" text-anchor="end" fill="#176956" font-weight="bold">656.2</text>
+<text x="1076.00" y="529.00" font-size="19" text-anchor="end" fill="#af4a27" font-weight="bold">800.5</text>
+<polyline points="44.00,606.00 1076.00,606.00" fill="none" stroke="#d3dcd5" stroke-width="1.3"/>
+<text x="44.00" y="641.00" font-size="16" text-anchor="start" fill="#506864">1,024 runs per fixed policy. Varying parameters use 200 worlds × 5 runs. Lines connect the two means.</text>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+QuestTempo
+The client, introduction, instructions and markers are original project code.
+Game terms and identifiers refer to World of Warcraft by Blizzard Entertainment.
+No affiliation or endorsement. Textures and fonts resolve inside the client.
+
+Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.
+https://github.com/JIVESCORP/eg-link-output-wowf/tree/ae3e0bd6a490924fc550dc2e6e4ec3224945d630/data/wowf/1.60.1.71346
+Dwarf starter quests 179, 182, 183, 233 and 234. Selected and abbreviated facts.
+
+Data from the Forever guide's players (guide.wow4ever.se), licensed under CC BY 4.0.
+https://guide.wow4ever.se/api/v1/licenses
+NPCs 658, 714, 786, 705, 708 and 706. The map hints use approximate areas
+rounded to whole percentages for orientation. They are not exact spawn points.
+
+Both data acknowledgments refer to CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Additional local programs require a separate provenance and permission review.
