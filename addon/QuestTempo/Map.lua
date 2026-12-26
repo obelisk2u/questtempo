@@ -40,7 +40,7 @@ end
 function ns.updateMap()
     local map=WorldMapFrame
     local setting=ns.mapMode()
-    if not map or setting=="off" or not ns.current or ns.review or not ns.ready
+    if not map or setting=="off" or not ns.current or ns.current.levelCheck or ns.review or not ns.ready
         or ns.ineligible or ns.db.ui.hidden or ns.blocked() or not read(map.IsVisible,map) then
         clear()
         return
@@ -65,7 +65,7 @@ function ns.updateMap()
         if s.map==zone and s.kind=="objective" and (s==focus or mode=="all") then
             local f=ns.facts[s.quest]
             if f and f.active and not f.ready and not f.failed and not ns.progressDB().skipped[ns.skipKey(s)]
-                and not ns.metTarget(s,f.objectives[s.index]) then
+                and not ns.metTarget(s,f.objectives[s.index]) and ns.level>=ns.requiredLevel(s,f) then
                 if s~=focus then mark(s.x,s.y,"+",false,layer) end
                 for _,p in ipairs(s.spots or {}) do mark(p[1],p[2],"•",false,layer) end
             end

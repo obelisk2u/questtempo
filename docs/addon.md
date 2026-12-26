@@ -1,6 +1,6 @@
 # QuestTempo in World of Warcraft Forever
 
-The [addon](../addon/QuestTempo/) runs independently of Python. It targets the **Forever 1.60.1 client, interface 16001**, on a Dwarf Warrior. The included guide is a handwritten, 15-card Coldridge Valley introduction for a new character through level 4. The same client can load a generated itinerary with a target up to 30. The public package contains no level-30 game database.
+The [addon](../addon/QuestTempo/) runs independently of Python. It targets the **Forever 1.60.1 client, interface 16001**, on a Dwarf Warrior. QuestTempo is set up for generated routes through level 30. The included guide is a handwritten, 15-card Coldridge Valley introduction for a new character through level 4. The public package contains no level-30 game database.
 
 ## Install and play
 
@@ -21,6 +21,14 @@ The amber question mark labels approximate directions. The arrow gives a bearing
 | `/qt done` | Acknowledge a travel or service stop. Travel markers also advance on arrival. |
 | `/qt hide`, `/qt show`, `/qt lock`, `/qt unlock` | Control visibility and dragging. Hiding the card suspends quest helpers. Recording continues if enabled. |
 | `/qt scale 1`, `/qt opacity 1`, `/qt reset` | Adjust the layout or reset it. Progress and recordings stay intact. |
+
+### Difficulty checks on generated routes
+
+The guide waits until a quest is at most two levels above you and its pickup minimum is met. For example, a level 11 quest that allows pickup at 6 waits until level 9. A stricter forecast or a higher public [client difficulty reading](https://github.com/Gethe/wow-ui-source/blob/2b3f09328bec9bc7ccc08aa3a15090d0307d86ac/Interface/AddOns/Blizzard_APIDocumentationGenerated/QuestLogDocumentation.lua) can delay the step further. This applies before travel, pickup and unfinished objectives, even for a quest already in your log. Ready hand-ins are allowed.
+
+If **Quest safety** appears, earn XP wherever you can pull one lower-level enemy at a time. Leave if you have no clear escape route. The card clears its bearing and map pins until you reach the displayed level. QuestTempo then checks your log again. Level checks cannot guarantee safe terrain, enemy strength or a clear retreat.
+
+Generated solo routes exclude The Public Servant (433) and Rockjaw Bonesnappers (1117), except for a hand-in already marked ready by the game. Known enemy levels also constrain hunt suggestions. For older inputs missing quest levels the builder retains the minimum, warns you to check the color and leaves pickup manual. Older hunt steps without a creature ID cannot receive a creature-level check.
 
 ### Optional interactions
 
@@ -75,11 +83,11 @@ Review the cards before copying `build/game/QuestTempo` into the client. Use a n
 
 For a larger itinerary, supply your own matching, reviewed catalog and replay. Pass the replay's final player level as `--target`. The preferred input is the optimizer's `route.json`, which includes expanded cards. Raw replay steps also work. In the latter case, each record carries a decision number, action kind, instruction and `[uiMapID, xPercent, yPercent]`. A quest pickup or turn-in references a numeric quest ID. An objective contains one or more `[questID, logIndex, targetCount]` triples. The log index starts at one and the target count is cumulative. The last step must be a fallback hunt to the target level. The builder reads catalog requirements, titles, contacts, counters and optional hunt locations. It excludes unrelated metadata and escapes Lua and UI delimiters.
 
-[Engine.lua](../addon/QuestTempo/Engine.lua) reconciles shared goals independently. If one quest is already done, the next remaining counter at the same stop still applies. If the entire stop is satisfied, its preceding travel instructions disappear. Skips and helper permissions are keyed to the program. Forecast card IDs keep their `opt-{decision}-{ordinal}` form for later analysis.
+[Engine.lua](../addon/QuestTempo/Engine.lua) reconciles shared goals independently. If one quest is already done, the next remaining counter at the same stop still applies. If the entire stop is satisfied, its preceding travel instructions disappear. Skips and helper permissions are keyed to the program. Forecast card IDs keep their `opt-{decision}-{ordinal}` form for later analysis. Temporary level checks use `wait-{card ID}-{level}` so the recorder can separate unplanned leveling from the original task.
 
 ## Evidence and tests
 
-The card UI, commands, recording logic, introduction sequence and instructions are project code. The [package credits](../addon/QuestTempo/Credits.txt) travel with the addon.
+The card UI, commands, recording logic, introduction sequence and instructions are project code. The [package credits](../addon/QuestTempo/Credits.txt) include the [MIT license](../LICENSE.md) and separate data notices.
 
 * Data from [Efficient Games](https://efficient.games/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We selected and abbreviated quest identifiers, titles and counts from [Forever build 71346](https://raw.githubusercontent.com/JIVESCORP/eg-link-output-wowf/ae3e0bd6a490924fc550dc2e6e4ec3224945d630/data/wowf/1.60.1.71346/quests.enUS.json). The two mail deliveries are separate quests with the same title.
 * Data from the [Forever guide's players](https://guide.wow4ever.se/api/v1/licenses) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We use approximate whole-percentage search areas around [Sten](https://guide.wow4ever.se/en/npc/658), [Talin](https://guide.wow4ever.se/en/npc/714), [Grelin](https://guide.wow4ever.se/en/npc/786), [young wolves](https://guide.wow4ever.se/en/npc/705), [boars](https://guide.wow4ever.se/en/npc/708) and [troll whelps](https://guide.wow4ever.se/en/npc/706). These hints carry no claim of exact spawn coordinates.

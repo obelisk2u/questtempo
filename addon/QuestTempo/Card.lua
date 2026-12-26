@@ -376,8 +376,10 @@ local function questCard(step,visit)
         elseif not (f and f.failed) then
             note = note or ns.note
         end
-        local xy=("%.1f, %.1f"):format(step.x*100,step.y*100)
-        note=xy..(note and ("   •   "..note) or "")
+        if valid(step) then
+            local xy=("%.1f, %.1f"):format(step.x*100,step.y*100)
+            note=xy..(note and ("   •   "..note) or "")
+        end
     end
     label:SetText(heading)
     local h=below(title,32,summary)
@@ -429,6 +431,7 @@ function ns.render()
     -- Traveling to the giver and accepting are distinct instructions. Keep
     -- the planner's projected objective off the card until actual acceptance.
     local nextLine = pickup and not ns.review and ("Accept "..name(step)) or preview(following)
+    if step.levelCheck then nextLine="Earn XP anywhere. The card updates automatically." end
     local footer=(ns.review and "|cffffce76Live   |r" or "|cffffce76Next   |r")..nextLine
     if visit then footer=pickup and (footer.."\n"..visit) or visit end
     h = below(nextText, math.max(118, h + 14), footer)
@@ -465,7 +468,7 @@ local function pageRows()
             return 1,function() return {"No separate stops","Check the instructions on each quest card."} end,1
         end
     end
-    local here=ns.current and ns.byId[ns.current.id] or #ns.route
+    local here=ns.current and (ns.byId[ns.current.id] or ns.baseIndex) or #ns.route
     local focus=#rows
     for i,s in ipairs(rows) do
         if ns.byId[s.id]>=here then focus=i break end
@@ -481,6 +484,10 @@ local function pageRows()
         if done or state.arrived[s.id] or state.skipped[ns.skipKey(s)] then color="|cff8b9a9e" end
         local line=("%03d   #%s   %s  •  %s"):format(ns.byId[s.id],s.decision,actions[s.kind],s.title)
         local details=("%s   %.1f, %.1f   %s"):format(s.area,s.x*100,s.y*100,s.name or s.text)
+        if not done and s.safeLevel then
+            local needed=ns.requiredLevel(s,f)
+            if ns.level<needed then details="Wait until level "..needed.." before starting this step." end
+        end
         return {color..line.."|r",details}
     end,focus
 end

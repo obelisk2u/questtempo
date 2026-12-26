@@ -38,15 +38,26 @@ def repair(w, previous, current):
             return
         t = s.fork()
         added = []
+
+        def prepare(action):
+            level = min(w.target, requirement(w, action, t))
+            while t.level < level:
+                gate = camp(w, t, t.level + 1)
+                w.act(t, gate)
+                added.append(gate)
+            if t.level >= w.target:
+                raise Infeasible("Required level outside remaining horizon")
+
         if a.kind == "accept" and (a.key in s.active or a.key in s.done):
             return
         if a.kind in ("work", "turnin"):
             if a.key in t.done:
                 return
             if a.key not in t.active:
+                pick = Action("accept", a.key)
+                prepare(pick)
                 if not w.available(t, a.key):
                     raise Infeasible("Missing or inaccessible quest")
-                pick = Action("accept", a.key)
                 w.act(t, pick)
                 added.append(pick)
             if a.kind == "work" and t.progress[a.key, a.index] >= (
@@ -56,6 +67,7 @@ def repair(w, previous, current):
             if a.kind == "turnin":
                 for j in w.remaining(t, a.key):
                     x = Action("work", *j)
+                    prepare(x)
                     w.act(t, x)
                     added.append(x)
         if a.kind == "grind" and t.level >= a.index:
@@ -64,10 +76,7 @@ def repair(w, previous, current):
             a.key not in w.weapons or w.weapons[a.key]["dps"] <= w.weapons[t.weapon]["dps"]
         ):
             return
-        while t.level < requirement(w, a):
-            gate = camp(w, t, t.level + 1)
-            w.act(t, gate)
-            added.append(gate)
+        prepare(a)
         w.act(t, a)
         out.extend(added + [a])
         s = t

@@ -1,6 +1,6 @@
 # QuestTempo
 
-QuestTempo generates leveling routes for **World of Warcraft Forever**. Given a character, a world model and a target level, it searches for an itinerary that minimizes expected play time. A Lua addon turns the selected actions into guide cards. A local recorder can measure how the route actually plays.
+QuestTempo is set up to generate **level 1–30 Dwarf Warrior routes** for **World of Warcraft Forever**. Given a character, a world model and a target level, it searches for an itinerary that minimizes expected play time. A Lua addon turns the selected actions into guide cards. A local recorder can measure how the route actually plays.
 
 A quest's value depends on what else is in the log, which roads are open, what the next weapon costs and how many enemies are left at a camp. Those interactions make the itinerary an output of the optimization.
 
@@ -16,8 +16,8 @@ A quest's value depends on what else is in the log, which roads are open, what t
 |---|---|
 | Offline solver | Search, guide generation, stochastic replay, calibration and benchmarking. A synthetic level 1–4 example runs with Python alone. |
 | Forever addon | Client 1.60.1, interface 16001, Dwarf Warrior. Includes a handwritten 15-card Coldridge introduction through level 4. A separate [five-quest importer](docs/inputs.md) can generate an alternative. Tested against a Lua client mock. |
-| Larger study | A level 1–30 Dwarf Warrior policy with 261 decisions and 1,214 cards. This repository provides the algorithms, study summaries and opening replay. The full game dataset, historical guide packages and private checkpoint are excluded. |
-| Empirical check | One recorded opening reached level 6 in **44m40s**. All later outcomes are forecasts. The publication build still needs live-client validation. |
+| Level 30 configuration | A Dwarf Warrior policy with 261 decisions and 1,214 cards. This repository provides the algorithms, study summaries and opening replay. The full game dataset, historical guide packages and private checkpoint are excluded. |
+| Evaluation | The [benchmark record](docs/results.md) compares timed observations with frozen predictions and reports simulated performance through level 30. |
 
 ## Five-minute example
 
@@ -80,6 +80,10 @@ $$
 
 The cart adds its detour and interaction. The trip to the wolves is already paid for. The [stopping-time calculation](optimizer/drops.py) extends to several independent counters by multiplying their completion probabilities conditional on the same number of eligible kills. [Worked example and distribution](docs/results.md#why-shared-work-matters).
 
+## Solo difficulty
+
+Generated routes defer orange and red quests using a two-level limit. Ready hand-ins stay available. Dwarf Warrior routes also avoid Rockjaw Bonesnappers as both quest targets and fallback grinds. The [difficulty checks](docs/addon.md#difficulty-checks-on-generated-routes) explain how the addon responds if your actual level differs from the plan.
+
 ## Simulation and measurement
 
 The simulator tracks fight and recovery time, weapon upgrades, learned abilities, loot, money, consumables, deaths and travel. Kills occupy finite spawn slots until respawn. Revisiting a depleted camp too soon can erase the advantage of high nominal XP per kill. Population sizes, competition, risk and much of high-level combat remain assumed.
@@ -105,7 +109,7 @@ The earlier optimized route saved 149.5 simulated minutes over the authored guid
 
 ![One measured run against original predictive ranges and a separate forecast from the checkpoint](docs/figures/progression.svg)
 
-**Recorded opening.** At level 6 the original varying-input median was 49m10s, with a 42m29s–61m37s central 90% range. The single observation fell inside it, after arriving earlier than predicted at levels 3–5. On the selected level 6–20 continuation, calibration changed the fixed-input forecast from 528.9 to 525.7 mean minutes. There is no later observation to establish improved accuracy.
+**Calibration checkpoint.** The recorded level 6 split was 44m40s. The original varying-input median was 49m10s, with a 42m29s–61m37s central 90% range. The single observation fell inside it, after arriving earlier than predicted at levels 3–5. On the selected level 6–20 continuation, calibration changed the fixed-input forecast from 528.9 to 525.7 mean minutes. This change in the forecast alone cannot establish improved accuracy.
 
 **Longer horizon.** From the same level 6 checkpoint, replanning through 30 saved an estimated 64.6 minutes over locking the prior route through 20 and extending it. The 95% Monte Carlo interval was 63.6–65.6 minutes on 12,288 paired simulations. A separate **fresh level 1–30** forecast averaged **27h01m** with a **21h15m–36h25m** central 90% model range. Sampling error in a mean and variability across runs answer different questions.
 
@@ -125,4 +129,4 @@ The [collaboration note](docs/data-and-collaboration.md) proposes a small aggreg
 
 Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0. Data from the Forever guide's players (guide.wow4ever.se), licensed under CC BY 4.0. The short game example selects quest facts and rounds locations. Bell Valley and its recording are fictional. The [source and privacy audit](docs/privacy-and-licensing.md) lists transformations, external references, dependencies and exclusions.
 
-QuestTempo is independent of Blizzard Entertainment, Questie and other guide authors. [Contributing](CONTRIBUTING.md) · [License status](LICENSE.md)
+QuestTempo is independent of Blizzard Entertainment, Questie and other guide authors. [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE.md) for the original software and documentation. Third-party data retain their own terms.

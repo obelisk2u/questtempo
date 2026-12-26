@@ -106,7 +106,8 @@ local function query(id)
     local entry = type(index) == "number" and index > 0 and read(Q.GetInfo, index)
     local info
     if type(entry) == "table" and safe(entry.questID) == id and not safe(entry.isHeader) then
-        info = {questID = id, title = safe(entry.title), level = safe(entry.level)}
+        info = {questID = id, title = safe(entry.title), level = safe(entry.level),
+            difficulty = safe(entry.difficultyLevel)}
     end
     if on == true or info then accepted[id],removed[id] = nil,nil end
     local active = on == true or info ~= nil or accepted[id] == true
@@ -152,6 +153,21 @@ function ns.metTarget(step, goal)
         and type(goal.numFulfilled)=="number" and goal.numFulfilled>=step.partial)
 end
 
+-- A public client reading can raise the generated solo floor, never lower
+-- it or block a ready reward. Explicit hunts only need their mob's floor.
+local function questLevel(n)
+    if type(n)=="number" and n>=1 and n<1000 and n%1==0 then return n end
+    return 0
+end
+function ns.requiredLevel(s,f)
+    if not s.safeLevel then return 1 end
+    if s.kind=="level" then return math.min(s.level,s.safeLevel) end
+    local info=f and f.info
+    local nominal=math.max(s.questLevel or 0,questLevel(read(Q.GetQuestDifficultyLevel,s.quest)),
+        questLevel(info and info.level),questLevel(info and info.difficulty))
+    return math.max(s.level,s.safeLevel,nominal-2)
+end
+
 local function eligible(step, f, facts, bypass, level)
     if f and (f.done or bypass[step.quest]) then return false end
     if not (f and f.active) then
@@ -163,8 +179,7 @@ local function eligible(step, f, facts, bypass, level)
     if step.kind == "travel" or step.kind == "service" then return not (f and f.active) end
     if not f then return false end
     if step.kind == "accept" then
-        if f.active or level < (step.level or 1) then return false end
-        return true
+        return not f.active and (step.safeLevel~=nil or level >= (step.level or 1))
     end
     if not f.active then return false end
     if step.kind == "objective" then
@@ -173,7 +188,19 @@ local function eligible(step, f, facts, bypass, level)
     end
     -- Delivery quests can lack explicit objectives. The corresponding turn-in
     -- doubles as directions to the destination for these quests.
-    return step.kind == "turnin"
+    return step.kind == "turnin" and (not step.readyOnly or f.ready)
+end
+
+-- A temporary step keeps the underlying route and forecast IDs intact.
+-- There is deliberately no destination, target creature or NPC interaction.
+local function levelCheck(s,required)
+    local goal=math.min(required,cap)
+    local wait=required>=cap and "Leave this quest for after the guide." or
+        "Wait on "..s.title.." until level "..goal.."."
+    if s.kind=="level" then wait="Avoid this camp for now." end
+    return {id="wait-"..s.id.."-"..goal,group=s.group,decision=s.decision,
+        kind="level",level=goal,levelCheck=true,area="Quest safety",title="Reach level "..goal,
+        text=wait.." Hunt lower-level enemies one at a time. If there is no escape route, leave and earn XP elsewhere."}
 end
 
 function ns.zoneMap(id)
@@ -250,6 +277,25 @@ local function generated(facts,level,after,bypass)
             if pending and eligible(s,facts[s.quest],facts,bypass,level) then
                 local step=leg or s
                 if not after then ns.baseIndex=byId[step.id] end
+                -- A shared hunt's text may mention all its counters. Check
+                -- them together before suggesting even its first waypoint.
+                local needed,waitFor=ns.requiredLevel(s,facts[s.quest]),s
+                local notes={}
+                if s.kind=="objective" then
+                    if s.warning then notes[1]=s.warning end
+                    if s.partial then notes[#notes+1]="Stop at "..s.partial.." for now." end
+                    for j=i+1,#ns.route do
+                        local other=ns.route[j]
+                        if other.group~=group then break end
+                        if not db.skipped[ns.skipKey(other)] and
+                            eligible(other,facts[other.quest],facts,bypass,level) then
+                            local floor=ns.requiredLevel(other,facts[other.quest])
+                            if floor>needed then needed,waitFor=floor,other end
+                            notes[#notes+1]="Also • "..other.mapLabel
+                        end
+                    end
+                end
+                if level<needed then return levelCheck(waitFor,needed) end
                 if leg then
                     if not after then
                         local name=s.name or s.mapLabel or s.title
@@ -263,19 +309,7 @@ local function generated(facts,level,after,bypass)
                     return leg,"Use /qt done if already there."
                 end
                 if s.kind=="service" then return s,"After this stop type /qt done, or /qt skip." end
-                if s.kind=="objective" then
-                    local notes={}
-                    if s.partial then notes[1]="Stop at "..s.partial.." for now." end
-                    for j=i+1,#ns.route do
-                        local other=ns.route[j]
-                        if other.group~=group then break end
-                        if not db.skipped[ns.skipKey(other)] and
-                            eligible(other,facts[other.quest],facts,bypass,level) then
-                            notes[#notes+1]="Also • "..other.mapLabel
-                        end
-                    end
-                    if #notes>0 then return s,table.concat(notes,"  ") end
-                end
+                if #notes>0 then return s,table.concat(notes,"  ") end
                 return s,s.warning
             end
         end
@@ -403,7 +437,7 @@ function ns.refresh(moved)
         ns.since = now()
         ns.Record("START", step, {seconds = 0})
     end
-    ns.next = step and ns.choose(facts, level, step)
+    ns.next = step and not step.levelCheck and ns.choose(facts, level, step) or nil
     ns.note, ns.finished = note, level >= cap
     ns.render()
     -- Keep the navigation guard through rendering, including the final

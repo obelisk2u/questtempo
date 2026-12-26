@@ -36,6 +36,12 @@ For each open quest, $P$ adds the positive part of $0.16$ times reward XP times 
 
 [exact.py](../optimizer/exact.py) uses a priority queue to check finite deterministic microinstances whose default action alphabet excludes repeatable grinds and services. This is a reference for tests. [neighborhood.py](../optimizer/neighborhood.py) contains experimental adaptive removal and repair, level-boundary crossovers and budget-aware edits. A cooling acceptance probability can temporarily retain a worse proposal. Operator weights reward feasible improvements. The [equal-budget comparison](results.md#search-budget) did not justify making this the default. Crossing a level is insufficient to guarantee compatibility of two suffixes. Recheck each candidate by strict replay.
 
+### Solo difficulty
+
+The server minimum and the nominal quest level have different meanings. For generated solo plans, let $m$ be the minimum, $q$ the nominal level, and $d$ the configured `maxQuestDelta`. The earliest recommended pickup is $\max(1,m,q-\min(2,d))$. This keeps quests three or more levels above the player out of the plan until later. It approximates orange and red difficulty. Work on an already held quest gets the same check. A complete quest can be turned in immediately. Higher-level counters can still receive incidental credit without extending an easier hunt.
+
+The planner uses the highest listed enemy level to check both quest targets and fallback camps. A modeled average alone can hide stronger spawns. In the game Dwarf Warrior profile, The Public Servant and Rockjaw Bonesnappers are excluded from new assignments because nearby enemies can join the fight and cut off retreat. This is a conservative route choice. It does not estimate a population death rate. The historical benchmarks predate this change.
+
 ## Joint work at a camp
 
 For a shared source, let $k$ be the maximum remaining mandatory kill count. Each distinct item $j$ needs $r_j$ additional successes with per-kill probability $p_j$. Repeated objectives needing the same item share a count where the model permits credit. With independent Bernoulli streams and all counters eligible throughout, the conditional completion probability after $n$ kills is

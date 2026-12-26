@@ -1,10 +1,21 @@
-# Rights and review status
+MIT License
 
-The project owner has yet to select a distribution license for the original QuestTempo code, text, figures and study summaries. All rights in that original work are reserved pending that decision. This notice grants no additional permission to redistribute the project. No third-party rights are claimed.
+Copyright (c) 2026 obelisk2u
 
-The included excerpts of quest facts and approximate locations retain their separate terms.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-* Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.
-* Data from the Forever guide's players (guide.wow4ever.se), licensed under CC BY 4.0.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-See [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the [package credits](addon/QuestTempo/Credits.txt) and the [provenance review](docs/privacy-and-licensing.md) for links, changes and exclusions. These permissions apply only to material the respective providers can license. Game names, marks, software and other game content remain the property of their respective owners. No endorsement is implied.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

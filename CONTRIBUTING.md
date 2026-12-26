@@ -1,6 +1,6 @@
 # Reviewing QuestTempo
 
-The most useful review is a small case where a route, forecast or eligibility rule can be shown to fail. While the owner reviews the [license](LICENSE.md), please keep feedback to technical discussion and reproducible examples you are authorized to share. Do not send private game files or third-party datasets.
+The most useful review is a small case where a route, forecast or eligibility rule can be shown to fail. Submit original code under the [MIT license](LICENSE.md) and include a reproducible example you are authorized to share. Do not send private game files or third-party datasets.
 
 ## Where to start
 

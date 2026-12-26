@@ -49,6 +49,7 @@ class AddonBuilderTests(unittest.TestCase):
             source_files = {p.name for p in SOURCE.iterdir() if not p.name.startswith(".")}
             self.assertEqual(names, source_files)
             credit = (dest / "Credits.txt").read_text(encoding="utf-8")
+            self.assertIn((SOURCE.parents[1]/"LICENSE.md").read_text(encoding="utf-8"), credit)
             self.assertIn("Data from Efficient Games", credit)
             self.assertIn("Data from the Forever guide's players", credit)
             self.assertEqual((dest / "Route.lua").read_bytes(), (SOURCE / "Route.lua").read_bytes())
@@ -68,6 +69,20 @@ class AddonBuilderTests(unittest.TestCase):
             with self.subTest(options=options), self.assertRaises(ValueError):
                 compile_route(*options)
 
+    def test_unsafe_work_excluded_from_raw_replays(self):
+        steps, catalog = replay_example()
+        catalog["quests"]["433"] = dict(catalog["quests"]["179"], level=11)
+        for bad in (
+            dict(steps[0], quest=433),
+            dict(steps[3], goals=[[433, 1, 8]]),
+            dict(steps[-1], metadata={"mob": 1117}),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                compile_route([bad, steps[-1]], catalog, 30)
+        catalog["quests"]["179"]["objectives"][0]["mob"] = 1117
+        with self.assertRaises(ValueError):
+            compile_route(steps, catalog, 30)
+
 
 def load_client(folder=SOURCE):
     lua = LuaRuntime(register_eval=False, register_builtins=False)
@@ -82,6 +97,137 @@ def load_client(folder=SOURCE):
 
 @unittest.skipUnless(LuaRuntime, "Optional dependency: lupa==2.9")
 class AddonClientTests(unittest.TestCase):
+    def generated(self, steps, catalog, target=30):
+        with tempfile.TemporaryDirectory() as folder:
+            return load_client(stage(Path(folder), compile_route(steps, catalog, target)))
+
+    def test_solo_threshold_before_travel_in_both_inputs(self):
+        steps, catalog = replay_example()
+        catalog["quests"]["179"].update(min=6, level=11)
+        raw = [steps[2], steps[0], steps[-1]]
+        expanded = expanded_cards(raw, catalog, 30, {"1426": "Test"})
+        for card, step in zip(expanded, raw, strict=True):
+            card["pos"] = step["pos"]
+        # A stale forecast cannot weaken the current catalog guard.
+        expanded[1].update(safeLevel=6, questLevel=8)
+        for data in (raw, {"cards": expanded}):
+            with self.subTest(expanded=isinstance(data, dict)):
+                _, ns, c = self.generated(data, catalog)
+                c.start()
+                c.command("start")
+                c.level(8)
+                self.assertEqual(ns.route[2].level, 6)
+                self.assertEqual(ns.route[2].safeLevel, 9)
+                self.assertEqual(ns.route[2].questLevel, 11)
+                self.assertTrue(ns.current.levelCheck)
+                self.assertEqual(ns.current.level, 9)
+                self.assertIsNone(ns.current.map)
+                self.assertIsNone(ns.next)
+                self.assertEqual(c.visiblePins(), 0)
+                self.assertTrue(c.contains("Hunt lower-level"))
+                c.command("plan")
+                c.command("mode quests")
+                self.assertTrue(c.contains("no escape route"))
+                c.command("skip")
+                c.command("done")
+                self.assertTrue(ns.current.levelCheck)
+                c.command("mode full")
+                c.level(9)
+                self.assertEqual(ns.current.kind, "travel")
+                self.assertEqual(c.visiblePins(), 1)
+                c.command("done")
+                self.assertEqual(ns.current.kind, "accept")
+                self.assertFalse(ns.db.playtest.faults)
+
+    def test_late_native_difficulty_rechecked_at_quest_page(self):
+        steps, catalog = replay_example()
+        catalog["quests"]["179"].update(min=8, level=9)
+        _, ns, c = self.generated(steps, catalog)
+        c.start()
+        c.command("quests on")
+        self.assertEqual(ns.current.level, 8)
+        c.level(8)
+        self.assertEqual(ns.current.kind, "accept")
+        c.fact(179).difficulty = 11
+        c.detail(179, 42)
+        self.assertEqual(c.requests, 0)
+        self.assertEqual(ns.current.level, 9)
+        c.level(9)
+        c.detail(179, 42)
+        self.assertEqual(c.requests, 1)
+
+    def test_live_log_raises_floor_on_shared_hunt_and_ready_turnin_passes(self):
+        steps, catalog = replay_example()
+        catalog["quests"]["179"].update(level=8)
+        catalog["quests"]["183"] = dict(catalog["quests"]["179"], title="Hard")
+        _, ns, c = self.generated([steps[i] for i in (2, 3, 7, 8)], catalog)
+        c.fact(179).active = c.fact(183).active = True
+        c.fact(183).difficultyLevel = 11
+        c.start()
+        c.level(8)
+        self.assertTrue(ns.current.levelCheck)
+        self.assertIn("Hard", ns.current.text)
+        self.assertEqual(c.visiblePins(), 0)
+        c.fact(179).ready = c.fact(183).ready = True
+        c.emit("QUEST_LOG_UPDATE")
+        self.assertEqual(ns.current.kind, "turnin")
+        self.assertEqual(ns.current.quest, 183)
+
+    def test_excluded_quest_only_when_ready_to_turn_in(self):
+        steps, catalog = replay_example()
+        catalog["quests"]["433"] = dict(catalog["quests"]["179"], level=11, eligible=False)
+        _, ns, c = self.generated([dict(steps[6], quest=433), steps[-1]], catalog)
+        c.fact(433).active = True
+        c.start()
+        c.level(8)
+        self.assertIsNone(ns.current.quest)
+        c.fact(433).ready = True
+        c.emit("QUEST_LOG_UPDATE")
+        self.assertEqual(ns.current.kind, "turnin")
+        self.assertEqual(ns.current.quest, 433)
+
+    def test_legacy_missing_nominal_warns_and_stays_manual(self):
+        steps, catalog = replay_example()
+        _, ns, c = self.generated(steps, catalog)
+        c.start()
+        c.command("quests on")
+        self.assertTrue(c.contains("Quest level unknown"))
+        c.detail(179, 42)
+        self.assertEqual(c.requests, 0)
+
+    def test_native_restriction_falls_back_to_stricter_forecast(self):
+        steps, catalog = replay_example()
+        catalog["quests"]["179"].update(level=10)
+        cards = expanded_cards([steps[0], steps[-1]], catalog, 30, {"1426": "Test"})
+        for card in cards:
+            card["pos"] = steps[0]["pos"]
+        cards[0]["safeLevel"] = 10
+        _, ns, c = self.generated({"cards": cards}, catalog)
+        c.start()
+        c.secret(True)
+        c.level(9)
+        self.assertEqual(ns.current.level, 10)
+        c.level(10)
+        self.assertEqual(ns.current.kind, "accept")
+
+    def test_preview_and_grind_guard_never_point_into_a_high_camp(self):
+        steps, catalog = replay_example()
+        catalog["mobs"] = {"705": {"level": 11}}
+        grind = dict(steps[-1], metadata={"mob": 705}, text="High camp")
+        _, ns, c = self.generated([steps[4], steps[2], grind], catalog)
+        c.start()
+        c.level(8)
+        self.assertTrue(ns.next.levelCheck)
+        c.command("done")
+        self.assertTrue(ns.current.levelCheck)
+        self.assertFalse(c.contains("High camp"))
+        self.assertEqual(c.visiblePins(), 0)
+        c.level(9)
+        self.assertEqual(ns.current.kind, "travel")
+        c.command("done")
+        self.assertEqual(ns.current.mob, 705)
+        self.assertEqual(ns.current.level, 30)
+
     def test_intro_and_quest_log(self):
         lua, ns, c = load_client()
         c.start()

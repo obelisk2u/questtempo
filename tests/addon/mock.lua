@@ -52,6 +52,10 @@ C_QuestLog = {
     end,
     IsRepeatableQuest=function() return false end,
     IsFailed=function() return false end,
+    GetQuestDifficultyLevel=function(id)
+        if secretLog then return restricted end
+        return fact(id).difficulty
+    end,
     GetLogIndexForQuestID = function(id)
         local n=0
         for i,q in pairs(states) do
@@ -62,7 +66,8 @@ C_QuestLog = {
         if secretLog then return forbidden end
         for id,q in pairs(states) do
             if q.active and C_QuestLog.GetLogIndexForQuestID(id)==i then
-                return {questID=id,title="Live "..id,isHeader=false,level=2}
+                return {questID=id,title="Live "..id,isHeader=false,level=q.level or 2,
+                    difficultyLevel=q.difficultyLevel}
             end
         end
     end,
@@ -145,6 +150,13 @@ function WorldMapFrame:GetMapID() return 1426 end
 function WorldMapFrame:GetCanvas() return canvas end
 function canvas:GetWidth() return 850 end
 function canvas:GetHeight() return 600 end
+function client.visiblePins()
+    local count=0
+    for _,w in ipairs(frames) do
+        if w.parent==canvas and w.shown then count=count+1 end
+    end
+    return count
+end
 
 function UnitIsPlayer() return false end
 function UnitIsDeadOrGhost() return false end

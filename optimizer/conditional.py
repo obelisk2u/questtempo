@@ -63,7 +63,7 @@ def predict(base, step, state):
         if step.get("mode") == "equip":
             if s.weapon != step["item"]:
                 w.equip(s, step["item"])
-        elif requirement(w, a) > s.level:
+        elif requirement(w, a, s) > s.level:
             raise Infeasible("Level gate missing at observed step")
         else:
             w.act(s, a)

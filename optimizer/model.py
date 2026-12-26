@@ -43,6 +43,13 @@ class Action(NamedTuple):
         return cls(*row[:4], tuple(row[4]))
 
 
+def quest_floor(quest: dict, max_delta: int = 2) -> int:
+    """A solo route waits until the quest is at most two levels above the player."""
+    if type(max_delta) is not int or max_delta < 0:
+        raise ValueError("maxQuestDelta must be a nonnegative integer")
+    return max(1, quest["min"], quest.get("level", 0) - min(2, max_delta))
+
+
 class Infeasible(ValueError):
     pass
 
@@ -199,13 +206,33 @@ class World:
             if weapon.get("questID"):
                 self.rewards[weapon["questID"]].append(k)
         self.mobs = {int(k): v | c["mobOverrides"].get(k, {}) for k, v in catalog["mobs"].items()}
-        self.grinds = tuple(m for m, row in self.mobs.items() if row["grind"])
+        # Named encounters can remain dangerous even when their level turns yellow.
+        # Keep the catalog intact so a held, ready quest can still be handed in.
+        solo = not c["synthetic"] and c["race"] == "Dwarf" and c["class"] == "WARRIOR"
+        self.avoid_mobs = {1117} if solo else set()  # Rockjaw Bonesnapper
+        self.avoid_quests = {433} if solo else set()  # The Public Servant
+        self.grinds = tuple(
+            m for m, row in self.mobs.items() if row["grind"] and m not in self.avoid_mobs
+        )
+        # Use the highest known spawn level for safety while leaving expected
+        # XP and combat time based on the modeled representative creature.
+        delta = c["maxMobDelta"]
+        if type(delta) is not int or delta < 0:
+            raise ValueError("maxMobDelta must be a nonnegative integer")
+        self.mob_floors = {
+            m: max(1, max([row["level"], *(row.get("levels") or [])]) - min(delta, 2))
+            for m, row in self.mobs.items()
+        }
+        self.quest_levels = {}
         self.q, self.obj, self.rows, self.points = {}, {}, {}, {}
         for key, q in catalog["quests"].items():
             if not q["eligible"]:
                 continue
             i = int(key)
             self.q[i] = q | {"xp": c["questXp"].get(key, q["xp"])}
+            self.quest_levels[i] = quest_floor(q, c["maxQuestDelta"])
+            if any(o.get("mob") in self.avoid_mobs for o in q["objectives"]):
+                self.avoid_quests.add(i)
             self.rows[i] = tuple((i, o["index"]) for o in q["objectives"])
             for j, o in zip(self.rows[i], q["objectives"]):
                 p = c["dropRates"].get(f"{i}.{j[1]}", o.get("p"))
@@ -279,6 +306,14 @@ class World:
                 s.marks[l] = s.sec
         s.level = level
 
+    def work_level(self, quest: int, index: int) -> int:
+        """Gate the quest itself and the combat target independently."""
+        floor = self.quest_levels[quest]
+        mob = self.obj[quest, index].get("mob")
+        if mob:
+            floor = max(floor, self.mob_floors[mob])
+        return floor
+
     def available(self, s, i):
         q = self.q[i]
         return (
@@ -290,7 +325,8 @@ class World:
             and s.done.isdisjoint(q.get("blockedBy", ()))
             and s.active.isdisjoint(q.get("blockedBy", ()))
             and not any(i in self.q[j].get("blockedBy", ()) for j in s.active)
-            and q["min"] <= s.level
+            and i not in self.avoid_quests
+            and self.quest_levels[i] <= s.level
             and s.done.issuperset(q["requires"])
         )
 
@@ -541,6 +577,8 @@ class World:
             raise Infeasible("Invalid objective target")
         if s.progress[j] >= goal:
             return
+        if a.key in self.avoid_quests or s.level < self.work_level(*j):
+            raise Infeasible(f"Outside solo difficulty limits for quest {a.key}")
         pos = tuple(a.spot) if a.spot else self.points[j][0]
         if pos not in self.points[j]:
             raise Infeasible("Unknown objective location")
@@ -569,6 +607,9 @@ class World:
             # An intermediate stop has only one mandatory target. Incidental
             # progress on other counters comes from the same actual pulls.
             if a.amount and row != j:
+                continue
+            # A held high-level quest can receive incidental credit, never extend the hunt.
+            if row[0] in self.avoid_quests or self.quest_levels[row[0]] > s.level:
                 continue
             count = goal if row == j else other["count"]
             needed = count - s.progress[row]
@@ -658,14 +699,17 @@ class World:
         mob, until = a.key, a.index
         if s.level >= until:
             return
-        if not self.mobs[mob]["grind"]:
+        if mob in self.avoid_mobs or not self.mobs[mob]["grind"]:
             raise Infeasible("Not a repeatable camp")
+        if self.mob_floors[mob] > s.level:
+            raise Infeasible(f"Outside solo difficulty limits for mob {mob}")
         self.move(s, self.mobs[mob]["pos"])
         s.step(
             "grind",
             f"Hunt single {self.mobs[mob]['name']} pulls until level {until}. "
             "If unavailable, use nearby same-level enemies." + self.loot_hint(s, mob),
             until=until,
+            metadata=dict(mob=mob, safeLevel=self.mob_floors[mob]),
         )
         while s.level < until:
             xp = self.kill_xp(s.level, self.mobs[mob]["level"])

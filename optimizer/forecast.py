@@ -11,6 +11,7 @@ from functools import lru_cache
 from itertools import pairwise
 
 from .continuation import Continuation
+from .model import quest_floor
 from .replay import replay
 from .robust import draw
 
@@ -119,7 +120,7 @@ def paths(w, s, steps):
     return steps
 
 
-def expanded_cards(steps, catalog, target, maps):
+def expanded_cards(steps, catalog, target, maps, *, model=None):
     """One forecast card per visible counter at a joint stop."""
     route = []
     for n, step in enumerate(steps, 1):
@@ -156,6 +157,16 @@ def expanded_cards(steps, catalog, target, maps):
                 row = dict(
                     data, quest=qid, requires=q["requires"], level=q["min"], title=q["title"]
                 )
+                if kind in ("accept", "objective"):
+                    if "level" in q:
+                        row["questLevel"] = q["level"]
+                    row["safeLevel"] = quest_floor(q)
+                    if model is not None:
+                        row["safeLevel"] = (
+                            model.work_level(qid, index)
+                            if kind == "objective"
+                            else model.quest_levels[qid]
+                        )
                 if kind == "objective":
                     obj = next(o for o in q["objectives"] if o["index"] == index)
                     if obj.get("mob"):
@@ -206,18 +217,6 @@ def program(policy, cfg, state=None):
     w = Continuation(cfg, state, True)
     s, trace, _ = replay(w, policy, guide=True, strict=True)
     for step in s.steps:
-        if step["kind"] == "grind":
-            step["metadata"] = dict(
-                mob=next(
-                    (
-                        m
-                        for m in w.grinds
-                        if tuple(w.mobs[m]["pos"]) == tuple(step["pos"])
-                        and w.mobs[m]["name"] in step["text"]
-                    ),
-                    None,
-                )
-            )
         if step["kind"] == "service":
             step["metadata"] = service(w, s, policy, step)
     if state and w.travel.origin_warning:
@@ -233,7 +232,7 @@ def program(policy, cfg, state=None):
                     if j[0] == step["quest"]:
                         step["text"] += f" Check credit for {count} × {w.obj[j]['name']} in bags."
     steps = expanded_cards(
-        s.steps, w.catalog, w.target, {str(k): v for k, v in w.travel.maps.items()}
+        s.steps, w.catalog, w.target, {str(k): v for k, v in w.travel.maps.items()}, model=w
     )
     for r in steps:
         raw = s.steps[r["group"] - 1]
@@ -243,15 +242,6 @@ def program(policy, cfg, state=None):
         if r["kind"] == "objective":
             o = w.obj[r["quest"], r["index"]]
             r.update(mob=o["mob"], need=r.get("partial") or o["count"], item=o["item"])
-        if r["kind"] == "level":
-            r["mob"] = next(
-                (
-                    m
-                    for m in w.grinds
-                    if tuple(w.mobs[m]["pos"]) == r["pos"] and w.mobs[m]["name"] in r["text"]
-                ),
-                None,
-            )
         r["action"] = (
             list(policy[r["decision"] - 1])
             if r["decision"] <= len(policy)

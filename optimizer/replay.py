@@ -31,6 +31,7 @@ def camp(w, s, level):
         m
         for m in w.grinds
         if -3 <= w.mobs[m]["level"] - reference <= min(1, w.c["maxMobDelta"])
+        and w.mob_floors[m] <= reference
         and w.kill_xp(reference, w.mobs[m]["level"])
     ]
     closest = min(possible, key=price, default=None)
@@ -42,21 +43,33 @@ def camp(w, s, level):
 
 
 def gate(w, s, level):
-    while s.level < level:
+    while s.level < min(level, w.target):
         w.act(s, camp(w, s, level))
 
 
-def requirement(w, a):
-    if a.kind == "accept":
-        return w.q[a.key]["min"]
-    if a.kind == "work":
-        o = w.obj[a.key, a.index]
-        if o["mob"]:
-            return max(1, w.mobs[o["mob"]]["level"] - w.c["maxMobDelta"])
+def requirement(w, a, state=None):
+    """Level needed before executing an action, including implicit catch-up work."""
+    if a.kind == "turnin" and state is not None and a.key in state.active:
+        return max(
+            (requirement(w, Action("work", *j), state) for j in w.remaining(state, a.key)),
+            default=1,
+        )
+    if a.kind in ("accept", "work"):
+        if a.kind == "work" and state is not None:
+            j = a.key, a.index
+            if state.progress.get(j, 0) >= (a.amount or w.obj[j]["count"]):
+                return 1
+        if a.key in w.avoid_quests:
+            raise Infeasible(f"Excluded solo quest {a.key}")
+        if a.kind == "accept":
+            return w.quest_levels[a.key]
+        return w.work_level(a.key, a.index)
     if a.kind == "weapon":
         return w.weapons[a.key]["level"]
     if a.kind == "grind":
-        return max(1, w.mobs[a.key]["level"] - w.c["maxMobDelta"])
+        if a.key in w.avoid_mobs:
+            raise Infeasible(f"Excluded solo camp {a.key}")
+        return w.mob_floors[a.key]
     return 1
 
 
@@ -81,7 +94,7 @@ def replay(w, actions, seed=None, guide=False, strict=False):
         try:
             if a.kind in ("work", "turnin") and a.key not in s.active:
                 raise Infeasible("Missing pickup")
-            required = min(w.target, a.key if a.kind == "gate" else requirement(w, a))
+            required = min(w.target, a.key if a.kind == "gate" else requirement(w, a, s))
             if guide and required > last_gate and s.level >= required:
                 alt = camp(w, s, required)
                 if alt:
@@ -90,6 +103,7 @@ def replay(w, actions, seed=None, guide=False, strict=False):
                         dict(
                             kind="grind",
                             until=required,
+                            metadata=dict(mob=alt.key, safeLevel=w.mob_floors[alt.key]),
                             level=s.level,
                             decision=num,
                             pos=m["pos"],
@@ -98,13 +112,13 @@ def replay(w, actions, seed=None, guide=False, strict=False):
                     )
                 last_gate = required
             gate(w, s, required)
-            if a.kind == "turnin":
+            if a.kind == "turnin" and s.level < w.target:
                 # Incidental drops while passing through or grinding are uncertain.
                 # Check every row before returning even when the expected count was sufficient.
                 for j in w.rows[a.key]:
                     if s.progress[j] < w.obj[j]["count"]:
                         w.act(s, Action("work", *j))
-                    elif guide and j not in guaranteed:
+                    elif guide and j not in guaranteed and a.key not in w.avoid_quests:
                         o = w.obj[j]
                         s.steps.append(
                             dict(
@@ -118,7 +132,7 @@ def replay(w, actions, seed=None, guide=False, strict=False):
                         )
             if a.kind == "grind":
                 last_gate = max(last_gate, a.index)
-            if a.kind != "gate":
+            if a.kind != "gate" and s.level < w.target:
                 w.act(s, a)
         except Infeasible as error:
             if strict:

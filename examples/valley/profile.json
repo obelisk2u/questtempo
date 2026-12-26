@@ -54,7 +54,7 @@
   "trainSeconds": 3,
   "equipSeconds": 5,
   "maxMobDelta": 2,
-  "maxQuestDelta": 3,
+  "maxQuestDelta": 2,
   "killXpScale": 1,
   "questXpScale": 1,
   "trainers": [

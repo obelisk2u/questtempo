@@ -1,6 +1,6 @@
 # Verification record
 
-**25 December 2026 · publication candidate 0.1.0**
+**25 December 2026 · publication candidate 0.1.1**
 
 The checks use an isolated copy containing only the publication index, followed by a clean Git clone. Local runs used macOS on Apple silicon with CPython 3.12.12 and 3.14.2. The [workflow](../.github/workflows/check.yml) also targets Python 3.13 on Linux. The offline test suite needs neither a game installation nor any upstream datasets.
 
@@ -27,7 +27,7 @@ git status --short
 
 | Check | Result |
 |---|---|
-| Unit and integration tests | **45 passed** on both local interpreters, including 11 addon and builder tests, 10 surface-graph tests, 5 paired bootstrap tests, 5 input tests and 14 solver and pipeline tests. No skips. |
+| Unit and integration tests | **63 passed** on both local interpreters, including 19 addon and builder tests, 7 solo difficulty tests, 10 surface-graph tests, 5 paired bootstrap tests, 8 input tests and 14 solver and pipeline tests. No skips. |
 | Fictional route | 400 expanded labels, 8,797 proposals, 18 decisions and 22 cards. Central replay 661.0 s. Seed 2718 reached level 4 in 633.9 s with six hand-ins and four dedicated grind kills. |
 | Recording | 19 fictional events over 32 s. Two observed hits, one miss, Beta(7,6). The calibrated search produced 20 decisions and 24 cards. Tests also withhold a rate on incomplete loot, reject a truncated recording and reject mismatched profiles. |
 | Benchmark | 64 worlds × 3 repeats per policy and 1,000 paired bootstrap samples. Mean seconds were 822.4 nearest, 1,084.4 greedy and 779.2 beam. These are example-model outcomes only. |
@@ -45,7 +45,7 @@ The figures reconstruct historical comparisons from published aggregates. Replay
 
 ## Before a public release
 
-1. Confirm the owner is comfortable sharing the rounded, single-session measurements. Review the source notices and decide the original-code license and copyright notice.
+1. Confirm the owner is comfortable sharing the rounded, single-session measurements. Keep the [MIT notice](../LICENSE.md) with copies of the software and the data notices with the relevant inputs.
 2. Inspect the repository's rendered README, [study limits](results.md) and downloaded [interactive demo](index.html). Check CI for the proposed revision. Retain the separate game build and synthetic fixture labels.
 3. Keep live-client support marked experimental until a consenting tester checks offer and reward behavior, progression, map placement and recording persistence on the named build. Recheck current addon terms before distributing a playable release.
 4. Make any visibility change separately after review. The static site is self-contained in `docs/index.html`. Pages is optional and would require a separate deployment decision. No external sharing or collaboration follows from these technical checks.

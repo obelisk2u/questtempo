@@ -1,6 +1,6 @@
 # QuestTempo benchmark record
 
-**Only the opening through level 6 has been played and measured.** A single recorded Dwarf Warrior run reached that level in 44 minutes 40 seconds of active play. The estimates through level 20 and 30 below come from simulations. The original 512-draw forecast for a fresh start at zero XP averages **27 hours 1 minute**. Its model-based central 90% interval stretches from 21 hours 15 minutes to 36 hours 25 minutes.
+**QuestTempo is configured for levels 1–30.** The tables separate a recorded calibration segment from simulated route comparisons and forecasts. The original 512-draw forecast for a fresh start at zero XP averages **27 hours 1 minute**. Its model-based central 90% interval stretches from 21 hours 15 minutes to 36 hours 25 minutes.
 
 | Question | Evidence | Appropriate comparison |
 |---|---|---|
@@ -11,6 +11,8 @@
 | [Does the planning horizon matter?](#extending-to-level-30) | Paired level 6–30 simulation | Replan the full suffix or lock the previous segment |
 | [What happens from zero XP?](#fresh-start) | A separate level 1–30 simulation | Describe one generated policy and its uncertainty |
 | [Did Questie improve the route?](#matched-questie-overlay) | Offline level 1–30 data experiment | Hold the route fixed, then repeat the search with both catalogs |
+
+The results below describe the original policies. The current [solo difficulty rules](methods.md#solo-difficulty) change which actions are available to a new search. Historical times are preserved for comparison.
 
 ## Reading the results
 
@@ -139,7 +141,7 @@ The median offset fell from 19.3 yards at the start to 2.8 at the end. The stron
 | Omit meat collection | 530.7 | 653.0 | 903.1 | 189.8 | 33.0 | 778.7 | -2.98 | -5.35 |
 | Omit rib collection | 529.7 | 651.8 | 897.0 | 189.0 | 33.0 | 786.9 | -1.79 | -4.32 |
 
-The lower bound for refining the current route exceeded the estimated 110.3-second interruption cost. On the selected continuation, a **separate** 512-draw forecast with fixed inputs averaged 528.9 minutes before calibration and 525.7 after. Allowing parameter variation produced a mean of 655.5 minutes. This is a change in forecast for the same selected actions. Without observed later play we cannot say whether calibration improved accuracy.
+The lower bound for refining the current route exceeded the estimated 110.3-second interruption cost. On the selected continuation, a **separate** 512-draw forecast with fixed inputs averaged 528.9 minutes before calibration and 525.7 after. Allowing parameter variation produced a mean of 655.5 minutes. This is a change in forecast for the same selected actions. Judging forecast accuracy requires an independent validation sample.
 
 The longer-horizon model also estimated a transferable combat pace using 62 linked fights across six species. For each species, take the median log ratio of observed duration to the original conditional prediction. Use a zero-centered prior with log SD 0.18 and approximate species variance $0.18^2 + 0.42^2 / \min(n,6)$. Weight the medians and prior mean by their precisions. This gave a pooled duration multiplier of 1.080 with log SD 0.100. The variance constants and effective sample cap are assumptions. Higher-level combat and recovery receive additional uncertainty as extrapolation increases.
 

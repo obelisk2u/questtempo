@@ -29,7 +29,12 @@ local function eligible(id, npc, taking)
     local level=read(UnitLevel,"player")
     if type(level)~="number" or level<1 or level>=ns.cap or read(Q.IsQuestFlaggedCompleted,id)~=false then return false end
     if taking then
-        if level<(step.level or 1) or read(Q.IsOnQuest,id)~=false then return false end
+        -- A quest's native difficulty may only have loaded with this page.
+        if level<(step.level or 1) or level<ns.requiredLevel(step,ns.facts[id]) then
+            ns.refresh()
+            return false
+        end
+        if read(Q.IsOnQuest,id)~=false then return false end
         local _,used=read(Q.GetNumQuestLogEntries)
         local max=read(Q.GetMaxNumQuestsCanAccept)
         return type(used)=="number" and used>=0 and type(max)=="number" and used<max

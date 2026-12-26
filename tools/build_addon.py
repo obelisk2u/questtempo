@@ -72,6 +72,23 @@ def objective_spec(quest: dict) -> dict:
     return rows
 
 
+def guard_quest(card: dict, quest: dict, details: dict) -> None:
+    """Rebuild the solo floor even when staging an older or raw replay."""
+    if card["kind"] == "turnin":
+        return
+    levels = quest.get("level"), details.get("questLevel")
+    nominal = max((positive(v) for v in levels if v not in (None, 0, -1)), default=0)
+    card["safeLevel"] = max(card["level"], nominal - 2, positive(details.get("safeLevel", 1)))
+    if nominal:
+        card["questLevel"] = nominal
+    else:
+        card["manual"] = True
+        card["warning"] = (
+            "Quest level unknown. Check the color manually. Avoid orange or red quests. "
+            + card.get("warning", "")
+        ).strip()
+
+
 def quest_card(row: dict, quest: dict, index: int | None, count: int | None) -> dict:
     row.update(
         requires=[positive(q) for q in quest["requires"]],
@@ -137,6 +154,8 @@ def compile_route(steps: list | dict, catalog: dict, target: int) -> str:
         zone, x, y = point(raw["pos"])
         action = raw["kind"]
         details = raw if expanded else raw.get("metadata", {})
+        if action != "turnin" and (details.get("mob") == 1117 or raw.get("mob") == 1117):
+            raise ValueError("The solo route excludes Rockjaw Bonesnappers")
         row = dict(
             decision=positive(raw["decision"]),
             group=positive(raw["group"]) if expanded else group,
@@ -159,10 +178,18 @@ def compile_route(steps: list | dict, catalog: dict, target: int) -> str:
                 goals = [[raw["quest"], None, None]]
             for qid, index, count in goals:
                 quest = catalog["quests"][str(positive(qid))]
-                if quest.get("eligible") is False:
+                excluded = qid == 433 or any(
+                    o.get("mob") == 1117 for o in quest["objectives"]
+                )
+                if excluded and action != "turnin":
+                    raise ValueError("The solo route excludes The Public Servant and its hunt")
+                if quest.get("eligible") is False and not excluded:
                     raise ValueError("An ineligible quest appears in the replay")
                 quests[qid] = dict(objectives=objective_spec(quest))
                 card = quest_card(dict(row, quest=qid), quest, index, count)
+                guard_quest(card, quest, details)
+                if excluded:
+                    card["readyOnly"] = True
                 if raw.get("manual") or details.get("manual"):
                     card["manual"] = True
                 cards.append(card)
@@ -180,14 +207,22 @@ def compile_route(steps: list | dict, catalog: dict, target: int) -> str:
         elif action == ("level" if expanded else "grind"):
             level = positive(raw["level" if expanded else "until"], target)
             row.update(kind="level", level=level, title=f"Reach level {level}")
-            if details.get("mob"):
-                row["mob"] = positive(details["mob"])
+            mob = details.get("mob") or raw.get("mob")
+            if mob:
+                row["mob"] = positive(mob)
+                if details.get("safeLevel"):
+                    row["safeLevel"] = positive(details["safeLevel"])
             cards.append(row)
         else:
             raise ValueError(f"Unsupported action at step {group}")
     if cards[-1]["kind"] != "level" or cards[-1]["level"] != target:
         raise ValueError("The last step must be a fallback hunt to the target level")
     for i, row in enumerate(cards, 1):
+        if row.get("mob"):
+            creature = catalog.get("mobs", {}).get(str(row["mob"]), {})
+            if creature.get("level"):
+                upper = max(positive(v) for v in [creature["level"], *(creature.get("levels") or [])])
+                row["safeLevel"] = max(row.get("safeLevel", 1), upper - 2)
         row["id"] = f"opt-{row['decision']}-{i}"
         if expanded and steps[i - 1].get("id", row["id"]) != row["id"]:
             raise ValueError("Unexpected forecast card ID")

@@ -27,7 +27,7 @@ def ranked_grinds(w, s):
         for mob in w.grinds:
             m = w.mobs[mob]
             gap = m["level"] - s.level
-            if -3 <= gap <= min(1, w.c["maxMobDelta"]) and w.kill_xp(s.level, m["level"]):
+            if -3 <= gap <= 1 and w.mob_floors[mob] <= s.level and w.kill_xp(s.level, m["level"]):
                 pos = m["pos"]
                 score = distance(w, s.pos, pos) + 42 * abs(gap)
                 choices.append((score, mob))
@@ -38,13 +38,9 @@ def ranked_grinds(w, s):
 def offers(w, s):
     for i, q in w.q.items():
         if (
-            s.level - 5 <= q["level"] <= s.level + w.c["maxQuestDelta"]
+            s.level - 5 <= q["level"]
             and w.available(s, i)
-            and all(
-                not w.obj[j]["mob"]
-                or w.mobs[w.obj[j]["mob"]]["level"] <= s.level + w.c["maxMobDelta"]
-                for j in w.rows[i]
-            )
+            and all(w.work_level(*j) <= s.level for j in w.rows[i])
         ):
             yield i
 

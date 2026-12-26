@@ -30,6 +30,52 @@ class InputTests(unittest.TestCase):
             with self.subTest(content=content), self.assertRaises(ValueError):
                 literal(content)
 
+    def test_sparse_tables_preserve_indices_and_false_values(self):
+        data = literal(
+            'QuestTempoDB = {missing=nil, nested={nil, false, nil, 0, "", [12]=nil, {nil}}}'
+        )
+        self.assertEqual(data, {"nested": {"2": False, "4": 0, "5": "", "6": {}}})
+        self.assertIs(data["nested"]["2"], False)
+        self.assertIs(type(data["nested"]["4"]), int)
+
+    def test_nil_cannot_hide_duplicate_keys(self):
+        for fields in (
+            "name=nil, name=true",
+            "name=true, name=nil",
+            "nil, [1]=2",
+            "[1]=nil, nil",
+            '[2]=nil, ["2"]=nil',
+        ):
+            with self.subTest(fields=fields), self.assertRaisesRegex(ValueError, "Duplicate"):
+                literal("QuestTempoDB={nested={" + fields + "}}")
+
+    def test_sparse_gear_and_snapshot_keep_the_event_sequence(self):
+        save = self.out / "sparse.lua"
+        fixture = """QuestTempoDB = {playtest = {
+            schema=3, id="test", run="example", route="test", synthetic=true, seq=3,
+            events={
+                {seq=1, session=1, at=0, kind="session", route="test"},
+                {seq=2, session=1, at=1, kind="gear", route="test", equipped={nil,7}},
+                {seq=3, session=1, at=2, kind="state", route="test",
+                 equipped={nil,7,nil,9}, condition={nil,{current=0,max=5}}}
+            }
+        }}"""
+        save.write_text(fixture, encoding="utf-8")
+        recording = read_recording(save)
+        self.assertEqual(recording["errors"], [])
+        self.assertEqual(recording["warnings"], [])
+        events = recording["events"]
+        self.assertEqual([e["seq"] for e in events], [1, 2, 3])
+        self.assertEqual(events[1]["data"]["equipped"], {"2": 7})
+        self.assertEqual(events[2]["data"]["equipped"], {"2": 7, "4": 9})
+        self.assertEqual(events[2]["data"]["condition"], {"2": {"current": 0, "max": 5}})
+
+        # Malformed non-nil items must still fail and surface the resulting gap.
+        save.write_text(fixture.replace("{nil,7}", "{nil,false}"), encoding="utf-8")
+        damaged = read_recording(save)
+        self.assertTrue(any("Invalid equipped entry" in error for error in damaged["errors"]))
+        self.assertTrue(any(w.startswith("Sequence:") for w in damaged["warnings"]))
+
     def test_snapshots_do_not_multiply_trials(self):
         recording = read_recording(EXAMPLE)
         merged = merge_recordings([recording, read_recording(EXAMPLE)])

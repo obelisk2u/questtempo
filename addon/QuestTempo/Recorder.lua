@@ -5,7 +5,7 @@ local addon, ns = ...
 local read, safe = ns.read, ns.safe
 local cfg = {id="QT", route="r001", key=ns.program.key, checkpoints={}}
 for level=2,ns.cap-1 do cfg.checkpoints[#cfg.checkpoints+1]=level end
-local P = {cfg=cfg, registered={}, missing={}, version="0.1.0"}
+local P = {cfg=cfg, registered={}, missing={}, version="0.1.1"}
 ns.play=P
 
 function P.target() return ns.cap end

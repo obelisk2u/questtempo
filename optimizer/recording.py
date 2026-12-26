@@ -92,7 +92,9 @@ def literal(text):
                     t = take()
                 elif t != "}":
                     raise ValueError("Missing delimiter or truncated table")
-            return data
+            # A bare nil advances the implicit index but leaves no Lua key.
+            # Keep it until the table closes so duplicates are still rejected.
+            return {key: item for key, item in data.items() if item is not None}
         if token in ("true", "false", "nil"):
             return {"true": True, "false": False, "nil": None}[token]
         if token and token[0] in ("'", '"'):

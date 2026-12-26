@@ -111,7 +111,7 @@ def baseline(w, mode, authored=()):
                 break
             try:
                 child = s.fork()
-                gate(w, child, a.key if a.kind == "gate" else requirement(w, a))
+                gate(w, child, a.key if a.kind == "gate" else requirement(w, a, child))
                 if a.kind == "turnin" and a.key in child.active:
                     for j in w.remaining(child, a.key):
                         w.act(child, Action("work", *j))
