@@ -290,7 +290,7 @@ def drop_key(w, key, item, mob):
 
 
 def aggregate_batches(files):
-    """A provider-neutral exchange format, not a QuestieTrace reader."""
+    """Validate Forever aggregate batches and reject duplicate provider/batch pairs."""
     seen = set()
     for path in files:
         data = read(path)

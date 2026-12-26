@@ -23,7 +23,7 @@
     return node;
   }
 
-  // One publication schematic. A place can contain several ordered actions.
+  // Several ordered actions can share a map marker.
   const {route} = data;
   const steps = route.steps;
   const kinds = {pickup: 'Pickup', objective: 'Objective', turnin: 'Turn-in',

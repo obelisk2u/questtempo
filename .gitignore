@@ -93,11 +93,7 @@ token.*
 *.mobileprovision
 *.session
 
-# Editors, local tools and Python
-.idea/
-.vscode/
-.codex/
-.claude/
+# Local tools and Python
 *.swp
 *~
 venv/

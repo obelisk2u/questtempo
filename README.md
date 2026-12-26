@@ -1,27 +1,24 @@
 # QuestTempo
 
-QuestTempo is set up to generate **level 1–30 Dwarf Warrior routes** for **World of Warcraft Forever**. Given a character, a world model and a target level, it searches for an itinerary that minimizes expected play time. A Lua addon turns the selected actions into guide cards. A local recorder can measure how the route actually plays.
+QuestTempo generates **level 1–30 Dwarf Warrior routes** for **World of Warcraft Forever**. The Python optimizer searches for the fastest route it can find given a character, a quest log and a world model. The Lua addon displays each step and can record how long it takes.
 
-A quest's value depends on what else is in the log, which roads are open, what the next weapon costs and how many enemies are left at a camp. Those interactions make the itinerary an output of the optimization.
+A five-minute detour for wolf pelts might be worth skipping. If you already need to kill wolves and the turn-in is on your way back, those same pelts can be almost free. QuestTempo models that overlap when deciding which quests to pick up together.
 
 ![Opening of a generated Dwarf Warrior route showing pickups, objectives, grinding and returns in decision order](docs/figures/route.svg)
 
-*First 24 decisions of the zero-XP study, replayed in simulation. Positions are coarse and connecting bends are illustrative.* **[Download the interactive demo](docs/index.html)** using GitHub's **Download raw file** button and open it locally. It works offline. Play the route, compare strategies or vary a loot probability.
+*First 24 decisions of a simulated route starting at zero XP. The map is schematic.*
 
-[Methods](docs/methods.md) · [Results and figures](docs/results.md) · [Data collaboration](docs/data-and-collaboration.md) · [Addon](docs/addon.md) · [Verification](docs/verification.md)
+[Install the addon](docs/addon.md) · [Build a route](docs/inputs.md) · [Methods](docs/methods.md) · [Benchmarks](docs/results.md)
 
-## What works today
+## Getting started
 
-| Component | Scope |
-|---|---|
-| Offline solver | Search, guide generation, stochastic replay, calibration and benchmarking. A synthetic level 1–4 example runs with Python alone. |
-| Forever addon | Client 1.60.1, interface 16001, Dwarf Warrior. Includes a handwritten 15-card Coldridge introduction through level 4. A separate [five-quest importer](docs/inputs.md) can generate an alternative. Tested against a Lua client mock. |
-| Level 30 configuration | A Dwarf Warrior policy with 261 decisions and 1,214 cards. This repository provides the algorithms, study summaries and opening replay. The full game dataset, historical guide packages and private checkpoint are excluded. |
-| Evaluation | The [benchmark record](docs/results.md) compares timed observations with frozen predictions and reports simulated performance through level 30. |
+- **Explore the route** in the [interactive demo](docs/index.html). Click **Download raw file** on GitHub and open the file locally. You can replay the opening, compare strategies and change the pelt drop rate.
+- **Play the Coldridge introduction** by copying [addon/QuestTempo](addon/QuestTempo/) into the Forever client's `Interface/AddOns` directory. Enable QuestTempo on a fresh Dwarf Warrior and type `/qt status`. The 15 included cards cover levels 1–4. Recording and quest helpers are off by default.
+- **Generate a route** with the offline example below or [import five Coldridge quests](docs/inputs.md#optional-game-example). Longer routes require a matching quest catalog, character profile and travel data. The [level 30 study](docs/results.md#fresh-start) covers 261 decisions and 1,214 cards. The full game dataset isn’t included.
 
 ## Five-minute example
 
-In a checkout, use **CPython 3.12–3.14** from the repository root. The optimizer, report and visualization tools use the standard library.
+Run this from the project root with **Python 3.12–3.14**. The demo uses only the standard library.
 
 ```sh
 python -m optimizer demo
@@ -41,19 +38,7 @@ python -m optimizer replay --use-fit --seed 2718
 
 `benchmark` regenerates the route in the chosen output folder. Keep separate folders with `--out` to preserve earlier runs. [Input formats, seeds and recipes](docs/inputs.md) explain the difference between a refit and a checkpoint restart.
 
-For the full tests, install the Lua 5.1 test binding in a virtual environment and have a C++17 compiler available for the optional terrain tool.
-
-```sh
-python -m venv .venv
-. .venv/bin/activate
-python -m pip install --only-binary=:all: -r requirements-dev.txt
-python -m unittest discover -s tests -v
-python tools/figures.py --check
-python tools/build_site.py --check
-python tools/check_docs.py
-```
-
-For **in-game use**, copy [addon/QuestTempo](addon/QuestTempo/) into the Forever client's `Interface/AddOns` directory. Enable QuestTempo and type `/qt status` on a fresh Dwarf Warrior. Recording and quest interactions start disabled. See [installation, controls and recording boundaries](docs/addon.md). Python runs separately from the game.
+See [development and testing](CONTRIBUTING.md) for the Lua client mock, terrain tests and documentation checks.
 
 ## The optimization problem
 
@@ -115,18 +100,14 @@ The earlier optimized route saved 149.5 simulated minutes over the authored guid
 
 A [later experiment with public Questie data](docs/results.md#matched-questie-overlay) gave both calibrated models the same local search budget. The estimated change was −1.23 seconds over roughly 27 hours, with a 95% Monte Carlo interval of −2.57 to +0.11 seconds. Both searches chose the same edits.
 
-See the [benchmark record](docs/results.md) for failure rates, intervals, negative results and all nine figures. The [published summaries](studies/results.json) reproduce those plots. Repeating the historical campaigns would require the excluded inputs and specific earlier solver revisions.
+See the [benchmark record](docs/results.md) for failure rates, intervals, negative results and all nine figures. The [study summaries](studies/results.json) are the inputs for those plots.
 
-## Limitations and research directions
+## Limitations
 
-A missing prerequisite can invalidate an entire chain. A false terrain connection can make every route through a pass look fast. A single player's kills cannot identify spawn density, respawn time and competitor pressure separately. Sparse drops and the transfer of early combat pace to high levels are major uncertainties. Beam pruning adds a separate source of error.
+A missing prerequisite can invalidate an entire quest chain. A false terrain connection can make every route through a pass look fast. A single player's kills cannot identify spawn density, respawn time and competition separately. Drop rates and the transfer of early combat pace to higher levels remain uncertain.
 
-Priorities are to test directed walking links on held-out trajectories, estimate effective camp throughput with eligibility and effort denominators, and validate frozen forecasts on independent sessions. Wider geographical coverage and additional race and class profiles need their own eligibility, training and equipment checks. Longer searches need better bounds and comparisons at equal computational budgets. Incremental in-session calibration and community data integration remain research proposals.
+## License and data
 
-The [collaboration note](docs/data-and-collaboration.md) proposes a small aggregate-only study of loot and movement with potential benefits for quest databases and routing tools.
+QuestTempo code and documentation use the [MIT license](LICENSE.md). Game data and libraries retain their own licenses.
 
-## Sources and participation
-
-Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0. Data from the Forever guide's players (guide.wow4ever.se), licensed under CC BY 4.0. The short game example selects quest facts and rounds locations. Bell Valley and its recording are fictional. The [source and privacy audit](docs/privacy-and-licensing.md) lists transformations, external references, dependencies and exclusions.
-
-QuestTempo is independent of Blizzard Entertainment, Questie and other guide authors. [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE.md) for the original software and documentation. Third-party data retain their own terms.
+Data from [Efficient Games](https://efficient.games), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Data from the [Forever guide's players](https://guide.wow4ever.se/api/v1/licenses), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Coldridge guide](docs/addon.md#evidence-and-tests) uses selected quest facts and rounded locations. Bell Valley and [its recording](examples/session.lua) are fictional.

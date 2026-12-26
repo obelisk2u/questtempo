@@ -1,8 +1,6 @@
-# Reviewing QuestTempo
+# Development and testing
 
-The most useful review is a small case where a route, forecast or eligibility rule can be shown to fail. Submit original code under the [MIT license](LICENSE.md) and include a reproducible example you are authorized to share. Do not send private game files or third-party datasets.
-
-## Where to start
+## Finding the relevant code
 
 | Question | Code | Useful test |
 |---|---|---|
@@ -13,24 +11,26 @@ The most useful review is a small case where a route, forecast or eligibility ru
 | Is a player-specific change justified? | [Recording](optimizer/recording.py), [reconstruction](optimizer/observations.py), [calibration](optimizer/sequential.py), [rolling search](optimizer/rolling.py) | Use invented timestamps, missing windows and a forecast frozen before the test batch. |
 | Will the guide advance? | [Client](addon/QuestTempo/), [builder](tools/build_addon.py), [Lua mock](tests/addon/mock.lua) | Reproduce quest state before and after a page transition, including a delayed update or a missing API. |
 
-## Local checks
+## Running the tests
 
-Use the [setup instructions](README.md#five-minute-example). Run the following from the root.
+Use Python 3.12–3.14 and a C++17 compiler. The addon tests run in Lua 5.1 via [Lupa](https://pypi.org/project/lupa/2.9/). Run these commands from the project root.
 
 ```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install --only-binary=:all: -r requirements-dev.txt
 python -m unittest discover -s tests -v
 python -m optimizer demo
 python tools/build_addon.py --out build/check
 python tools/figures.py --check
 python tools/build_site.py --check
 python tools/check_docs.py
-git diff --check
 ```
 
-Use a fresh destination for each addon build. Verify that Lua and C++ tests ran. CI has no game client, credentials or imported data. Rebuild plots or HTML from their generators after changing inputs. Keep published aggregates fixed unless correcting their transcription or documenting a separate experiment.
+Use a fresh output directory for each addon build. Check the test output for skipped Lua and C++ tests. The [mock client](tests/addon/mock.lua) supplies quest state and events, so the suite runs without a game installation.
 
-## Reporting a result
+If you change the figures or demo, edit [the generator](tools/figures.py) or [the site templates](tools/site/) and [rebuild the files](docs/inputs.md#rebuild-the-figures-and-demo).
 
-Include the commit, interpreter version, profile, exact command, seeds, target, expected behavior and observed output. State which quantities are measured, configured or simulated. For a comparison, specify the candidate pool, screening rule, evaluation sample, action failures, compute budget and interval construction. Share negative results alongside improvements. A stronger claim about empirical accuracy requires independent observations.
+## Reporting a bug
 
-Review every staged path and its contents. Keep source URLs, revision, license, transformations and uncertainty with newly proposed data. Remove real names, account and character information, timestamps, identifiers, raw routes and personal directory paths. For a possible exposure, notify the owner privately with the affected path and revision, without repeating any sensitive value.
+Include the command, Python version, profile, seed and the difference between expected and actual behavior. For addon bugs, include the game build, card ID and quest state. Use a small example such as [Bell Valley](examples/valley/) or a synthetic event sequence. Keep SavedVariables and player details out of issues and pull requests.

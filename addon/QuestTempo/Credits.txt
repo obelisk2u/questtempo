@@ -14,7 +14,6 @@ rounded to whole percentages for orientation. They are not exact spawn points.
 
 Both data acknowledgments refer to CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
-Additional local programs require a separate provenance and permission review.
 
 The following license covers the original QuestTempo software.
 The data credits and third-party terms above remain in effect.

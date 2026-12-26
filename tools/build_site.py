@@ -1,6 +1,5 @@
-"""Assemble the offline demo from reviewed, small study summaries.
+"""Build the offline demo from the route and benchmark summaries.
 
-This build has no access to (or need for) recordings, game data, or a network.
 Run with --check to verify that the checked-in page matches the sources.
 """
 
@@ -14,7 +13,7 @@ OUTPUT = ROOT / "docs" / "index.html"
 
 
 def select(row, fields):
-    """Copy only fields meant for the public page."""
+    """Select the fields used by the demo."""
     return {name: row[name] for name in fields.split()}
 
 

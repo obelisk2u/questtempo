@@ -56,7 +56,7 @@ python tools/build_addon.py --steps build/guide/route.json --catalog build/coldr
 
 This is an alternative to the handwritten introduction in [the addon](addon.md). The optimizer may skip some of the five imported quests. Inspect `build/game/QuestTempo/Route.lua` before using it. The builder neither installs the package nor alters a game directory.
 
-**Evidence.** Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0. We filter build 1.60.1.71346 to quests 179, 182, 183, 233 and 234, select titles, level, race and objective fields, convert counter indices to one-based form and distinguish supplied parcels. Data from the Forever guide's players (guide.wow4ever.se), licensed under CC BY 4.0. The [young wolf record](https://guide.wow4ever.se/en/npc/705) informs an initial 76/142 meat rate. We use rounded landmark hints and an assumed kill denominator. The [source audit](privacy-and-licensing.md) describes the limits.
+**Evidence.** Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0. The importer selects quests 179, 182, 183, 233 and 234 from build 1.60.1.71346. It extracts titles, level, race and objective fields, converts counter indices to one-based form and flags supplied parcels. Data from the Forever guide's players (guide.wow4ever.se), licensed under CC BY 4.0. The [young wolf record](https://guide.wow4ever.se/en/npc/705) informs an initial 76/142 meat rate. This estimate assumes all 142 kills were eligible for loot. The [landmarks](addon.md#evidence-and-tests) use coordinates rounded to whole percentages. Both sources use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 **Assumptions.** The five contacts and counters have a manually reviewed planning order. The six approximate sites are connected in both directions by six pairs of links on a nominal 5,200 × 3,470 yard frame with a 1.18 detour factor. XP payouts, starting weapon performance and many pacing parameters are estimates. No terrain, profession, training or item-market data are imported. A run can change with the build, race, prior quest state, equipment, competition or a blocked route. This small adapter cannot reconstruct the historical level 30 instance.
 
@@ -73,7 +73,7 @@ This is an alternative to the handwritten introduction in [the addon](addon.md).
 
 For an independent bundle, copy the five example JSON files into an ignored directory, supply your own authorized inputs and pass `--profile private/profile.json`. Keep the `synthetic` flag consistent. A game bundle needs game IDs and verified quest-log indices. Preserve provenance at field level. Exclude unsupported offers, cycles, missing predecessors, uncertain item sources and inaccessible locations pending review. Restart the process when replacing cached files. [inputs.py](../optimizer/inputs.py) checks core invariants. These checks cannot prove the catalog matches the server.
 
-## Rebuild the presentation
+## Rebuild the figures and demo
 
 ```sh
 python tools/figures.py
