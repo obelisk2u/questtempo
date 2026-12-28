@@ -1,46 +1,41 @@
 # QuestTempo in World of Warcraft Forever
 
-The [addon](../addon/QuestTempo/) runs independently of Python. It targets the **Forever 1.60.1 client, interface 16001**, on a Dwarf Warrior. QuestTempo is set up for generated routes through level 30. The included guide is a handwritten, 15-card Coldridge Valley introduction for a new character through level 4. For a longer guide, build a route using a matching game catalog and replay.
+The [QuestTempo 0.2.0 addon](../addon/QuestTempo/) is a quest guide for Dwarf Warriors targeting the **Forever 1.60.1 client, interface 16001**. The included Coldridge introduction has 13 steps across five quests, with a level 4 cutoff. The addon runs independently of Python and Questie. You can use Questie alongside it for objectives and other map information.
 
 ## Install and play
 
-1. Exit the game. Copy the entire [QuestTempo folder](../addon/QuestTempo/) under the Forever client's `Interface/AddOns`. The resulting path ends in `Interface/AddOns/QuestTempo/QuestTempo.toc`. Avoid nesting two QuestTempo directories.
-2. Enable QuestTempo on the character selection screen. Log in as a Dwarf Warrior in Coldridge Valley. Type `/qt status` to verify the loaded route and card count. The long command is `/questtempo`.
-3. Look for Sten by the road and pick up Dwarven Outfitters. Check that the card changes to the hunt. Loot the wolves and watch the live meat counter. Return to Sten for the first mail delivery.
-4. The card advances on observed quest state. Carry the second letter while hunting boars, then deliver it at Grelin's camp. The guide waits for level 3 before recommending the troll hunt. At level 4 it stops, even if a reward remains outstanding. Check the quest log.
+1. Exit the game. Copy the entire [QuestTempo folder](../addon/QuestTempo/) into the Forever client's `Interface/AddOns`. Check for `Interface/AddOns/QuestTempo/QuestTempo.toc` without another nested QuestTempo directory.
+2. Enable QuestTempo and log in as a Dwarf Warrior in Coldridge Valley. Type `/qt status` to check the guide and step count. The long command is `/questtempo`.
+3. Take **Dwarven Outfitters** from Sten by the road. Loot the wolves until the meat counter is complete, then return to Sten. At Talin, pick up the second mail delivery and the boar quest together. Carry the letter while finishing the boars, then deliver it to Grelin.
+4. Check your log when the guide ends. The target level stops guidance even if you still have an outstanding reward. The included quests may leave you short of that level.
 
-The amber question mark labels approximate directions. The arrow gives a bearing. Follow the terrain and use the quest log if a point is inaccessible or the offer differs. Live map dimensions and positions can be unavailable, especially during loading. The card stays usable without a bearing.
+### Reading the quest card
 
-In full mode, the arrow follows your turns between position samples. It eases small course corrections over 80 milliseconds. New destinations and turns over 60° take effect immediately. The arrow points to the next supplied waypoint. It cannot detect a new obstacle or a change of floor.
+**Pick up** names the current quest and giver. Open that zone's world map to see their label. QuestTempo marks only the current pickup, even if several nearby quests are available. The marker clears when the quest is active or complete. It also hides during review and combat. QuestTempo adds no objective or turn-in pins, steering arrow, travel instructions, flight stops, service visits or grinding tasks.
 
-## Flight master stops
+**Objectives** shows pending counters from active quests. If several appear under **Any order**, complete them in whichever order works best. Finished counters drop out independently. QuestTempo compares each task directly with the selected objective on the same map. It can group counters from a shared stop, pins within 250 yards, two pins both within 300 yards of you, or alternate locations within 125 yards of one another or the other pin. These are approximate distances. Terrain can separate nearby pins. Urgent objectives stay with their own quest.
 
-On a [route with flight node IDs](inputs.md#flight-master-discovery), follow the travel cards to the flight master. Passing within 45 yards can bring a later stop forward. Speak to the master and open the flight map. The guide checks which points are current or reachable and resumes the underlying task. You do not need to buy a flight. Paid travel has its own instructions.
+**Turn in** names the recipient. A **Same NPC** preview can show another hand-in or pickup before you close the conversation.
 
-If the game cannot confirm a point you have already learned, use `/qt done` on that service card. Use `/qt skip` to pass it or `/qt undo` to restore a skipped stop. Passing nearby and dismissing the card leave the point unconfirmed. A later planned flight may require a point you skipped.
-
-Confirmed node IDs for the route are saved per character even with recording off. The included Coldridge introduction has no flight master stops.
+The introduction and imported itineraries keep the reviewed order among eligible steps. A [catalog build](#build-a-local-itinerary) also weighs your location, ready hand-ins and nearby pickups. It favors active work over distant offers. It skips pickups more than five levels below you unless a follow-up falls within five levels of you or higher. If your position is unavailable, the guide uses the compiled order.
 
 ## Controls
 
 | Command | Behavior |
 |---|---|
-| `/qt plan`, `/qt plan stops` | Inspect the itinerary or just its travel and service instructions. Page through the list without changing progress. |
-| `/qt mode quests`, `/qt mode full` | Switch between a compact quest card and a larger card with bearing and next action. |
-| `/qt map focus`, `/qt map all`, `/qt map off` | Mark the current destination, add active objective locations, or clear the overlay. Each card mode remembers its own setting. |
+| `/qt plan` | Inspect the itinerary without changing progress. |
+| `/qt mode quests`, `/qt mode full` | Use the compact card or show the area and available next contact previews. |
+| `/qt map focus`, `/qt map off` | Show the current pickup label or hide QuestTempo's overlay. |
 | `/qt back`, `/qt resume` | Review earlier cards and return to live guidance. Resume also restarts a paused recording timer. |
-| `/qt skip`, `/qt undo` | Skip a whole quest or an individual non-quest instruction. Undo restores a recent skip. Neither command changes the game log. Level checks remain in force. |
-| `/qt done` | Acknowledge a travel or service stop. Travel markers also advance on arrival. |
+| `/qt skip`, `/qt undo` | Skip a whole quest in the guide or restore a recent skip. The game log stays intact. |
 | `/qt hide`, `/qt show`, `/qt lock`, `/qt unlock` | Control visibility and dragging. Hiding the card suspends quest helpers. Recording continues if enabled. |
 | `/qt scale 1`, `/qt opacity 1`, `/qt reset` | Adjust the layout or reset it. Progress and recordings stay intact. |
 
 ### Difficulty checks on generated routes
 
-The guide waits until a quest is at most two levels above you and its pickup minimum is met. For example, a level 11 quest that allows pickup at 6 waits until level 9. A stricter forecast or a higher [client difficulty reading](https://github.com/Gethe/wow-ui-source/blob/2b3f09328bec9bc7ccc08aa3a15090d0307d86ac/Interface/AddOns/Blizzard_APIDocumentationGenerated/QuestLogDocumentation.lua) can delay the step further. This applies before travel, pickup and unfinished objectives, even for a quest already in your log. Ready hand-ins are allowed.
+The guide checks the pickup minimum and generally waits until a quest is at most two levels above you. A level 11 quest with a minimum of 6 first qualifies at level 9. Higher known enemy levels or a higher [client difficulty reading](https://github.com/Gethe/wow-ui-source/blob/2b3f09328bec9bc7ccc08aa3a15090d0307d86ac/Interface/AddOns/Blizzard_APIDocumentationGenerated/QuestLogDocumentation.lua) can delay unfinished work. Ready hand-ins stay available. Check the quest color manually if a nominal level is missing.
 
-If **Quest safety** appears, earn XP wherever you can pull one lower-level enemy at a time. Leave if you have no clear escape route. The card clears its bearing and map pins until you reach the displayed level. QuestTempo then checks your log again. Level checks cannot guarantee safe terrain, enemy strength or a clear retreat.
-
-Generated solo routes exclude The Public Servant (433) and Rockjaw Bonesnappers (1117), except for a hand-in already marked ready by the game. Known enemy levels also constrain hunt suggestions. For older inputs missing quest levels the builder retains the minimum, warns you to check the color and leaves pickup manual. Older hunt steps without a creature ID cannot receive a creature-level check.
+**No available quest** can mean the log is full, a quest failed, later offers require another level, or the guide has run out of eligible work. Check your log and other local offers. The guide checks again as your level and quest state change. No level check can guarantee a clear path or an isolated encounter.
 
 ### Optional interactions
 
@@ -50,7 +45,7 @@ A quest with an item choice stays manual unless you also enable `/qt rewards on`
 
 ## Record locally
 
-Recording starts only after **`/qt start`** on a level 1 character with zero XP, outside combat. Use it before accepting the first quest. The guide works without it.
+Recording starts only after **`/qt start`** on a level 1 character with zero XP, outside combat. Start before accepting the first quest. The guide works without it.
 
 * Check `/qt preflight`, then `/reload` and repeat the check. Look for a new session number and readable position, XP, active quests and inventory. An in-memory check alone cannot establish disk persistence.
 * `/qt checkpoint` takes a state snapshot. Intermediate levels trigger checkpoints by default. Select levels with `/qt checkpoints 2,3`, or use `/qt checkpoints off`.
@@ -60,7 +55,7 @@ Recording starts only after **`/qt start`** on a level 1 character with zero XP,
 
 After logging out normally, back up this character's `SavedVariables/QuestTempo.lua` somewhere private. Back up regularly on long runs. The event stream grows during play and the game may reject oversized saves. The package has no automatic upload, rotation or deletion feature. Use a separate fresh character for another trial.
 
-**Treat the entire file and its directory path as private.** The recorder stores timestamps, detailed movement, encounter data, quest state, group status, inventory, equipment, abilities, game build and locale. A path or timing pattern can identify someone even without a name. There are no chat listeners or player-name fields. Creature GUIDs are converted to temporary unit numbers before storage. No raw GUIDs or arbitrary error messages are saved. The normal guide also saves UI preferences, helper settings, gear reminders, skips and acknowledgments per character.
+**Treat the entire file and its directory path as private.** The recorder stores timestamps, detailed movement, encounter data, quest state, group status, inventory, equipment, abilities, game build and locale. A path or timing pattern can identify someone even without a name. There are no chat listeners or player-name fields. Creature GUIDs are converted to temporary unit numbers before storage. No raw GUIDs or arbitrary error messages are saved. The normal guide also saves UI preferences, helper settings, gear reminders and skips per character.
 
 ### Measurement boundaries
 
@@ -84,20 +79,23 @@ Pausing the timer still allows movement and exploration XP. The offline `reconst
 
 ## Build a local itinerary
 
-For the packaged introduction alone, run `python tools/build_addon.py --out build/intro`. To generate an alternative from public quest facts, follow the [input guide](inputs.md). The following commands stage a separate folder. The fetch step requests external data.
+Run `python tools/build_addon.py --out build/intro` to stage the included introduction. For a larger guide, choose one input mode. Both require a reviewed game catalog and a target level from 2 through 30.
+
+**Plan from a catalog.** The [Coldridge example](inputs.md#optional-game-example) creates the files used below. Give the starting map ID and two percentages. The optional `--travel` file supplies map names and dimensions.
 
 ```sh
-python tools/coldridge.py --fetch
-python -m optimizer generate --profile build/coldridge/profile.json --out build/guide
-python tools/build_addon.py --steps build/guide/route.json \
-  --catalog build/coldridge/catalog.json --target 4 --out build/game
+python tools/build_addon.py --catalog build/coldridge/catalog.json \
+  --start 1426 30 71 --target 4 --travel build/coldridge/travel.json --out build/game
 ```
 
-Review the cards before copying `build/game/QuestTempo` into the client. Use a new output directory for another build. The [builder](../tools/build_addon.py) refuses an existing destination and inputs marked `synthetic: true`. Check that the quest IDs and objective indices match your game build.
+**Import a reviewed itinerary.** Use `--steps` to keep the quest sequence from a matching replay. The importer accepts `route.json`, expanded cards or raw steps. It drops travel, service and leveling rows while preserving each retained card's original `opt-{decision}-{ordinal}` ID. Gaps in numbering are expected.
 
-For a larger itinerary, supply a matching catalog and replay. Pass the replay's final player level as `--target`. The preferred input is the optimizer's `route.json`, which includes expanded cards. Raw replay steps also work. In the latter case, each record carries a decision number, action kind, instruction and `[uiMapID, xPercent, yPercent]`. A quest pickup or turn-in references a numeric quest ID. An objective contains one or more `[questID, logIndex, targetCount]` triples. The log index starts at one and the target count is cumulative. The last step must be a fallback hunt to the target level. The builder reads catalog requirements, titles, contacts, counters and optional hunt locations. It excludes unrelated metadata and escapes Lua and UI delimiters.
+```sh
+python tools/build_addon.py --steps build/guide/route.json \
+  --catalog build/coldridge/catalog.json --target 4 --out build/import
+```
 
-[Engine.lua](../addon/QuestTempo/Engine.lua) reconciles shared goals independently. If one quest is already done, the next remaining counter at the same stop still applies. If the entire stop is satisfied, its preceding travel instructions disappear. Skips and helper permissions are keyed to the program. Forecast card IDs keep their `opt-{decision}-{ordinal}` form for later analysis. Temporary level checks use `wait-{card ID}-{level}` so the recorder can separate unplanned leveling from the original task.
+The [builder](../tools/build_addon.py) refuses an existing destination and synthetic inputs. Review the generated `QuestTempo/Route.lua` before copying the folder to the game. Check the quest IDs, log indices and locations against the intended build. Rebuilding the itinerary can change its saved guide key. Back up recordings before switching.
 
 ## Evidence and tests
 

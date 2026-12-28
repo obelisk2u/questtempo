@@ -61,13 +61,24 @@ class AddonBuilderTests(unittest.TestCase):
         for options in (
             (steps, dict(catalog, synthetic=True), 30),
             (dict(steps=steps, synthetic=True), catalog, 30),
-            (steps[:-1], catalog, 30),
+            ([steps[i] for i in (2, 4, 8)], catalog, 30),
+            (dict(steps=steps[:-1], target=20), catalog, 30),
             (steps, catalog, 20),
             ([dict(steps[0], pos=[1426, 10, 101])] + steps[1:], catalog, 30),
             ([dict(steps[3], goals=[[179, 1, 9]])] + steps[4:], catalog, 30),
         ):
             with self.subTest(options=options), self.assertRaises(ValueError):
                 compile_route(*options)
+
+    def test_rejects_invalid_forecast_id_even_on_filtered_rows(self):
+        steps, catalog = replay_example()
+        raw = [steps[2], steps[0], steps[-1]]
+        cards = expanded_cards(raw, catalog, 30, {"1426": "Test"})
+        for card, step in zip(cards, raw, strict=True):
+            card["pos"] = step["pos"]
+        cards[0]["id"] = "opt-3-99"
+        with self.assertRaises(ValueError):
+            compile_route({"cards": cards}, catalog, 30)
 
     def test_unsafe_work_excluded_from_raw_replays(self):
         steps, catalog = replay_example()
@@ -78,7 +89,7 @@ class AddonBuilderTests(unittest.TestCase):
             dict(steps[-1], metadata={"mob": 1117}),
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
-                compile_route([bad, steps[-1]], catalog, 30)
+                compile_route([steps[1], bad, steps[-1]], catalog, 30)
         catalog["quests"]["179"]["objectives"][0]["mob"] = 1117
         with self.assertRaises(ValueError):
             compile_route(steps, catalog, 30)
@@ -101,7 +112,21 @@ class AddonClientTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             return load_client(stage(Path(folder), compile_route(steps, catalog, target)))
 
-    def test_solo_threshold_before_travel_in_both_inputs(self):
+    def test_quest_only_input_requires_no_terminal_hunt(self):
+        steps, catalog = replay_example()
+        _, ns, c = self.generated([steps[0], steps[5], steps[6]], catalog)
+        c.start()
+        self.assertEqual(len(ns.route), 3)
+        self.assertEqual(ns.current.kind, "accept")
+        c.accept(179)
+        self.assertEqual(ns.current.kind, "objective")
+        c.fact(179).count = 8
+        c.emit("QUEST_LOG_UPDATE")
+        self.assertEqual(ns.current.kind, "turnin")
+        c.finish(179)
+        self.assertIsNone(ns.current)
+
+    def test_solo_threshold_in_both_inputs(self):
         steps, catalog = replay_example()
         catalog["quests"]["179"].update(min=6, level=11)
         raw = [steps[2], steps[0], steps[-1]]
@@ -116,27 +141,20 @@ class AddonClientTests(unittest.TestCase):
                 c.start()
                 c.command("start")
                 c.level(8)
-                self.assertEqual(ns.route[2].level, 6)
-                self.assertEqual(ns.route[2].safeLevel, 9)
-                self.assertEqual(ns.route[2].questLevel, 11)
-                self.assertTrue(ns.current.levelCheck)
-                self.assertEqual(ns.current.level, 9)
-                self.assertIsNone(ns.current.map)
+                self.assertEqual(len(ns.route), 1)
+                self.assertEqual(ns.route[1].level, 6)
+                self.assertEqual(ns.route[1].safeLevel, 9)
+                self.assertEqual(ns.route[1].questLevel, 11)
+                self.assertIsNone(ns.current)
                 self.assertIsNone(ns.next)
                 self.assertEqual(c.visiblePins(), 0)
-                self.assertTrue(c.contains("Hunt lower-level"))
-                c.command("plan")
-                c.command("mode quests")
-                self.assertTrue(c.contains("no escape route"))
+                self.assertFalse(c.contains("Hunt lower-level"))
                 c.command("skip")
                 c.command("done")
-                self.assertTrue(ns.current.levelCheck)
-                c.command("mode full")
+                self.assertIsNone(ns.current)
                 c.level(9)
-                self.assertEqual(ns.current.kind, "travel")
-                self.assertEqual(c.visiblePins(), 1)
-                c.command("done")
                 self.assertEqual(ns.current.kind, "accept")
+                self.assertEqual(ns.current.quest, 179)
                 self.assertFalse(ns.db.playtest.faults)
 
     def test_late_native_difficulty_rechecked_at_quest_page(self):
@@ -145,14 +163,15 @@ class AddonClientTests(unittest.TestCase):
         _, ns, c = self.generated(steps, catalog)
         c.start()
         c.command("quests on")
-        self.assertEqual(ns.current.level, 8)
+        self.assertIsNone(ns.current)
         c.level(8)
-        self.assertEqual(ns.current.kind, "accept")
+        self.assertEqual(ns.current.quest, 179)
         c.fact(179).difficulty = 11
         c.detail(179, 42)
         self.assertEqual(c.requests, 0)
-        self.assertEqual(ns.current.level, 9)
+        self.assertEqual(ns.current.quest, 183)
         c.level(9)
+        self.assertEqual(ns.current.quest, 179)
         c.detail(179, 42)
         self.assertEqual(c.requests, 1)
 
@@ -165,8 +184,9 @@ class AddonClientTests(unittest.TestCase):
         c.fact(183).difficultyLevel = 11
         c.start()
         c.level(8)
-        self.assertTrue(ns.current.levelCheck)
-        self.assertIn("Hard", ns.current.text)
+        self.assertEqual(ns.current.quest, 179)
+        self.assertEqual([s.quest for s in ns.objectiveGroup.values()], [179])
+        self.assertFalse(c.contains("Hard"))
         self.assertEqual(c.visiblePins(), 0)
         c.fact(179).ready = c.fact(183).ready = True
         c.emit("QUEST_LOG_UPDATE")
@@ -180,7 +200,7 @@ class AddonClientTests(unittest.TestCase):
         c.fact(433).active = True
         c.start()
         c.level(8)
-        self.assertIsNone(ns.current.quest)
+        self.assertIsNone(ns.current)
         c.fact(433).ready = True
         c.emit("QUEST_LOG_UPDATE")
         self.assertEqual(ns.current.kind, "turnin")
@@ -206,27 +226,27 @@ class AddonClientTests(unittest.TestCase):
         c.start()
         c.secret(True)
         c.level(9)
-        self.assertEqual(ns.current.level, 10)
+        self.assertIsNone(ns.current)
         c.level(10)
         self.assertEqual(ns.current.kind, "accept")
 
-    def test_preview_and_grind_guard_never_point_into_a_high_camp(self):
+    def test_dangerous_objective_waits_while_other_quests_are_available(self):
         steps, catalog = replay_example()
         catalog["mobs"] = {"705": {"level": 11}}
         grind = dict(steps[-1], metadata={"mob": 705}, text="High camp")
-        _, ns, c = self.generated([steps[4], steps[2], grind], catalog)
+        _, ns, c = self.generated([steps[4], steps[2], steps[5], steps[1], grind], catalog)
+        c.fact(179).active = True
         c.start()
         c.level(8)
-        self.assertTrue(ns.next.levelCheck)
-        c.command("done")
-        self.assertTrue(ns.current.levelCheck)
+        self.assertEqual(ns.current.quest, 183)
+        self.assertEqual(ns.current.kind, "accept")
+        self.assertIsNone(ns.next)
         self.assertFalse(c.contains("High camp"))
-        self.assertEqual(c.visiblePins(), 0)
         c.level(9)
-        self.assertEqual(ns.current.kind, "travel")
-        c.command("done")
+        self.assertEqual(ns.current.kind, "objective")
+        self.assertEqual(ns.current.quest, 179)
         self.assertEqual(ns.current.mob, 705)
-        self.assertEqual(ns.current.level, 30)
+        self.assertEqual(ns.current.safeLevel, 9)
 
     def test_intro_and_quest_log(self):
         lua, ns, c = load_client()
@@ -235,7 +255,6 @@ class AddonClientTests(unittest.TestCase):
         self.assertEqual(ns.current.quest, 179)
         self.assertIsNone(ns.db.playtest)
         c.command("plan")
-        c.command("plan stops")
         c.command("plan")
         c.command("mode quests")
         c.command("map focus")
@@ -269,10 +288,12 @@ class AddonClientTests(unittest.TestCase):
         c.finish(183)
         c.finish(234)
         c.accept(182)
-        self.assertEqual(ns.current.level, 3)
+        self.assertIsNone(ns.current)
         c.level(3)
         self.assertEqual(ns.current.quest, 182)
+        self.assertEqual(ns.current.kind, "objective")
         c.finish(182)
+        self.assertIsNone(ns.current)
         c.level(4)
         self.assertTrue(ns.finished)
         self.assertIsNone(ns.current)
@@ -379,11 +400,12 @@ class AddonClientTests(unittest.TestCase):
         route = {"steps": steps, "cards": cards, "target": 30}
         with tempfile.TemporaryDirectory() as folder:
             _, ns, c = load_client(stage(Path(folder), compile_route(route, catalog, 30)))
-        # If both counters are already complete, skip their preceding travel too.
+        # A completed hunt leads straight to its hand-in despite legacy service stops.
         for q in (179, 183):
             c.fact(q).active = c.fact(q).ready = True
         c.start()
-        self.assertEqual(ns.current.kind, "service")
+        self.assertEqual(ns.current.kind, "turnin")
+        self.assertEqual(ns.current.quest, 179)
         self.assertEqual(ns.current.area, "Test")
         c.command("start")
         c.level(30)
@@ -409,28 +431,30 @@ class AddonClientTests(unittest.TestCase):
         self.assertIn("||T", ns.current.text)
         self.assertEqual(ns.current.quest, 179)
         forecast = expanded_cards(steps, catalog, 30, {"1426": "Test"})
-        self.assertEqual(len(ns.route), len(forecast))
-        for i, card in enumerate(forecast, 1):
+        retained = [s for s in forecast if s["kind"] in {"accept", "objective", "turnin"}]
+        self.assertEqual(len(ns.route), len(retained))
+        for i, card in enumerate(retained, 1):
+            self.assertEqual(ns.route[i].kind, card["kind"])
             self.assertEqual(ns.route[i].id, card["id"])
             self.assertEqual(ns.route[i].group, card["group"])
         c.accept(179)
         c.accept(183)
-        self.assertEqual(ns.current.kind, "travel")
-        c.move(.25, .75)
+        self.assertEqual(ns.current.kind, "objective")
         self.assertEqual(ns.current.partial, 3)
-        self.assertIn("Also", ns.note)
+        self.assertCountEqual([s.quest for s in ns.objectiveGroup.values()], [179, 183])
         c.fact(179).count = 3
         c.emit("QUEST_LOG_UPDATE")
         self.assertEqual(ns.current.quest, 183)
         c.fact(183).ready = True
         c.emit("QUEST_LOG_UPDATE")
-        self.assertEqual(ns.current.kind, "service")
-        c.command("done")
+        self.assertEqual(ns.current.kind, "objective")
+        self.assertEqual(ns.current.quest, 179)
         self.assertEqual(ns.current.index, 1)
         self.assertIsNone(ns.current.partial)
         c.finish(179)
         c.finish(183)
-        self.assertEqual(ns.current.level, 30)
+        self.assertIsNone(ns.current)
+        self.assertIsNone(ns.next)
 
     def test_record_reload_and_decode(self):
         _, ns, c = load_client()

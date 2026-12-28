@@ -8,8 +8,7 @@ function ns.questView()
 end
 
 function ns.mapMode()
-    if ns.questView() then return ns.db.questMap or "off" end
-    return ns.db.hunts or "all"
+    return ns.db.pickupMap=="off" and "off" or "focus"
 end
 
 local function viewStatus()
@@ -48,7 +47,7 @@ local function initialize()
     local key=ns.program.key
     local saved=db.programs[key] or {}
     saved.key=key
-    saved.skipped,saved.undo,saved.arrived=saved.skipped or {},saved.undo or {},saved.arrived or {}
+    saved.skipped,saved.undo=saved.skipped or {},saved.undo or {}
     db.programs[key]=saved
     ns.progress=saved
 end
@@ -95,10 +94,10 @@ local function command(line)
         viewStatus()
     elseif cmd == "map" then
         if arg=="all" or arg=="focus" or arg=="off" then
-            if ns.questView() then db.questMap=arg else db.hunts=arg end
+            db.pickupMap=arg=="off" and "off" or "focus"
             ns.updateMap()
         elseif arg~="" then
-            say("Use /qt map all, /qt map focus or /qt map off.")
+            say("Use /qt map focus or /qt map off.")
             return
         end
         viewStatus()
@@ -135,17 +134,7 @@ local function command(line)
         ns.refresh()
     elseif ns.review then
         say("Use /qt resume to return to the live step.")
-    elseif cmd=="done" then
-        local s=ns.current
-        if s and (s.kind=="service" or s.kind=="travel") then
-            ns.progressDB().arrived[s.id]=true
-            ns.refresh()
-        else say("Use /qt done for service and travel steps only.") end
-    elseif cmd == "skip" and ns.current then
-        if ns.current.kind=="level" then
-            say("Earn XP anywhere. The route continues at level "..ns.current.level..".")
-            return
-        end
+    elseif cmd=="skip" and ns.current then
         local key = ns.skipKey(ns.current)
         db=ns.progressDB()
         ns.log("SKIP", "manual")
@@ -167,7 +156,7 @@ local function command(line)
         end
         say("No skipped steps to restore.")
     else
-        say("/qt status, plan, mode quests|full, map all|focus|off, skip, undo, done, back, resume, hide, show, lock, unlock, scale, opacity, reset")
+        say("/qt status, plan, mode quests|full, map focus|off, skip, undo, back, resume, hide, show, lock, unlock, scale, opacity, reset")
         say("Optional • /qt quests on|off, rewards on|off. Hold Shift to pause helpers.")
         say("Local recording • /qt start, preflight, checkpoint, flag, pause, resume, end")
     end
@@ -215,34 +204,16 @@ local function onEvent(_, event, arg, second)
         if not ns.ineligible then ns.play.login(false) end
         if not ns.ineligible then
             frame:SetScript("OnUpdate", function(_, dt)
+                if not ns.ready or ns.combat then return end
                 elapsed = elapsed + dt
-                if elapsed < 0.125 then return end
-                if ns.combat then
-                    elapsed=0
-                    ns.sampleCombatTravel()
-                    return
-                elseif ns.crossedTravel and ns.ready and not ns.review and not ns.blocked() then
-                    elapsed=0
-                    if pending then return end -- let the post-combat quest log refresh run first
-                    local p=ns.position()
-                    if p then ns.refresh(p) end
-                    return
-                end
-                local maps = ns.mapMode() ~= "off"
-                local quiet = ns.db.ui.hidden or (ns.questView() and not maps)
-                if not quiet or elapsed >= 0.5 then
-                    elapsed = 0
-                    if ns.checkMaster and not pending then ns.checkMaster() end
-                    if ns.updateDetour then ns.updateDetour() end
-                    if not ns.questView() or (ns.current and ns.current.kind=="travel") then ns.navigate() end
-                    if maps then ns.updateMap() end
-                end
+                if elapsed < 0.2 then return end
+                elapsed = 0
+                if ns.mapMode() ~= "off" then ns.updateMap() end
             end)
         end
     elseif not ns.ineligible then
         if event == "PLAYER_LOGOUT" then
             if ns.since then ns.log("PAUSE", "logout") end
-            ns.crossedTravel=nil
             ns.ready = false
             ns.updateMap()
             return
@@ -257,21 +228,16 @@ local function onEvent(_, event, arg, second)
             end)
         elseif event == "PLAYER_REGEN_DISABLED" then
             ns.combat = true
-            ns.sampleCombatTravel()
             ns.appearance()
             ns.updateMap()
             return
         elseif event == "PLAYER_REGEN_ENABLED" then
-            if ns.combat then ns.sampleCombatTravel() end
             ns.combat = false
             ns.appearance()
             reconcileAFK()
         elseif event == "PLAYER_FLAGS_CHANGED" then
             if ns.blocked() or ns.safe(arg) ~= "player" then return end
             reconcileAFK()
-        elseif event == "TAXIMAP_OPENED" then
-            if not ns.observeMaster then return end
-            ns.observeMaster()
         elseif event == "QUEST_ACCEPTED" or event == "QUEST_TURNED_IN" or event == "QUEST_REMOVED" then
             ns.observe(event, arg)
         end
@@ -287,7 +253,6 @@ for event in ([[
     QUEST_LOOT_RECEIVED ITEM_DATA_LOAD_RESULT
     PLAYER_XP_UPDATE PLAYER_LEVEL_UP ZONE_CHANGED_NEW_AREA ZONE_CHANGED ZONE_CHANGED_INDOORS
     PLAYER_MONEY PLAYER_EQUIPMENT_CHANGED SPELLS_CHANGED BAG_UPDATE_DELAYED
-    TAXIMAP_OPENED
 ]]):gmatch("%S+") do
     pcall(frame.RegisterEvent, frame, event)
 end

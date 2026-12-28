@@ -1,8 +1,18 @@
-# From a quest graph to a timed policy
+# Quest ordering and offline simulation
+
+## Quest-only guide
+
+The [catalog planner](../optimizer/quest_order.py) builds priorities for pickups, objectives and hand-ins. It uses the reviewed eligibility flag, prerequisite graph and individual counter locations. It excludes repeatable, unsafe, group and highest-risk work (3 on a 0–3 scale). Missing or excluded prerequisites block dependent offers. The planner separates the pickup minimum from the maximum known enemy level for each counter. It only schedules quests workable before the target level.
+
+At each decision the planner considers the lowest available solo level and one level above it. Nearby pickups, objectives and hand-ins are batched within an estimated 18 seconds on the same map. Other choices are ranked by travel time with a 90-second penalty for the higher band. Timed and immediate quests keep their work together. These are ordering heuristics. No XP forecast or search for a fastest completion time runs on this path.
+
+The [live selector](../addon/QuestTempo/Engine.lua) checks eligibility against the quest log. For a catalog build it uses local distance and favors available hand-ins, nearby pickups and the current task. Reviewed imports keep their eligible quest order. Both modes [group pending counters](addon.md#reading-the-quest-card) around the selected objective. Grouping never grants progress.
+
+## Offline route studies
 
 ![System architecture, including the offline path from recorded play to a new policy](figures/architecture.svg)
 
-There are three distinct objects. A **label** is a simulated state and the prefix that reached it. A **policy** is a sequence of actions with guards for remaining work and required levels. A **guide** expands those actions into instructions a player can follow. One decision can produce several cards. The solver runs offline. The addon reconciles the cards against the live quest log.
+The rest of this document describes the simulator behind the [historical studies](results.md). A **label** is a simulated state and the prefix that reached it. A **policy** is a sequence of actions with guards for remaining work and required levels. One decision can produce several forecast cards. The addon importer retains only quest actions.
 
 ## State and transitions
 

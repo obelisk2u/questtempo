@@ -4,7 +4,8 @@
 
 | Question | Code | Useful test |
 |---|---|---|
-| Why did the search skip an offer? | [Inputs](optimizer/inputs.py), [actions](optimizer/model.py), [beam](optimizer/search.py), [refinement](optimizer/refine.py) | Compare an exact finite instance with a narrow beam. Report feasibility and cost separately. |
+| How are pickups and objectives ordered? | [Quest planner](optimizer/quest_order.py), [live selector](addon/QuestTempo/Engine.lua), [quest card](addon/QuestTempo/Card.lua) | Use [synthetic catalogs](tests/test_quest_order.py) and a mock log with two nearby quests. Finish one counter and check that only pending work remains. |
+| Why did the offline search skip an offer? | [Inputs](optimizer/inputs.py), [actions](optimizer/model.py), [beam](optimizer/search.py), [refinement](optimizer/refine.py) | Compare an exact finite instance with a narrow beam. Report feasibility and cost separately. |
 | Does a shared kill count twice? | [Stopping times](optimizer/drops.py), [renewals](optimizer/population.py) | Compare to an analytic distribution and split a hunt across two actions. |
 | Why is travel short? | [Walk edges](optimizer/navigation.py), [transport](optimizer/travel.py), [surface tool](tools/grid_paths.cpp) | Add a directed detour, blocked return or fare constraint on fictional geometry. |
 | Which source of uncertainty matters? | [World draws](optimizer/robust.py), [bootstrap](optimizer/paired.py) | Preserve all repeats of each world. Report paired differences on fresh seeds. |
@@ -27,7 +28,7 @@ python tools/build_site.py --check
 python tools/check_docs.py
 ```
 
-Use a fresh output directory for each addon build. Check the test output for skipped Lua and C++ tests. The [mock client](tests/addon/mock.lua) supplies quest state and events, so the suite runs without a game installation.
+The addon accepts quest actions only. Keep simulated travel, services and grinding in offline reports. Use a fresh output directory for each addon build. Check the test output for skipped Lua and C++ tests. The [mock client](tests/addon/mock.lua) supplies quest state and events, so the suite runs without a game installation.
 
 If you change the figures or demo, edit [the generator](tools/figures.py) or [the site templates](tools/site/) and [rebuild the files](docs/inputs.md#rebuild-the-figures-and-demo).
 

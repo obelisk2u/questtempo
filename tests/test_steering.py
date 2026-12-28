@@ -1,6 +1,5 @@
-"""Exercise the visible arrow between mocked client position samples."""
+"""Quest cards must not steer the player or advance on physical contact."""
 
-import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,103 +9,53 @@ from tools.build_addon import compile_route, stage
 
 
 @unittest.skipUnless(LuaRuntime, "Optional dependency: lupa==2.9")
-class SteeringTests(unittest.TestCase):
-    def setUp(self):
-        lua, self.ns, c = load_client()
-        self.client = c
-        c.start()
-        self.arrow = lua.execute("""
+class QuestOnlyTests(unittest.TestCase):
+    def test_intro_never_draws_an_arrow_or_reads_facing_for_guidance(self):
+        lua, ns, c = load_client()
+        lua.execute("""
             local c = ...
-            function GetPlayerFacing() return c.facing end
-            function C_Map.GetPlayerMapPosition()
-                c.reads = c.reads + 1
-                if c.x then return {x=c.x, y=c.y} end
-            end
-            -- Observe the tip of the first stroke on the card's arrow.
-            for i, frame in ipairs(c.frames) do
-                if frame.parent == QuestTempoCard and frame.scripts.OnUpdate then
-                    local line = c.frames[i+1]
-                    assert(line.kind == "line")
-                    function line:SetEndPoint(_, owner, x, y)
-                        assert(owner == frame)
-                        frame.x, frame.y = x, y
-                    end
-                    return frame
-                end
-            end
-            error("Missing arrow")
+            -- The pickup marker draws a ring when the world map is open.
+            WorldMapFrame:Hide()
+            c.facingReads = 0
+            function GetPlayerFacing() c.facingReads = c.facingReads + 1 return 0 end
         """, c)
-        c.facing, c.reads = 0, 0
-        c.x, c.y = self.ns.current.x, self.ns.current.y + .06
-        self.ns.navigate()
-        self.assert_tip(0, 1)
-
-    def assert_tip(self, right, forward):
-        self.assertTrue(self.arrow.shown)
-        self.assertAlmostEqual(self.arrow.x, 14 * right)
-        self.assertAlmostEqual(self.arrow.y, 14 * forward)
-
-    def test_turn_without_another_position_read(self):
-        c = self.client
-        reads = c.reads
-        c.facing = math.pi / 2
-        c.tick(.02)
-        self.assert_tip(1, 0)
-        self.assertEqual(c.reads, reads)
-
-    def test_ease_same_pin_in_world_coordinates_and_reverse_immediately(self):
-        c = self.client
-        c.x -= .03
-        self.ns.navigate()
-        self.assertTrue(c.contains("75 yd"))
-        self.assert_tip(0, 1)
-        c.tick(.04)
-        self.assert_tip(1 / math.sqrt(10), 3 / math.sqrt(10))
-        c.facing = math.pi / 2
-        c.tick(.04)
-        self.assert_tip(.8, -.6)
-        c.x, c.y = self.ns.current.x + .03, self.ns.current.y - .06
-        self.ns.navigate()
-        self.assert_tip(-.8, .6)
-
-    def test_change_destination_and_clear_stale_direction(self):
-        c = self.client
-        c.accept(self.ns.current.quest)
-        _, x, y = self.ns.direction(self.ns.current)
-        self.assertNotEqual(x, 0)
-        self.assert_tip(x, y)
-        for off, on in (("back", "resume"), ("hide", "show"), ("mode quests", "mode full")):
-            c.command(off)
-            self.assertFalse(self.arrow.shown)
-            c.command(on)
-            self.ns.navigate()
-            self.assert_tip(x, y)
-        c.combat(True)
-        self.assertFalse(self.arrow.shown)
-        c.combat(False)
-        self.assert_tip(x, y)
-        c.facing = None
-        c.tick(.02)
-        self.assertFalse(self.arrow.shown)
-        c.facing, c.x = 0, None
-        self.ns.navigate()
-        self.assertFalse(self.arrow.shown)
-
-    def test_crossings_still_require_a_live_arrival(self):
-        steps, catalog = replay_example()
-        route = compile_route([steps[2], steps[2], steps[0], steps[-1]], catalog, 30)
-        with tempfile.TemporaryDirectory() as root:
-            lua, ns, c = load_client(stage(Path(root), route))
         c.start()
-        first = ns.current.id
-        self.assertEqual(ns.current.kind, "travel")
-        lua.execute("function UnitOnTaxi() return true end")
-        c.move(ns.current.x, ns.current.y)
-        self.assertEqual(ns.current.id, first)
-        lua.execute("function UnitOnTaxi() return false end")
-        c.tick(.02)
-        self.assertEqual(ns.current.id, first)
-        c.tick(.125)
-        self.assertEqual(ns.current.id, ns.route[2].id)
-        c.tick(.125)
+        for view in ("full", "quests"):
+            c.command("mode " + view)
+            c.move(.2, .65)
+            c.move(ns.current.x, ns.current.y)
+            c.tick(1)
+            self.assertEqual(ns.current.quest, 179)
+            self.assertEqual(ns.current.kind, "accept")
+            self.assertFalse(any(frame.kind == "line" for frame in c.frames.values()))
+        self.assertEqual(c.facingReads, 0)
+        self.assertIsNone(ns.navigate)
+        self.assertIsNone(ns.direction)
+        self.assertEqual({s.kind for s in ns.route.values()}, {"accept", "objective", "turnin"})
+
+    def test_legacy_transit_flight_and_hunt_cards_never_reappear(self):
+        steps, catalog = replay_example()
+        flight = dict(steps[4], metadata=dict(mode="flight", flightNode=41))
+        raw = [steps[2], steps[0], flight, steps[2], steps[5], steps[6], steps[-1]]
+        with tempfile.TemporaryDirectory() as root:
+            _, ns, c = load_client(stage(Path(root), compile_route(raw, catalog, 30)))
+        c.start()
+        self.assertEqual([ns.route[i].kind for i in range(1, 4)], ["accept", "objective", "turnin"])
+        self.assertEqual(len(ns.route), 3)
+        self.assertEqual(ns.current.id, "opt-1-2")
+        c.move(.25, .75)
+        c.command("done")
         self.assertEqual(ns.current.kind, "accept")
+        c.accept(179)
+        self.assertEqual(ns.current.id, "opt-5-5")
+        c.move(.25, .75)
+        c.combat(True)
+        c.tick(1)
+        c.combat(False)
+        self.assertEqual(ns.current.kind, "objective")
+        c.fact(179).ready = True
+        c.emit("QUEST_LOG_UPDATE")
+        self.assertEqual(ns.current.kind, "turnin")
+        c.finish(179)
+        self.assertIsNone(ns.current)
+        self.assertIsNone(ns.next)

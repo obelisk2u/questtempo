@@ -103,9 +103,16 @@ function widget:SetFrameLevel(level) self.frameLevel=level end
 function widget:CreateTexture() return make("texture") end
 function widget:CreateLine(name,layer)
     assert(name==nil and (layer=="ARTWORK" or layer=="OVERLAY"))
-    return make("line")
+    local line=make("line")
+    line.parent=self
+    return line
 end
-function widget:CreateFontString() return make("text") end
+function widget:CreateFontString()
+    local text=make("text")
+    text.parent=self
+    return text
+end
+function widget:EnableMouse(enabled) self.mouse=enabled end
 function widget:SetText(s) assert(type(s)=="string") self.text=s end
 function widget:SetScript(k, fn) self.scripts[k]=fn end
 function widget:RegisterEvent(e) self.events[e]=true end
@@ -120,7 +127,7 @@ function widget:GetStringHeight() return 13 end
 function widget:SetPoint(...) self.anchor={...} end
 function widget:GetPoint() return unpack(self.anchor) end
 for name in ([[
-    SetTexture SetVertexColor SetMovable SetClampedToScreen EnableMouse RegisterForDrag StartMoving
+    SetTexture SetVertexColor SetMovable SetClampedToScreen RegisterForDrag StartMoving
     StopMovingOrSizing SetBackdrop SetBackdropColor SetBackdropBorderColor ClearAllPoints SetColorTexture
     SetJustifyH SetJustifyV SetWordWrap SetTextColor SetThickness SetStartPoint SetEndPoint SetNormalFontObject
     SetHighlightFontObject

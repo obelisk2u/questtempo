@@ -38,6 +38,7 @@ for index, step in ipairs(ns.route) do
         if step.kind == "accept" then parents[step.quest] = step.requires end
     end
     for _,id in ipairs(step.requires or {}) do quests[id] = true end
+    for _,id in ipairs(step.exclusive or {}) do quests[id] = true end
 end
 ns.maps = maps
 
@@ -123,8 +124,7 @@ local function query(id)
 end
 
 function ns.skipKey(step)
-    if step.quest and step.kind ~= "travel" then return "q" .. step.quest end
-    return "s" .. step.id
+    return "q" .. step.quest
 end
 
 -- Accepting a child is sufficient to bypass its ancestors in this route.
@@ -154,61 +154,59 @@ function ns.metTarget(step, goal)
 end
 
 -- A public client reading can raise the generated solo floor, never lower
--- it or block a ready reward. Explicit hunts only need their mob's floor.
+-- it or block a ready reward.
 local function questLevel(n)
     if type(n)=="number" and n>=1 and n<1000 and n%1==0 then return n end
     return 0
 end
 function ns.requiredLevel(s,f)
     if not s.safeLevel then return 1 end
-    if s.kind=="level" then return math.min(s.level,s.safeLevel) end
     local info=f and f.info
     local nominal=math.max(s.questLevel or 0,questLevel(read(Q.GetQuestDifficultyLevel,s.quest)),
         questLevel(info and info.level),questLevel(info and info.difficulty))
     return math.max(s.level,s.safeLevel,nominal-2)
 end
 
-local function eligible(step, f, facts, bypass, level)
-    if f and (f.done or bypass[step.quest]) then return false end
-    if not (f and f.active) then
-        for _, id in ipairs(step.requires or {}) do
-            if not (facts[id] and facts[id].done) and not bypass[id] then return false end
-        end
+-- A turn-in is available for a delivery with no counters, after every
+-- required counter has been seen, or on a positive ready signal.
+local function canReturn(s,f)
+    if not f.active or f.failed then return false end
+    if f.ready then return true end
+    if s.readyOnly then return false end
+    local q = ns.catalog[s.quest]
+    for i in pairs(q and q.objectives or {}) do
+        if not ns.finishedRow(f.objectives[i]) then return false end
     end
-    if step.kind == "level" then return level < step.level end
-    if step.kind == "travel" or step.kind == "service" then return not (f and f.active) end
-    if not f then return false end
-    if step.kind == "accept" then
-        return not f.active and (step.safeLevel~=nil or level >= (step.level or 1))
-    end
-    if not f.active then return false end
-    if step.kind == "objective" then
-        local goal = step.index and f.objectives and f.objectives[step.index]
-        return not f.ready and not ns.metTarget(step,goal)
-    end
-    -- Delivery quests can lack explicit objectives. The corresponding turn-in
-    -- doubles as directions to the destination for these quests.
-    return step.kind == "turnin" and (not step.readyOnly or f.ready)
+    return true
 end
 
--- A temporary step keeps the underlying route and forecast IDs intact.
--- There is deliberately no destination, target creature or NPC interaction.
-local function levelCheck(s,required)
-    local goal=math.min(required,cap)
-    local wait=required>=cap and "Leave this quest for after the guide." or
-        "Wait on "..s.title.." until level "..goal.."."
-    if s.kind=="level" then wait="Avoid this camp for now." end
-    return {id="wait-"..s.id.."-"..goal,group=s.group,decision=s.decision,
-        kind="level",level=goal,levelCheck=true,area="Quest safety",title="Reach level "..goal,
-        text=wait.." Hunt lower-level enemies one at a time. If there is no escape route, leave and earn XP elsewhere."}
+local function available(s,f,facts,bypass)
+    if not f or f.failed or f.done or bypass[s.quest] then return false end
+    if s.kind=="accept" then
+        if f.active then return false end
+        for _,id in ipairs(s.requires or {}) do
+            if not (facts[id] and facts[id].done) and not bypass[id] then return false end
+        end
+        for _,id in ipairs(s.exclusive or {}) do
+            local conflict=facts[id]
+            if conflict and (conflict.active or conflict.done) then return false end
+        end
+        return true
+    elseif s.kind=="objective" then
+        return f.active and not f.ready and not ns.metTarget(s,f.objectives[s.index])
+    elseif s.kind=="turnin" then
+        return canReturn(s,f)
+    end
+    return false
 end
 
 function ns.zoneMap(id)
     return maps[id] ~= nil
 end
+
 local function position()
     local map = C_Map or {}
-    local zone=read(map.GetBestMapForUnit,"player")
+    local zone = read(map.GetBestMapForUnit,"player")
     if not ns.zoneMap(zone) then return end
     local p = read(map.GetPlayerMapPosition,zone,"player")
     if type(p) ~= "table" then return end
@@ -217,110 +215,137 @@ local function position()
         return {map=zone,x=x,y=y}
     end
 end
-local function yards(p, step)
-    if not p or not step or p.map~=step.map then return math.huge end
-    -- Derive dimensions in the running client. No external map-size table.
-    local m = C_Map or {}
-    local width,height = read(m.GetMapWorldSize,p.map)
-    if type(width)~="number" or type(height)~="number" or width<=0 or height<=0 then
-        return math.huge
+ns.position = position
+
+-- Coordinates are used for choosing and grouping work, never for steering.
+-- Use a rough zone scale while the client's size API is unavailable.
+local sizes = {}
+local function yards(a,b)
+    if not a or not b or a.map~=b.map then return math.huge end
+    local size=sizes[a.map]
+    if not size then
+        local w,h=read(C_Map and C_Map.GetMapWorldSize,a.map)
+        if type(w)=="number" and type(h)=="number" and w>0 and h>0 then
+            size={w,h}
+            sizes[a.map]=size
+        else size={5000,3300} end
     end
-    return math.sqrt(((p.x-step.x)*width)^2 + ((p.y-step.y)*height)^2)
+    return math.sqrt(((a.x-b.x)*size[1])^2 + ((a.y-b.y)*size[2])^2)
 end
-ns.position, ns.yards = position, yards
+ns.yards=yards
 
--- Combat freezes the card. Remember only an ordered run of travel points
--- actually entered on foot, with one fresh, readable position per point.
--- Applying these crossings to saved progress waits until lockdown ends.
-function ns.sampleCombatTravel()
-    local current=ns.current
-    if not ns.ready or ns.review or not current or current.kind~="travel" then return end
-    local pending=ns.crossedTravel
-    local i=pending and pending.last+1 or byId[current.id]
-    local target=ns.route[i]
-    if not target or target.kind~="travel" or not target.x or not target.y then return end
-    if yards(position(),target)>(target.radius or 12) then return end
-    if (UnitOnTaxi and read(UnitOnTaxi,"player")~=false)
-        or (UnitIsDeadOrGhost and read(UnitIsDeadOrGhost,"player")~=false) then return end
-    ns.crossedTravel={first=pending and pending.first or i,last=i}
-end
-
--- Reconcile through normal step selection and END/START logging. Never
--- apply a leftover crossing to a different card after a resync or switch.
-local function resolveTravel()
-    local pending=ns.crossedTravel
-    if not pending or ns.review then return end
-    if ns.current~=ns.route[pending.first] then ns.crossedTravel=nil return end
-    if not ns.location then return end
-    if ns.location.map~=ns.current.map then ns.crossedTravel=nil return end
-    ns.progressDB().arrived[ns.current.id]=true
-    pending.first=pending.first+1
+local function near(a,b)
+    if a.map~=b.map then return false end
+    if a.group and a.group==b.group or yards(a,b)<=250 then return true end
+    if yards(ns.location,a)<=300 and yards(ns.location,b)<=300 then return true end
+    -- Credited spawns can overlap even when two representative pins don't.
+    for _,p in ipairs(a.spots or {}) do
+        local pin={map=a.map,x=p[1],y=p[2]}
+        if yards(pin,b)<=125 then return true end
+        for _,q in ipairs(b.spots or {}) do
+            if yards(pin,{map=b.map,x=q[1],y=q[2]})<=125 then return true end
+        end
+    end
+    for _,p in ipairs(b.spots or {}) do
+        if yards(a,{map=b.map,x=p[1],y=p[2]})<=125 then return true end
+    end
+    return false
 end
 
--- Hold travel until the following action still needs doing. One shared stop
--- can span any number of independent quest rows, including partial goals.
+local function groupWork(first,work)
+    if not first or first.kind~="objective" then return end
+    local result={first}
+    -- Anchor every comparison to the chosen stop. A chain of overlapping
+    -- camps must not turn the entire zone into one list.
+    for _,s in ipairs(work) do
+        if s~=first and near(first,s) and (not first.urgent or first.quest==s.quest)
+            and (not s.urgent or first.quest==s.quest) then
+            result[#result+1]=s
+        end
+    end
+    return result
+end
+
+-- Handwritten introductions and imported fixed itineraries preserve their
+-- reviewed order. A catalog build ranks available work in the current zone
+-- and uses the compiled order to resolve ties and missing position data.
+local function rank(s,i,origin,level)
+    if not program.localOrder or not origin then return i end
+    local d=yards(origin,s)
+    local active=s.kind~="accept"
+    if s.urgent and active then return -100000+i end
+    if d==math.huge then
+        return 100000+(active and 0 or 2000)+i
+    end
+    local score=d
+    if s.kind=="turnin" then score=score-110
+    elseif not active then
+        score=score+(d<=160 and -60 or 280)
+        if s.questLevel then score=score+math.max(0,level-s.questLevel-1)*50 end
+    end
+    -- A small preference keeps the current card stable after a log refresh.
+    -- Manual undo ends the old selection and must rerank without that bias.
+    if s==ns.current and ns.since then score=score-75 end
+    return score+i*.001
+end
+
 local function generated(facts,level,after,bypass)
     local db=ns.progressDB()
-    local leg,group
+    local chosen,best,locked,full,failed
+    local work,seen={},{}
+    local space=ns.freeSlots
+    if after and space then
+        if after.kind=="accept" then space=space-1 end
+        if after.kind=="turnin" then space=space+1 end
+    end
     for i,s in ipairs(ns.route) do
-        if group and group~=s.group then leg,group=nil,nil end
-        local pending=s~=after and not db.arrived[s.id] and not db.skipped[ns.skipKey(s)]
-        if s.kind=="travel" then
-            if pending and not leg then leg=s end
-        else
-            group=s.group
-            if pending and after and s.flightNode and ns.flightKnown(s.flightNode) then
-                pending=false
-            elseif pending and not after and s.kind=="service" and ns.play and ns.play.service(s) then
-                db.arrived[s.id]=true
-                ns.Record("SKIP",s,{seconds=0,reason="already satisfied"})
-                pending=false
-            end
-            if pending and eligible(s,facts[s.quest],facts,bypass,level) then
-                local step=leg or s
-                if not after then ns.baseIndex=byId[step.id] end
-                -- A shared hunt's text may mention all its counters. Check
-                -- them together before suggesting even its first waypoint.
-                local needed,waitFor=ns.requiredLevel(s,facts[s.quest]),s
-                local notes={}
+        local f=facts[s.quest]
+        if f and f.failed and f.active and not db.skipped[ns.skipKey(s)] then failed=true end
+        if s~=after and not db.skipped[ns.skipKey(s)] and available(s,f,facts,bypass) then
+            local required=ns.requiredLevel(s,f)
+            local old=program.localOrder and s.kind=="accept" and s.questLevel
+                and s.questLevel<level-5 and (s.unlockLevel or 0)<level-5
+            if required>level then
+                locked=math.min(locked or required,required)
+            elseif s.kind=="accept" and space and space<=0 then
+                full=true
+            elseif not old then
+                local duplicate=false
                 if s.kind=="objective" then
-                    if s.warning then notes[1]=s.warning end
-                    if s.partial then notes[#notes+1]="Stop at "..s.partial.." for now." end
-                    for j=i+1,#ns.route do
-                        local other=ns.route[j]
-                        if other.group~=group then break end
-                        if not db.skipped[ns.skipKey(other)] and
-                            eligible(other,facts[other.quest],facts,bypass,level) then
-                            local floor=ns.requiredLevel(other,facts[other.quest])
-                            if floor>needed then needed,waitFor=floor,other end
-                            notes[#notes+1]="Also • "..other.mapLabel
-                        end
+                    local key=s.quest.."."..s.index
+                    duplicate=seen[key]
+                    if not duplicate then
+                        work[#work+1]=s
+                        seen[key]=true
                     end
                 end
-                if level<needed then return levelCheck(waitFor,needed) end
-                if leg then
-                    if not after then
-                        local name=s.name or s.mapLabel or s.title
-                        local number=byId[leg.id]
-                        local first,last=number,number
-                        while first>1 and ns.route[first-1].kind=="travel" do first=first-1 end
-                        while last<#ns.route and ns.route[last+1].kind=="travel" do last=last+1 end
-                        return leg,("Waypoint %d/%d to %s. Unverified. Use /qt done if past this point."):format(
-                            number-first+1,last-first+1,name)
+                if not duplicate then
+                    local score=rank(s,i,after or ns.location,level)
+                    if not best or score<best then
+                        chosen,best=s,score
                     end
-                    return leg,"Use /qt done if already there."
                 end
-                if s.kind=="service" then return s,"After this stop type /qt done, or /qt skip." end
-                if #notes>0 then return s,table.concat(notes,"  ") end
-                return s,s.warning
             end
         end
     end
+    if not after then
+        ns.objectiveGroup=groupWork(chosen,work)
+        ns.baseIndex=chosen and byId[chosen.id]
+        ns.emptyReason=nil
+        if not chosen then
+            if full then ns.emptyReason="Quest log full. Turn in a completed quest to open a slot."
+            elseif failed then ns.emptyReason="Check your quest log for failed quests."
+            elseif locked and locked<cap then
+                ns.emptyReason="No eligible quests here yet. More quests unlock at level "..locked..". Check Questie for other offers."
+            else ns.emptyReason="No more eligible quests in this guide. Check Questie for other offers." end
+        end
+    end
+    return chosen,chosen and chosen.warning
 end
 
 -- No projected action writes to a live fact or to SavedVariables.
 local function project(facts, after)
-    if after and after.quest and after.kind ~= "travel" then
+    if after and after.quest then
         local projected = {}
         for k, v in pairs(facts) do projected[k] = v end
         local id = after.quest
@@ -348,8 +373,10 @@ local function project(facts, after)
 end
 
 function ns.choose(facts, level, after)
-    if after and after.kind == "level" then level = after.level end
-    if level >= cap then return nil end
+    if level >= cap then
+        if not after then ns.objectiveGroup,ns.emptyReason=nil,nil end
+        return nil
+    end
     facts = project(facts, after)
     local bypass = bypassed(facts)
     return generated(facts,level,after,bypass)
@@ -413,19 +440,11 @@ function ns.refresh(moved)
         ns.facts = facts
         local _,used = read(Q.GetNumQuestLogEntries)
         local capacity = read(Q.GetMaxNumQuestsCanAccept)
-        ns.logFull = type(used)=="number" and type(capacity)=="number" and used>=capacity
+        ns.freeSlots = type(used)=="number" and type(capacity)=="number" and capacity>0 and capacity-used or nil
+        ns.logFull = ns.freeSlots and ns.freeSlots<=0
     end
     ns.location=moved or position()
-    resolveTravel()
     local step, note = ns.choose(facts, level)
-    local following
-    if step and ns.nearbyMaster then
-        local stop = ns.nearbyMaster(step,ns.location)
-        if stop then following,step=step,stop end
-    end
-    if step and step.flightNode then
-        note="Open the flight map. No purchase needed. Already learned? Use /qt done."
-    end
     local unchanged=step and ns.current and step.id==ns.current.id
     if unchanged then
         ns.current=step
@@ -434,8 +453,7 @@ function ns.refresh(moved)
             local old = ns.current
             local f = facts[old.quest] or {}
             local goal = old.index and f.objectives and f.objectives[old.index]
-            local done = f.done or (old.kind == "level" and level >= old.level)
-                or ((old.kind=="travel" or old.kind=="service") and ns.progressDB().arrived[old.id])
+            local done = f.done
                 or (old.kind == "accept" and f.active)
                 or (old.kind == "objective" and (f.ready or ns.metTarget(old,goal)))
             if done then ns.log("END", "progress") else ns.log("PAUSE", moved and "nearby" or "resync") end
@@ -447,14 +465,8 @@ function ns.refresh(moved)
         ns.since = now()
         ns.Record("START", step, {seconds = 0})
     end
-    ns.next = following or (step and not step.levelCheck and ns.choose(facts, level, step) or nil)
+    ns.next = step and not ns.objectiveGroup and ns.choose(facts, level, step) or nil
     ns.note, ns.finished = note, level >= cap
     ns.render()
-    -- Keep the navigation guard through rendering, including the final
-    -- crossing. A new card may also happen to be inside its own radius.
-    local pending=ns.crossedTravel
-    if pending and (pending.first>pending.last or ns.current~=ns.route[pending.first]) then
-        ns.crossedTravel=nil
-    end
     ns.updateMap()
 end

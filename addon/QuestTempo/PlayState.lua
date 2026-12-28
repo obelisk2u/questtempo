@@ -320,6 +320,38 @@ local function completed(r)
         if next(rows) then r.completed=rows r.completedPartial=true end
     end
 end
+-- Only call while handling TAXIMAP_OPENED. A directory entry alone says
+-- nothing about whether this character has learned the destination.
+function ns.taxiSlots(visit)
+    local slots = type(TaxiNodeGetType)=="function" and type(NumTaxiNodes)=="function"
+    local map = read(GetTaxiMapID) or read(C_Map and C_Map.GetBestMapForUnit,"player")
+    if type(map)~="number" then return end
+    local nodes = read(C_TaxiMap and C_TaxiMap.GetAllTaxiNodes,map)
+    if type(nodes)~="table" then return end
+    local count = slots and read(NumTaxiNodes)
+    local states = Enum and Enum.FlightPathState
+    for _,row in ipairs(nodes) do
+        local node = safe(row)
+        if type(node)=="table" then
+            local id, slot = safe(node.nodeID), safe(node.slotIndex)
+            local known
+            if slots then
+                if type(count)=="number" and count<=1000 and type(slot)=="number"
+                    and slot>=1 and slot<=count and slot%1==0 then
+                    local state = read(TaxiNodeGetType,slot)
+                    known = state=="CURRENT" or state=="REACHABLE"
+                end
+            elseif states then
+                local state = safe(node.state)
+                known = type(state)=="number" and (state==states.Current or state==states.Reachable)
+            end
+            if known and type(id)=="number" and id>0 and id<2^31 and id%1==0 then
+                visit(id,safe(node.name))
+            end
+        end
+    end
+end
+
 function P.observeFlights()
     ns.taxiSlots(function(id,name)
         if str(name) then
@@ -395,19 +427,3 @@ end
 
 -- Verified services only. Do not complete a purchase just because a shop
 -- opened, or a training stop if only one of several skills was learned.
-function P.service(s)
-    if s.kind~="service" then return false end
-    if s.flightNode then return ns.flightKnown(s.flightNode) end
-    if (s.mode=="equip" or s.mode=="buy") and s.item then
-        if read(GetInventoryItemID,"player",16)==s.item then return true end
-    end
-    if s.mode=="buy" and s.item and s.quantity then
-        local n=num(read(I.GetItemCount,s.item,false))
-        return n and n>=s.quantity
-    end
-    if s.mode=="train" and s.spells and #s.spells>0 then
-        for _,id in ipairs(s.spells) do if read(S.IsSpellKnown,id)~=true then return false end end
-        return true
-    end
-    return false
-end

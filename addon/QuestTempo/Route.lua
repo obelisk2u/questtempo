@@ -7,12 +7,8 @@ local function step(kind, quest, x, y, text, extra)
     row.kind, row.quest, row.id, row.group, row.decision = kind, quest, "intro-"..i, i, i
     row.area, row.map, row.x, row.y = "Dun Morogh", 1426, x/100, y/100
     row.text, row.unverified = text, true
-    if quest then
-        local q = catalog[quest]
-        row.title, row.requires, row.level = q.title, q.requires, 1
-    else
-        row.title = "Reach level "..row.level
-    end
+    local q = catalog[quest]
+    row.title, row.requires, row.level = q.title, q.requires, 1
     route[i] = row
 end
 
@@ -45,10 +41,8 @@ step("objective", 183, 21, 71, "Work west from Talin. Pull one small crag boar a
 talin("turnin", 183, "Double back to Talin for the boar reward.")
 grelin("turnin", 234, "Head southeast to Grelin's camp and hand him the mail.")
 grelin("accept", 182, "Take the troll hunt before heading south.")
-step("level", nil, 25, 75, "If still below level 3, hunt nearby wolves or boars first.", {level=3})
 step("objective", 182, 26, 79, "Pull isolated whelps outside the cave. Keep a clear path back to camp.",
-    {index=1, mob=706, mapLabel="Troll whelps"})
+    {index=1, safeLevel=3, mob=706, mapLabel="Troll whelps"})
 grelin("turnin", 182, "Return to Grelin. Check weapon proficiency before choosing a reward.")
-step("level", nil, 26, 79, "Hunt outside the cave until level 4. Rest between pulls as needed.", {level=4})
 
-ns.program = {key="coldridge-1", route=route, catalog=catalog, target=4, label="Coldridge introduction"}
+ns.program = {key="coldridge-quests-1", route=route, catalog=catalog, target=4, label="Coldridge introduction"}

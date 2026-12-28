@@ -1,20 +1,24 @@
 # QuestTempo
 
-QuestTempo generates **level 1–30 Dwarf Warrior routes** for **World of Warcraft Forever**. The Python optimizer searches for the fastest route it can find given a character, a quest log and a world model. The Lua addon displays each step and can record how long it takes.
+**QuestTempo 0.2.0** is a quest-only guide for Dwarf Warriors in **World of Warcraft Forever**. It shows which quests to pick up, which objectives you can complete together and who takes each turn-in. The card follows the live quest log. You choose how to travel.
 
-A five-minute detour for wolf pelts might be worth skipping. If you already need to kill wolves and the turn-in is on your way back, those same pelts can be almost free. QuestTempo models that overlap when deciding which quests to pick up together.
-
-![Opening of a generated Dwarf Warrior route showing pickups, objectives, grinding and returns in decision order](docs/figures/route.svg)
-
-*First 24 decisions of a simulated route starting at zero XP. The map is schematic.*
-
-[Install the addon](docs/addon.md) · [Build a route](docs/inputs.md) · [Methods](docs/methods.md) · [Benchmarks](docs/results.md)
+[Install the addon](docs/addon.md) · [Build a quest guide](docs/addon.md#build-a-local-itinerary) · [Offline methods](docs/methods.md) · [Historical benchmarks](docs/results.md)
 
 ## Getting started
 
-- **Explore the route** in the [interactive demo](docs/index.html). Click **Download raw file** on GitHub and open the file locally. You can replay the opening, compare strategies and change the pelt drop rate.
-- **Play the Coldridge introduction** by copying [addon/QuestTempo](addon/QuestTempo/) into the Forever client's `Interface/AddOns` directory. Enable QuestTempo on a fresh Dwarf Warrior and type `/qt status`. The 15 included cards cover levels 1–4. Recording and quest helpers are off by default.
-- **Generate a route** with the offline example below or [import five Coldridge quests](docs/inputs.md#optional-game-example). Longer routes require a matching quest catalog, character profile and travel data. The [level 30 study](docs/results.md#fresh-start) covers 261 decisions and 1,214 cards. The full game dataset isn’t included.
+1. Copy [addon/QuestTempo](addon/QuestTempo/) into the Forever client's `Interface/AddOns` directory. Enable it on a fresh Dwarf Warrior and type `/qt status`. The included Coldridge introduction covers five quests in 13 steps. Recording and quest helpers are off by default.
+2. Open the zone map for the current pickup. QuestTempo labels the quest and giver. It works independently and can run alongside Questie. Use `/qt map off` to hide the pickup marker.
+3. When the card says **Any order**, work through the listed objectives together. Finished counters disappear. The guide contains no grinding, flight, service, travel or level-up instructions and no steering arrow.
+
+For more quests, [build from a reviewed catalog](docs/inputs.md#optional-game-example). The catalog builder orders nearby work and prerequisites without estimating XP. The addon can adjust that order to the player's position and log. Importing a reviewed itinerary preserves its quest order. The full game catalog is not included.
+
+## Offline route studies
+
+The separate Python simulator studies routes through level 30. It can model travel, services and grinding alongside questing. The [interactive demo](docs/index.html) replays an earlier study, compares strategies and lets you change the pelt drop rate. Download the HTML and open it locally.
+
+![First 24 decisions of a simulated route, including movement and grinding](docs/figures/route.svg)
+
+*The historical simulation starts at zero XP. The map is schematic.*
 
 ## Five-minute example
 
@@ -40,7 +44,7 @@ python -m optimizer replay --use-fit --seed 2718
 
 See [development and testing](CONTRIBUTING.md) for the Lua client mock, terrain tests and documentation checks.
 
-## The optimization problem
+## The offline optimization problem
 
 A state $s_t$ describes position, level and cumulative XP, active and completed quests, objective counters, equipment, abilities, currency, modeled inventory, travel unlocks and cooldowns. Actions include partial work, deliveries, grinding, training, purchases and transport decisions. Let $X_L$ be the cumulative XP threshold for level $L$, $\theta$ a persistent world and player configuration, and $\xi_t$ the next realization of gameplay randomness.
 
@@ -67,9 +71,9 @@ The cart adds its detour and interaction. The trip to the wolves is already paid
 
 ## Solo difficulty
 
-Generated routes defer orange and red quests using a two-level limit. Ready hand-ins stay available. Dwarf Warrior routes also avoid Rockjaw Bonesnappers as both quest targets and fallback grinds. The [difficulty checks](docs/addon.md#difficulty-checks-on-generated-routes) explain how the addon responds if your actual level differs from the plan.
+The addon checks quest minimums and delays work more than two levels above the player. Ready hand-ins remain available. The [difficulty checks](docs/addon.md#difficulty-checks-on-generated-routes) explain what happens if a quest is unavailable or too hard.
 
-During refinement, the planner can bring a nearby quest forward if completing it before a grind saves time through the target level. For routes with [configured flight masters](docs/inputs.md#flight-master-discovery), it also compares when to visit each master. The [addon](docs/addon.md#flight-master-stops) can prompt you on an earlier close pass and remembers confirmed flight points for your character.
+The offline simulator also checks fallback camps, compares the time saved by questing before a grind and can [schedule flight master visits](docs/inputs.md#flight-master-discovery). Those simulation choices stay in the offline results.
 
 ## Simulation and measurement
 
@@ -77,7 +81,7 @@ The simulator tracks fight and recovery time, weapon upgrades, learned abilities
 
 The opt-in recorder saves local events. Offline analysis reconstructs active time, checks predicted versus observed movement and fights, and distinguishes eligible loot misses from missing observations. Regularized duration estimates and beta updates inform subsequent forecasts. Event randomness within a fixed world is **aleatoric**. Uncertainty about persistent parameters is **epistemic**. The scenario draws also represent genuine differences between players and sessions, so the estimated between-world spread mixes both sources. [Calibration, diagnostics and assumptions](docs/methods.md) describe what can transfer to a new route.
 
-## What the experiments show
+## What the historical experiments show
 
 **Matched level 1–20 simulations.** Each row uses the same XP target and revised simulator. Fixed inputs use 1,024 gameplay draws. Varying inputs use 200 worlds with five repeats each. Times are mean active minutes. XP/h, turn-ins, explicit grind kills and travel describe the fixed runs.
 

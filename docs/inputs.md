@@ -1,6 +1,6 @@
 # Reproduction guide
 
-Run commands from the repository root with Python 3.12–3.14. Each recipe writes underneath `build/`. The CLI overwrites reports with the same filename. Use a new `--out` for a new experiment. Data builders require a fresh destination.
+To build the quest-only addon, start with the [game example](#optional-game-example). The offline studies use a separate simulator. Run commands from the repository root with Python 3.12–3.14. Each recipe writes underneath `build/`. The CLI overwrites reports with the same filename. Use a new `--out` for a new experiment. Data builders require a fresh destination.
 
 ## Offline example
 
@@ -47,20 +47,34 @@ Here the budget controls the search effort and the switch costs 120 seconds by a
 
 [Coldridge](../tools/coldridge.py) reads a pinned [English quest file](https://raw.githubusercontent.com/JIVESCORP/eg-link-output-wowf/ae3e0bd6a490924fc550dc2e6e4ec3224945d630/data/wowf/1.60.1.71346/quests.enUS.json) from Efficient Games into memory. Network access occurs only with `--fetch`. To use a local copy instead, replace `--fetch` with `--file private/quests.enUS.json`. Both paths check the SHA-256, product and build. A failed fingerprint means the input needs review.
 
+To plan from all eligible quests, use the catalog directly. The start is map 1426 at 30%, 71%. The optional `--travel` file supplies map names and yard dimensions. Neither XP simulation nor a character profile is needed to build this guide.
+
 ```sh
 python tools/coldridge.py --fetch
-python -m optimizer generate --profile build/coldridge/profile.json --out build/guide
-python -m optimizer replay --profile build/coldridge/profile.json --out build/guide
-python tools/build_addon.py --steps build/guide/route.json --catalog build/coldridge/catalog.json --target 4 --out build/game
+python tools/build_addon.py --catalog build/coldridge/catalog.json \
+  --start 1426 30 71 --target 4 --travel build/coldridge/travel.json --out build/game
 ```
 
-This is an alternative to the handwritten introduction in [the addon](addon.md). The optimizer may skip some of the five imported quests. Inspect `build/game/QuestTempo/Route.lua` before using it. The builder neither installs the package nor alters a game directory.
+Inspect `build/game/QuestTempo/Route.lua` before following the [installation instructions](addon.md#install-and-play). The builder stages a folder and leaves the game directory untouched. The [quest planner](../optimizer/quest_order.py) orders eligible quests by prerequisites, level and distance. The addon can choose nearby available work as your position changes.
+
+To keep a reviewed sequence instead, generate a full simulation and import its quest actions. The simulator can skip some of the five quests. The importer preserves the original card numbers and omits all non-quest actions.
+
+```sh
+python -m optimizer generate --profile build/coldridge/profile.json --out build/guide
+python -m optimizer replay --profile build/coldridge/profile.json --out build/guide
+python tools/build_addon.py --steps build/guide/route.json \
+  --catalog build/coldridge/catalog.json --target 4 --out build/import
+```
+
+For custom raw steps, use a positive `decision`, a `kind`, instruction `text` and a `pos` array of map ID and X/Y percentages. Each `accept` or `turnin` names a numeric `quest`. An `objective` uses `goals` containing one or more `[questID, logIndex, targetCount]` triples with one-based indices and cumulative counts. Include at least one quest action. A final grind is unnecessary.
 
 **Evidence.** Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0. The importer selects quests 179, 182, 183, 233 and 234 from build 1.60.1.71346. It extracts titles, level, race and objective fields, converts counter indices to one-based form and flags supplied parcels. Data from the Forever guide's players (guide.wow4ever.se), licensed under CC BY 4.0. The [young wolf record](https://guide.wow4ever.se/en/npc/705) informs an initial 76/142 meat rate. This estimate assumes all 142 kills were eligible for loot. The [landmarks](addon.md#evidence-and-tests) use coordinates rounded to whole percentages. Both sources use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 **Assumptions.** The five contacts and counters have a manually reviewed planning order. The six approximate sites are connected in both directions by six pairs of links on a nominal 5,200 × 3,470 yard frame with a 1.18 detour factor. XP payouts, starting weapon performance and many pacing parameters are estimates. No terrain, profession, training or item-market data are imported. A run can change with the build, race, prior quest state, equipment, competition or a blocked route. This small adapter cannot reconstruct the historical level 30 instance.
 
 ## Bundle contract
+
+These files describe a complete offline simulation. The direct catalog builder uses only the quest catalog and, optionally, map names and sizes from the travel file.
 
 | File | Interpretation |
 |---|---|
@@ -75,7 +89,7 @@ For an independent bundle, copy the five example JSON files into an ignored dire
 
 ### Flight master discovery
 
-To request a visit even when no flight is planned, add a `flightNodes` mapping to the local `travel.json`. Each name must already exist in `unlocks` with a reachable location on the directed graph. Use distinct, positive taxi node IDs from the matching client build. These IDs are different from map IDs, NPC IDs and the temporary menu slot.
+Flight discovery applies only to offline simulations. To price a visit even when no flight is planned, add a `flightNodes` mapping to the local `travel.json`. Each name must already exist in `unlocks` with a reachable location on the directed graph. Use distinct, positive taxi node IDs from the matching client build. These IDs are different from map IDs, NPC IDs and the temporary menu slot.
 
 For example, a fictional bundle could include these two fields.
 
@@ -86,7 +100,7 @@ For example, a fictional bundle could include these two fields.
 }
 ```
 
-Regenerate the route, then [stage the addon](addon.md#build-a-local-itinerary). Check the resulting `service` cards with `mode` set to `flight` and a `flightNode` value. If the policy never stops on that map, or no feasible insertion exists, the planner will not add a visit. Omitting the mapping keeps the original optional travel choices. Adding a flight master can increase total route time even at the best available stop.
+Regenerate the simulation and inspect `route.json` for `service` cards with `mode` set to `flight` and a `flightNode` value. If the policy never stops on that map, or no feasible insertion exists, the planner will not add a visit. Omitting the mapping keeps the original optional travel choices. Adding a flight master can increase total route time even at the best available stop.
 
 ## Rebuild the figures and demo
 

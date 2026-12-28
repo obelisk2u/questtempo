@@ -7,7 +7,13 @@ import hashlib
 import json
 import math
 import shutil
+import sys
 from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from optimizer.quest_order import plan
 
 SOURCE = Path(__file__).resolve().parents[1] / "addon" / "QuestTempo"
 QUEST_ACTIONS = {"accept", "objective", "turnin"}
@@ -134,7 +140,7 @@ def quest_card(row: dict, quest: dict, index: int | None, count: int | None) -> 
     return row
 
 
-def compile_route(steps: list | dict, catalog: dict, target: int) -> str:
+def compile_route(steps: list | dict, catalog: dict, target: int, *, local_order=False) -> str:
     """Keep card IDs aligned with forecast.expanded_cards and drop non-guide fields."""
     reject_synthetic(steps)
     reject_synthetic(catalog)
@@ -148,7 +154,21 @@ def compile_route(steps: list | dict, catalog: dict, target: int) -> str:
     for field, expected in (("race", "DWARF"), ("class", "WARRIOR")):
         if str(profile.get(field, expected)).upper() != expected:
             raise ValueError("Only the Dwarf Warrior profile is supported")
-    expanded = steps[-1]["kind"] == "level"
+    expanded = "group" in steps[0] or steps[-1]["kind"] == "level"
+    last = steps[-1]
+    if last["kind"] in ("grind", "level") and last.get("until", last.get("level")) != target:
+        raise ValueError("Requested target disagrees with the replay")
+    # Preserve the original ordinal of every retained forecast row, even
+    # when intermediate navigation, service and fallback rows disappear.
+    unlocks = {}
+    if local_order:
+        for raw in reversed(steps):
+            if raw["kind"] == "accept":
+                qid = raw["quest"]
+                q = catalog["quests"][str(qid)]
+                for parent in q["requires"]:
+                    unlocks[parent] = max(unlocks.get(parent, 0), q.get("level") or 0,
+                                          unlocks.get(qid, 0))
     cards, quests = [], {}
     for group, raw in enumerate(steps, 1):
         zone, x, y = point(raw["pos"])
@@ -188,59 +208,61 @@ def compile_route(steps: list | dict, catalog: dict, target: int) -> str:
                 quests[qid] = dict(objectives=objective_spec(quest))
                 card = quest_card(dict(row, quest=qid), quest, index, count)
                 guard_quest(card, quest, details)
+                if quest.get("immediate") or quest.get("timeLimit"):
+                    card["urgent"] = True
+                if action == "accept":
+                    if quest.get("exclusive"):
+                        card["exclusive"] = [positive(i) for i in quest["exclusive"]]
+                    if qid in unlocks:
+                        card["unlockLevel"] = positive(unlocks[qid])
                 if excluded:
                     card["readyOnly"] = True
                 if raw.get("manual") or details.get("manual"):
                     card["manual"] = True
                 cards.append(card)
-        elif action in ("service", "travel"):
-            row["title"] = "Planned stop" if action == "service" else "Travel"
-            row["radius"] = 20
-            for field in ("item", "quantity"):
-                if details.get(field):
-                    row[field] = positive(details[field])
-            if details.get("mode"):
-                row["mode"] = label(details["mode"])
-            if "flightNode" in details:
-                if action != "service" or row.get("mode") != "flight":
-                    raise ValueError("A flight node must belong to a flight master service")
-                row.update(
-                    flightNode=positive(details["flightNode"]),
-                    manual=True,
-                    title="Learn the flight path",
-                )
-            if details.get("spells"):
-                row["spells"] = [positive(i) for i in details["spells"]]
-            cards.append(row)
-        elif action == ("level" if expanded else "grind"):
-            level = positive(raw["level" if expanded else "until"], target)
-            row.update(kind="level", level=level, title=f"Reach level {level}")
-            mob = details.get("mob") or raw.get("mob")
-            if mob:
-                row["mob"] = positive(mob)
-                if details.get("safeLevel"):
-                    row["safeLevel"] = positive(details["safeLevel"])
+        elif action in ("service", "travel", "level", "grind"):
             cards.append(row)
         else:
             raise ValueError(f"Unsupported action at step {group}")
-    if cards[-1]["kind"] != "level" or cards[-1]["level"] != target:
-        raise ValueError("The last step must be a fallback hunt to the target level")
     for i, row in enumerate(cards, 1):
         if row.get("mob"):
             creature = catalog.get("mobs", {}).get(str(row["mob"]), {})
+            if row.get("item") and creature.get("name"):
+                row["mobName"] = label(creature["name"])
             if creature.get("level"):
                 upper = max(positive(v) for v in [creature["level"], *(creature.get("levels") or [])])
                 row["safeLevel"] = max(row.get("safeLevel", 1), upper - 2)
         row["id"] = f"opt-{row['decision']}-{i}"
         if expanded and steps[i - 1].get("id", row["id"]) != row["id"]:
             raise ValueError("Unexpected forecast card ID")
-    body = "catalog=" + lua(quests) + ",\nroute={\n" + ",\n".join(map(lua, cards)) + "\n}"
+    cards = [c for c in cards if c["kind"] in QUEST_ACTIONS]
+    if not cards:
+        raise ValueError("A guide needs at least one quest action")
+    body = "localOrder=" + lua(local_order) + ",catalog=" + lua(quests) + ",\nroute={\n" + ",\n".join(map(lua, cards)) + "\n}"
     key = hashlib.sha256(body.encode()).hexdigest()[:16]
     return (
         "-- Local QuestTempo replay. Check data permissions before sharing.\n"
         "local _, ns = ...\n"
-        f'ns.program = {{key="{key}",target={target},label="Generated route",{body}}}\n'
+        f'ns.program = {{key="{key}",target={target},label="Quest plan",{body}}}\n'
     )
+
+
+def compile_catalog(catalog, target, start, travel=None):
+    """Build directly from reviewed quest data, without a leveling simulation."""
+    reject_synthetic(catalog)
+    travel = travel or {}
+    reject_synthetic(travel)
+    point(start)
+    sizes = travel.get("sizes", {})
+
+    def distance(a, b):
+        if a[0] != b[0]:
+            return 2100
+        width, height = sizes.get(str(a[0]), (5000, 3300))
+        return math.hypot(width * (a[1] - b[1]), height * (a[2] - b[2])) / 100
+
+    steps = plan(catalog, start, distance=distance, target=target, maps=travel.get("maps"))
+    return compile_route(steps, catalog, target, local_order=True)
 
 
 def stage(output: Path, route: str | None = None) -> Path:
@@ -264,22 +286,29 @@ def stage(output: Path, route: str | None = None) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--steps", type=Path, help="JSON replay steps or forecast cards")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--steps", type=Path, help="JSON replay steps or forecast cards")
+    source.add_argument("--start", nargs=3, metavar=("MAP", "X", "Y"),
+                        help="Plan from a quest catalog starting at MAP and X Y percentages")
+    parser.add_argument("--travel", type=Path, help="Optional local map names and sizes for --start")
     parser.add_argument("--catalog", type=Path, help="Corresponding quest catalog JSON")
     parser.add_argument("--target", type=int, help="Final player level")
     parser.add_argument("--out", type=Path, required=True, help="Parent of a new QuestTempo folder")
     args = parser.parse_args()
-    inputs = [args.steps, args.catalog, args.target]
-    if any(i is not None for i in inputs) and None in inputs:
-        parser.error("Supply --steps, --catalog and --target together")
+    if args.travel and not args.start:
+        parser.error("--travel requires --start")
     route = None
     try:
-        if args.steps:
-            route = compile_route(
-                json.loads(args.steps.read_text(encoding="utf-8")),
-                json.loads(args.catalog.read_text(encoding="utf-8")),
-                args.target,
-            )
+        if args.steps or args.start or args.catalog or args.target is not None:
+            if not (args.steps or args.start) or not args.catalog or args.target is None:
+                parser.error("Supply --catalog and --target with either --start or --steps")
+            catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
+            if args.start:
+                zone, x, y = args.start
+                travel = json.loads(args.travel.read_bytes()) if args.travel else None
+                route = compile_catalog(catalog, args.target, (int(zone), float(x), float(y)), travel)
+            else:
+                route = compile_route(json.loads(args.steps.read_bytes()), catalog, args.target)
         print(stage(args.out, route))
     except (ValueError, TypeError, OSError, KeyError, AttributeError) as exc:
         parser.error(str(exc))
