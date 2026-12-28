@@ -201,6 +201,14 @@ def compile_route(steps: list | dict, catalog: dict, target: int) -> str:
                     row[field] = positive(details[field])
             if details.get("mode"):
                 row["mode"] = label(details["mode"])
+            if "flightNode" in details:
+                if action != "service" or row.get("mode") != "flight":
+                    raise ValueError("A flight node must belong to a flight master service")
+                row.update(
+                    flightNode=positive(details["flightNode"]),
+                    manual=True,
+                    title="Learn the flight path",
+                )
             if details.get("spells"):
                 row["spells"] = [positive(i) for i in details["spells"]]
             cards.append(row)

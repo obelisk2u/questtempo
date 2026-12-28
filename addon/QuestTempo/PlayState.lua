@@ -321,22 +321,12 @@ local function completed(r)
     end
 end
 function P.observeFlights()
-    local f=C_TaxiMap and C_TaxiMap.GetAllTaxiNodes
-    local states=Enum and Enum.FlightPathState
-    if not states or type(f)~="function" then return end
-    local map=num(read(C_Map and C_Map.GetBestMapForUnit,"player"))
-    if not map then return end
-    local nodes=tab(read(f,map))
-    if not nodes then return end
-    for _,node in ipairs(nodes) do
-        node=tab(node)
-        local status=node and num(node.state)
-        if status and (status==states.Current or status==states.Reachable)
-            and num(node.nodeID) and str(node.name) then
+    ns.taxiSlots(function(id,name)
+        if str(name) then
             P.db.verifiedNodes=P.db.verifiedNodes or {}
-            P.db.verifiedNodes[num(node.nodeID)]=str(node.name)
+            P.db.verifiedNodes[id]=name
         end
-    end
+    end)
 end
 
 local function transport(r)
@@ -407,6 +397,7 @@ end
 -- opened, or a training stop if only one of several skills was learned.
 function P.service(s)
     if s.kind~="service" then return false end
+    if s.flightNode then return ns.flightKnown(s.flightNode) end
     if (s.mode=="equip" or s.mode=="buy") and s.item then
         if read(GetInventoryItemID,"player",16)==s.item then return true end
     end

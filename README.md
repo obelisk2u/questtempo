@@ -69,6 +69,8 @@ The cart adds its detour and interaction. The trip to the wolves is already paid
 
 Generated routes defer orange and red quests using a two-level limit. Ready hand-ins stay available. Dwarf Warrior routes also avoid Rockjaw Bonesnappers as both quest targets and fallback grinds. The [difficulty checks](docs/addon.md#difficulty-checks-on-generated-routes) explain how the addon responds if your actual level differs from the plan.
 
+During refinement, the planner can bring a nearby quest forward if completing it before a grind saves time through the target level. For routes with [configured flight masters](docs/inputs.md#flight-master-discovery), it also compares when to visit each master. The [addon](docs/addon.md#flight-master-stops) can prompt you on an earlier close pass and remembers confirmed flight points for your character.
+
 ## Simulation and measurement
 
 The simulator tracks fight and recovery time, weapon upgrades, learned abilities, loot, money, consumables, deaths and travel. Kills occupy finite spawn slots until respawn. Revisiting a depleted camp too soon can erase the advantage of high nominal XP per kill. Population sizes, competition, risk and much of high-level combat remain assumed.

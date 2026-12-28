@@ -56,7 +56,12 @@ def service(w, s, policy, step):
                 if f"{t['name']} {t['rank']}." in text or f"{t['name']} {t['rank']}," in text
             ],
         )
-    return dict(mode={"unlock": "flight"}.get(a.kind, a.kind))
+    if a.kind == "unlock":
+        result = dict(mode="flight")
+        if a.key in w.travel.flight_nodes:
+            result["flightNode"] = w.travel.flight_nodes[a.key]
+        return result
+    return dict(mode=a.kind)
 
 
 def paths(w, s, steps):

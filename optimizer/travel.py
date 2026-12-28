@@ -46,6 +46,18 @@ class Travel:
         self.observations = data.get("observations", [])
         self.inns = {k: tuple(v) for k, v in data["inns"].items()}
         self.unlocks = {k: tuple(v) for k, v in data["unlocks"].items()}
+        # A reviewed name-to-node mapping opts a master into discovery.
+        # Keep legacy bundles and their optional ride choices unchanged.
+        self.flight_nodes = data.get("flightNodes", {})
+        if (
+            not isinstance(self.flight_nodes, dict)
+            or any(
+                name not in self.unlocks or type(node) is not int or not 0 < node < 2**31
+                for name, node in self.flight_nodes.items()
+            )
+            or len(set(self.flight_nodes.values())) != len(self.flight_nodes)
+        ):
+            raise ValueError("flightNodes must map unlock names to distinct positive node IDs")
         self.cfg = cfg = data["estimates"]
         self.regions, self.interiors = data["regions"], data["interiors"]
         self.points = list(map(tuple, data["points"]))

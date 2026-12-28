@@ -269,7 +269,9 @@ local function generated(facts,level,after,bypass)
             if pending and not leg then leg=s end
         else
             group=s.group
-            if pending and not after and s.kind=="service" and ns.play and ns.play.service(s) then
+            if pending and after and s.flightNode and ns.flightKnown(s.flightNode) then
+                pending=false
+            elseif pending and not after and s.kind=="service" and ns.play and ns.play.service(s) then
                 db.arrived[s.id]=true
                 ns.Record("SKIP",s,{seconds=0,reason="already satisfied"})
                 pending=false
@@ -416,6 +418,14 @@ function ns.refresh(moved)
     ns.location=moved or position()
     resolveTravel()
     local step, note = ns.choose(facts, level)
+    local following
+    if step and ns.nearbyMaster then
+        local stop = ns.nearbyMaster(step,ns.location)
+        if stop then following,step=step,stop end
+    end
+    if step and step.flightNode then
+        note="Open the flight map. No purchase needed. Already learned? Use /qt done."
+    end
     local unchanged=step and ns.current and step.id==ns.current.id
     if unchanged then
         ns.current=step
@@ -437,7 +447,7 @@ function ns.refresh(moved)
         ns.since = now()
         ns.Record("START", step, {seconds = 0})
     end
-    ns.next = step and not step.levelCheck and ns.choose(facts, level, step) or nil
+    ns.next = following or (step and not step.levelCheck and ns.choose(facts, level, step) or nil)
     ns.note, ns.finished = note, level >= cap
     ns.render()
     -- Keep the navigation guard through rendering, including the final

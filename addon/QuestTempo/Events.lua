@@ -232,6 +232,7 @@ local function onEvent(_, event, arg, second)
                 local quiet = ns.db.ui.hidden or (ns.questView() and not maps)
                 if not quiet or elapsed >= 0.5 then
                     elapsed = 0
+                    if ns.checkMaster and not pending then ns.checkMaster() end
                     if ns.updateDetour then ns.updateDetour() end
                     if not ns.questView() or (ns.current and ns.current.kind=="travel") then ns.navigate() end
                     if maps then ns.updateMap() end
@@ -268,6 +269,9 @@ local function onEvent(_, event, arg, second)
         elseif event == "PLAYER_FLAGS_CHANGED" then
             if ns.blocked() or ns.safe(arg) ~= "player" then return end
             reconcileAFK()
+        elseif event == "TAXIMAP_OPENED" then
+            if not ns.observeMaster then return end
+            ns.observeMaster()
         elseif event == "QUEST_ACCEPTED" or event == "QUEST_TURNED_IN" or event == "QUEST_REMOVED" then
             ns.observe(event, arg)
         end
@@ -283,6 +287,7 @@ for event in ([[
     QUEST_LOOT_RECEIVED ITEM_DATA_LOAD_RESULT
     PLAYER_XP_UPDATE PLAYER_LEVEL_UP ZONE_CHANGED_NEW_AREA ZONE_CHANGED ZONE_CHANGED_INDOORS
     PLAYER_MONEY PLAYER_EQUIPMENT_CHANGED SPELLS_CHANGED BAG_UPDATE_DELAYED
+    TAXIMAP_OPENED
 ]]):gmatch("%S+") do
     pcall(frame.RegisterEvent, frame, event)
 end

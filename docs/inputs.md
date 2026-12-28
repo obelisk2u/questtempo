@@ -73,6 +73,21 @@ This is an alternative to the handwritten introduction in [the addon](addon.md).
 
 For an independent bundle, copy the five example JSON files into an ignored directory, supply your own authorized inputs and pass `--profile private/profile.json`. Keep the `synthetic` flag consistent. A game bundle needs game IDs and verified quest-log indices. Preserve provenance at field level. Exclude unsupported offers, cycles, missing predecessors, uncertain item sources and inaccessible locations pending review. Restart the process when replacing cached files. [inputs.py](../optimizer/inputs.py) checks core invariants. These checks cannot prove the catalog matches the server.
 
+### Flight master discovery
+
+To request a visit even when no flight is planned, add a `flightNodes` mapping to the local `travel.json`. Each name must already exist in `unlocks` with a reachable location on the directed graph. Use distinct, positive taxi node IDs from the matching client build. These IDs are different from map IDs, NPC IDs and the temporary menu slot.
+
+For example, a fictional bundle could include these two fields.
+
+```json
+{
+  "unlocks": {"Ridge": [1, 32, 45]},
+  "flightNodes": {"Ridge": 41}
+}
+```
+
+Regenerate the route, then [stage the addon](addon.md#build-a-local-itinerary). Check the resulting `service` cards with `mode` set to `flight` and a `flightNode` value. If the policy never stops on that map, or no feasible insertion exists, the planner will not add a visit. Omitting the mapping keeps the original optional travel choices. Adding a flight master can increase total route time even at the best available stop.
+
 ## Rebuild the figures and demo
 
 ```sh

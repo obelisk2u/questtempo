@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 from .baselines import baseline
+from .discovery import schedule_flights
 from .forecast import program
 from .inputs import DEFAULT, actions, override, profile, world
 from .model import Infeasible, read
@@ -80,6 +81,7 @@ def generate(cfg, out: Path, width: int, passes: int) -> dict:
     finalists, counts = beam(model, width=width, measure=True)
     raw = clean(model, finalists[0].actions)
     selected, history = refine(model, raw, passes)
+    selected = schedule_flights(model, selected)
     elapsed = time.perf_counter() - started
     steps, cards, decisions = program(selected, cfg)
     for step in steps:

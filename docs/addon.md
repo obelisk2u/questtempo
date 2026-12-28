@@ -11,6 +11,18 @@ The [addon](../addon/QuestTempo/) runs independently of Python. It targets the *
 
 The amber question mark labels approximate directions. The arrow gives a bearing. Follow the terrain and use the quest log if a point is inaccessible or the offer differs. Live map dimensions and positions can be unavailable, especially during loading. The card stays usable without a bearing.
 
+In full mode, the arrow follows your turns between position samples. It eases small course corrections over 80 milliseconds. New destinations and turns over 60° take effect immediately. The arrow points to the next supplied waypoint. It cannot detect a new obstacle or a change of floor.
+
+## Flight master stops
+
+On a [route with flight node IDs](inputs.md#flight-master-discovery), follow the travel cards to the flight master. Passing within 45 yards can bring a later stop forward. Speak to the master and open the flight map. The guide checks which points are current or reachable and resumes the underlying task. You do not need to buy a flight. Paid travel has its own instructions.
+
+If the game cannot confirm a point you have already learned, use `/qt done` on that service card. Use `/qt skip` to pass it or `/qt undo` to restore a skipped stop. Passing nearby and dismissing the card leave the point unconfirmed. A later planned flight may require a point you skipped.
+
+Confirmed node IDs for the route are saved per character even with recording off. The included Coldridge introduction has no flight master stops.
+
+## Controls
+
 | Command | Behavior |
 |---|---|
 | `/qt plan`, `/qt plan stops` | Inspect the itinerary or just its travel and service instructions. Page through the list without changing progress. |
@@ -67,6 +79,8 @@ print(run["status"], len(run["events"]), len(run["errors"]))
 ```
 
 Use a matching real profile for calibration. The synthetic example has a different map, progression and quest catalog.
+
+Pausing the timer still allows movement and exploration XP. The offline `reconstruct` result exposes the last linked `settledCheckpoint` separately from later observations. Check its `valid` flag before using the saved state. Its `after` field holds the latest observed position and XP since that checkpoint, if available. A valid historical snapshot does not clear any errors for the full recording.
 
 ## Build a local itinerary
 

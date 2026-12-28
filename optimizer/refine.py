@@ -2,9 +2,10 @@
 
 from .model import Action, Infeasible
 from .replay import replay
-from .search import Label, attempt, distance, focus, offers, ranked_grinds
+from .search import Label, attempt, destination, distance, focus, offers, ranked_grinds
 
 JOBS = {"accept", "work", "turnin"}
+NEARBY_SECONDS = 115
 
 
 def clean(w, actions):
@@ -26,6 +27,41 @@ def clean(w, actions):
         w.act(s, a)
         out.append(a)
     return tuple(out)
+
+
+def before_grind(w, s, actions, k):
+    """Move one nearby scheduled quest ahead of a level gate, retaining its exact work."""
+    if s.deadlines or destination(w, actions[k])[0] != s.pos[0]:
+        return
+    # A pickup alone may be slower, even when its hand-in saves several
+    # pulls. Try the complete job as one move. Stop at services, timed work
+    # and map boundaries. Repeated level gates at local camps are fine.
+    jobs = {}
+    start = k + 1
+    for j, a in enumerate(actions[start : start + 16], start):
+        if a.kind not in JOBS and a.kind != "grind":
+            break
+        if destination(w, a)[0] != s.pos[0]:
+            break
+        if a.kind == "grind":
+            continue
+        q = w.q[a.key]
+        if q.get("timeLimit") or q.get("immediate"):
+            break
+        indices = jobs.setdefault(a.key, [])
+        indices.append(j)
+        if a.kind != "turnin":
+            continue
+        if a.key not in s.active and not w.available(s, a.key):
+            continue
+        if distance(w, s.pos, destination(w, actions[indices[0]])) > NEARBY_SECONDS:
+            continue
+        # Moving the reward before its equip level can lose the upgrade.
+        if any(w.weapons[item]["level"] > s.level for item in w.rewards.get(a.key, ())):
+            continue
+        job = tuple(actions[i] for i in indices)
+        rest = tuple(actions[i] for i in range(k, j) if i not in indices)
+        yield actions[:k] + job + rest + actions[j + 1 :]
 
 
 def mutations(w, actions):
@@ -50,6 +86,7 @@ def mutations(w, actions):
     for k, a in enumerate(actions):
         s = label.state
         if a.kind == "grind":
+            yield from before_grind(w, s, actions, k)
             # Merge or split long repeated camps when a different eligible
             # target has better XP, terrain, incidental credit or health.
             for choice in ranked_grinds(w, s)[:5]:
@@ -59,7 +96,7 @@ def mutations(w, actions):
             options = [i for i in offers(w, s) if i not in taken]
             near = lambda i, origin=s.pos: distance(w, origin, w.q[i]["start"]["pos"])
             for i in sorted(options, key=near)[:4]:
-                if near(i) > 115:
+                if near(i) > NEARBY_SECONDS:
                     break
                 job = focus(w, s, i)
                 yield actions[:k] + job + actions[k:]

@@ -286,7 +286,7 @@ local function routeEvent(e,at,a,b,c,d,f)
         if e=="PLAYER_FLAGS_CHANGED" and a~="player" then return end
         P.push(e,nil,at)
         if e:find("^ZONE_CHANGED") or e=="NEW_WMO_CHUNK" then P.zone(at) end
-        if e=="TAXIMAP_OPENED" or e=="TAXI_NODE_STATUS_CHANGED" then P.observeFlights() end
+        if e=="TAXIMAP_OPENED" then P.observeFlights() end
         if e:find("^TAXI") or e=="HEARTHSTONE_BOUND" then P.component("transport",at) end
         P.motion(at,true)
     else

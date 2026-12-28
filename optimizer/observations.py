@@ -1022,6 +1022,91 @@ def unloaded_snapshot(event):
     )
 
 
+def settled_checkpoint(recording, guide):
+    """Validate the last linked checkpoint separately from any later observations."""
+    events = recording["events"]
+    markers = {e["seq"]: e for e in events if e["kind"] == "checkpoint"}
+    if not markers:
+        return None
+    for index in range(len(events) - 1, -1, -1):
+        row = events[index]
+        data = row["data"]
+        # Session entry and reaching the target can also produce settled states.
+        if row["kind"] != "state" or data.get("reason") != "settled":
+            continue
+        trigger = data.get("trigger")
+        if type(trigger) is int and trigger in markers and trigger < row["seq"]:
+            marker = markers[trigger]
+            break
+    else:
+        return None
+
+    errors = list(recording["errors"])
+    warnings = []
+    level = data.get("level")
+    if (
+        marker["session"] != row["session"]
+        or marker["route"] != row["route"]
+        or marker["data"].get("level", level) != level
+    ):
+        errors.append("Checkpoint and settled state disagree")
+    ledger = recording.get("checkpoints")
+    if ledger is not None:
+        entries = ledger.values() if isinstance(ledger, dict) else ()
+        matches = [r for r in entries if isinstance(r, dict) and r.get("seq") == trigger]
+        entry = matches[0] if len(matches) == 1 else {}
+        expected = dict(seq=trigger, state=row["seq"], session=row["session"])
+        if "level" in entry:
+            expected["level"] = level
+        if entry.get("settled") is not True or any(
+            type(entry.get(k)) is not int or entry[k] != v for k, v in expected.items()
+        ):
+            errors.append("Checkpoint ledger does not confirm settled state")
+    # Merged events have unique positive sequence numbers in ascending order.
+    if row["seq"] != index + 1:
+        errors.append("Missing observations before settled checkpoint")
+
+    # Rebuild the prefix so later quest flags and credits cannot change the cut.
+    prefix = [e for e in events[: index + 1] if not unloaded_snapshot(e)]
+    facts, _ = state_series(prefix, guide, warnings)
+    validate_state(facts, prefix, errors, warnings)
+
+    # Pausing the timer does not prevent movement or XP gains.
+    xp = pos = None
+    for i in range(len(events) - 1, index, -1):
+        e = events[i]
+        if unloaded_snapshot(e):
+            continue
+        if xp is None and e["kind"] in ("xp", "state"):
+            d = e["data"]
+            amount = total(d)
+            if amount is not None:
+                xp = dict(seq=e["seq"], level=d["level"], xp=d["xp"], totalXP=amount)
+        if pos is None and e["kind"] in ("position", "state") and e["pos"]:
+            pos = dict(seq=e["seq"], pos=e["pos"])
+        if pos and xp:
+            break
+    return {
+        "checkpoint": trigger,
+        "through": row["seq"],
+        "manual": marker["data"].get("manual"),
+        "paused": row["paused"],
+        "elapsed": row["t"],
+        "seconds": row["active"],
+        "state": facts["state"],
+        "valid": not errors,
+        "errors": errors,
+        "warnings": warnings,
+        "after": {
+            "events": len(events) - index - 1,
+            "elapsed": events[-1]["t"] - row["t"],
+            "seconds": events[-1]["active"] - row["active"],
+            "latestXP": xp,
+            "latestPosition": pos,
+        },
+    }
+
+
 def reconstruct(recording, steps, *, cfg=None):
     """Interpret counters and geometry only in the supplied model's frame."""
     with recording_context(cfg) as model:
@@ -1098,6 +1183,7 @@ def _reconstruct(recording, steps, target):
         seconds=events[-1]["active"],
         elapsed=events[-1]["t"],
         endpoint=endpoint["id"] if endpoint else None,
+        settledCheckpoint=settled_checkpoint(recording, guide),
         **facts,
         **time,
         instructions=visits,

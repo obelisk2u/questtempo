@@ -19,9 +19,8 @@ local function world(map, x, y)
     end
 end
 
--- World axes point north and west. Rotate the yard vector into the player's
--- frame of reference, with screen +x to the right and screen +y forward.
-function ns.direction(pin)
+-- Keep a unit vector in world coordinates, where +x is north and +y west.
+local function bearing(pin)
     if not valid(pin) or ns.blocked() then return end
     local map = read(M.GetBestMapForUnit, "player")
     if not number(map) or map <= 0 then return end
@@ -39,10 +38,21 @@ function ns.direction(pin)
         north, west = (origin.y - pin.y)*h, (origin.x - pin.x)*w
     else return end
     local d = math.sqrt(north * north + west * west)
-    local facing = read(GetPlayerFacing)
-    if not number(facing) or d < 2 then return d end
+    if d < 2 then return d end
+    return d, north / d, west / d
+end
+
+local function rotate(north, west, facing)
     local sin, cos = math.sin(facing), math.cos(facing)
-    return d, (north * sin - west * cos) / d, (north * cos + west * sin) / d
+    return north * sin - west * cos, north * cos + west * sin
+end
+
+function ns.direction(pin)
+    local d, north, west = bearing(pin)
+    if not north then return d end
+    local facing = read(GetPlayerFacing)
+    if not number(facing) then return d end
+    return d, rotate(north, west, facing)
 end
 
 local function stroke(i, x1, y1, x2, y2)
@@ -50,17 +60,66 @@ local function stroke(i, x1, y1, x2, y2)
     strokes[i]:SetEndPoint("CENTER", arrow, x2, y2)
 end
 
+-- Sample position with the normal navigation tick. Only the arrow rotates
+-- between samples, so turning in place never waits on the next map read.
+local aim = {}
+local function clearArrow()
+    aim.pin = nil
+    arrow:Hide()
+end
+
+local function draw(facing)
+    local x, y = rotate(aim.n, aim.w, facing)
+    stroke(1, -13*x, -13*y, 14*x, 14*y)
+    stroke(2, 3*x - 10*y, 3*y + 10*x, 14*x, 14*y)
+    stroke(3, 3*x + 10*y, 3*y - 10*x, 14*x, 14*y)
+    aim.facing = facing
+end
+
+local function updateArrow(_, dt)
+    if not aim.pin then return end
+    if not ns.ready or ns.blocked() or ns.review or aim.pin ~= ns.current then return clearArrow() end
+    local facing = read(GetPlayerFacing)
+    if not number(facing) then return clearArrow() end
+    if aim.t < 1 then
+        aim.t = math.min(1, aim.t + dt / .08)
+        local n = aim.fromN + (aim.toN - aim.fromN) * aim.t
+        local w = aim.fromW + (aim.toW - aim.fromW) * aim.t
+        local length = math.sqrt(n*n + w*w)
+        aim.n, aim.w = n/length, w/length
+    elseif facing == aim.facing then return end
+    draw(facing)
+end
+
+local function steer(n, w)
+    local facing = read(GetPlayerFacing)
+    if not number(facing) then return clearArrow() end
+    -- Ease only small changes to one pin. Turn immediately at new waypoints
+    -- and on corrections over 60 degrees, including a full reversal.
+    if target ~= aim.pin or target.map ~= aim.map or target.x ~= aim.x or target.y ~= aim.y
+        or aim.n*n + aim.w*w < .5 then
+        aim.n, aim.w, aim.t = n, w, 1
+    elseif n ~= aim.toN or w ~= aim.toW then
+        aim.fromN, aim.fromW, aim.t = aim.n, aim.w, 0
+    end
+    aim.pin, aim.map, aim.x, aim.y = target, target.map, target.x, target.y
+    aim.toN, aim.toW = n, w
+    draw(facing)
+    arrow:Show()
+end
+
 -- Rendering calls navigate. Consume at most one waypoint per update so a
 -- chain of overlapping radii never re-enters refresh through the new card.
 local advancing=false
 function ns.navigate()
-    if advancing or not ns.current or ns.blocked() then return end
+    if advancing or not ns.ready or not ns.current or ns.blocked() then return end
     local travel = ns.current.kind == "travel"
     local visible = not ns.questView() and card:IsShown()
     if not visible and not travel then return end
-    local d, x, y = ns.direction(target)
-    if travel and not ns.review and not ns.crossedTravel and d and d <= (ns.current.radius or 12) then
-        if read(UnitOnTaxi,"player")==true or read(UnitIsDeadOrGhost,"player")==true then return end
+    local d, n, w = bearing(target)
+    local riding = read(UnitOnTaxi,"player")==true or read(UnitIsDeadOrGhost,"player")==true
+    if travel and not riding and not ns.review and not ns.crossedTravel and d and d <= (ns.current.radius or 12) then
+        clearArrow()
         ns.progressDB().arrived[ns.current.id] = true
         advancing=true
         ns.refresh()
@@ -71,12 +130,8 @@ function ns.navigate()
     if d and d < 5 then distance:SetText("Here")
     elseif d then distance:SetText(("%d yd"):format(math.floor(d + 0.5)))
     else distance:SetText("—") end
-    if x and y and d >= 5 then
-        stroke(1, -13*x, -13*y, 14*x, 14*y)
-        stroke(2, 3*x - 10*y, 3*y + 10*x, 14*x, 14*y)
-        stroke(3, 3*x + 10*y, 3*y - 10*x, 14*x, 14*y)
-        arrow:Show()
-    else arrow:Hide() end
+    if n and w and d >= 5 and not riding and not ns.review then steer(n, w)
+    else clearArrow() end
 end
 
 local function makeText(owner, font, x, y, width)
@@ -133,6 +188,7 @@ local function makeCard()
     rule:SetSize(326, 1)
     rule:SetPoint("BOTTOMLEFT", nextText, "TOPLEFT", 0, 6)
     arrow = CreateFrame("Frame", nil, card)
+    arrow:SetScript("OnUpdate", updateArrow)
     arrow:SetPoint("TOPLEFT", card, "TOPLEFT", 19, -31)
     arrow:SetSize(44, 44)
     strokes = {}
@@ -168,7 +224,7 @@ function ns.appearance()
     if ns.plan then
         if ns.combat or ui.hidden then ns.plan:Hide() else ns.plan:SetScale(ui.scale or 1) end
     end
-    if ns.combat then arrow:Hide() end
+    if ns.combat or ui.hidden then clearArrow() end
 end
 
 function ns.place()
@@ -395,7 +451,7 @@ function ns.render()
     if ns.plan and ns.plan:IsShown() then ns.refreshPlan() end
     displayed = ns.review and ns.route[ns.review] or ns.current
     if ns.rewardGearHint then equipHint,equipId=ns.rewardGearHint() end
-    arrow:Hide()
+    if not displayed or ns.review or ns.questView() then clearArrow() end
     report:SetShown(ns.play.active() and displayed ~= nil and not ns.review or false)
     local full = not ns.questView()
     local visit = visitPreview()

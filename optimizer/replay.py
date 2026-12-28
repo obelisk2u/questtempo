@@ -73,7 +73,7 @@ def requirement(w, a, state=None):
     return 1
 
 
-def replay(w, actions, seed=None, guide=False, strict=False):
+def replay(w, actions, seed=None, guide=False, strict=False, *, before_action=None):
     """Undo no elapsed time. A failed delivery loses its reward and dependent offers."""
     s = w.start(seed, report=True, guide=guide)
     trace, issues = [], Counter()
@@ -88,6 +88,8 @@ def replay(w, actions, seed=None, guide=False, strict=False):
         if terminal and guide and s.steps and s.steps[-1].get("until") == w.target:
             break
         s.decision = num
+        if before_action is not None:
+            before_action(num - 1, s)
         before = (s.sec, s.xp, s.pulls, s.money)
         if guide:
             start = len(s.steps)
